@@ -4,6 +4,29 @@
 
 [Русский](README.md) · [Install](INSTALL.en.md) · [What changed](CHANGELOG.md) · [Sources](skills/ru-text/references/sources.md)
 
+## At a glance
+
+- **What it is.** A Russian proofreading skill for AI agents. It checks typography, bureaucratic register and machine-written text, and shows the rule behind every edit.
+- **Who it is for.** People who use an AI agent to write or edit Russian: authors, editors, UX writers, business correspondence.
+- **Works in.** Claude Code, Codex and ChatGPT, Cursor, GitHub Copilot, Gemini CLI and others (full list under Install).
+- **Open source.** MIT licence. The skill makes no network calls and collects no data.
+- **Releases.** 35 releases since March 2026, as of 2 December 2026.
+- **Adoption.** 314 GitHub stars as of 2 December 2026.
+- **Listed in** [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills), a curated list of agent skills with more than 37,000 stars.
+
+<details>
+<summary>สรุปภาษาไทย · Summary in Thai</summary>
+
+- ru-text คือทักษะ (skill) ตรวจแก้ภาษารัสเซียสำหรับเอเจนต์ปัญญาประดิษฐ์ (AI Agent)
+- ตรวจสอบการจัดวางตัวอักษร สำนวนภาษาราชการ และข้อความที่เขียนโดยเครื่อง และแสดงกฎเบื้องหลังการแก้ไขทุกจุด
+- สำหรับผู้ที่เขียนหรือตรวจแก้ภาษารัสเซียด้วยเอเจนต์ AI
+- ใช้งานได้ใน Claude Code, Codex และ ChatGPT, Cursor, GitHub Copilot, Gemini CLI และอื่นๆ
+- ซอฟต์แวร์โอเพนซอร์ส สัญญาอนุญาตแบบ MIT ตัวทักษะไม่เรียกใช้งานเครือข่ายและไม่เก็บข้อมูลใดๆ
+- ออกแล้ว 35 รีลีสตั้งแต่เดือนมีนาคม 2569 และมี 314 ดาว (stars) บน GitHub ณ วันที่ 2 ธันวาคม 2569
+- อยู่ใน VoltAgent/awesome-agent-skills ซึ่งเป็นรายชื่อทักษะเอเจนต์ที่คัดสรรโดยผู้อื่น
+
+</details>
+
 Your AI agent is already putting your thoughts into Russian, and it shows: straight quotes where the language wants guillemets, a hyphen where it wants an em dash, "в целях повышения эффективности" ("with a view to increasing the efficiency of"), "Отличный вопрос!" ("Great question!"). The thought is yours; the voice is a machine's.
 
 ru-text is a Russian proofreading skill for AI agents. It works inside the agent and cleans this up as it goes: typography, bureaucratic register, and seventeen tells of machine-written text (neuroslop). For every edit it gives you the fragment and the rule behind it.
@@ -168,7 +191,5 @@ The authors and publishers of the sources listed have not endorsed or reviewed t
 Arseniy Kamyshev — [nafigator@gmail.com](mailto:nafigator@gmail.com) · [Telegram](https://t.me/nafigator) · [GitHub](https://github.com/talkstream)
 
 Next I want a Telegram bot and a browser extension. Ideas and remarks go to [issues](https://github.com/talkstream/ru-text/issues) or [discussions](https://github.com/talkstream/ru-text/discussions). Found a wrong rule? Write to me: the corpus grows on findings like that too. In the CHANGELOG I credit the person who found it.
-
-If ru-text saved you time on proofreading — [GitHub Sponsors](https://github.com/sponsors/talkstream).
 
 [MIT](LICENSE) · [Privacy policy](PRIVACY_POLICY.md) · the skill makes no network calls and collects no data. This page was proofread by the current version of ru-text.
