@@ -870,6 +870,30 @@ io.open(p, 'w', encoding='utf-8').write(re.sub(r'at most \*\*[0-9]+ words\*\*', 
 PYEOF
 expect_dogfood "a budget removed from the convention file is caught" "no longer states a word budget" "$d"
 
+# The count must not depend on the machine. On 02.12.2026 the CI runner's GNU wc started to split words
+# at no-break spaces and read SKILL.md as 655 words while the Mac read 650. Twenty words joined by a
+# no-break space are appended and the budget is set to the count that treats them as one word each:
+# a checker that splits at the no-break space reads twenty words over and fails here.
+d=$(fresh_copy)
+python3 - "$d" <<'PYEOF'
+import io, os, re, sys
+d = sys.argv[1]
+skill = os.path.join(d, 'skills', 'ru-text', 'SKILL.md')
+conv = os.path.join(d, '.claude', 'CLAUDE.md')
+s = io.open(skill, encoding='utf-8').read() + '\n' + ('a\u00a0b ' * 20) + '\n'
+io.open(skill, 'w', encoding='utf-8').write(s)
+words = len(s.encode('utf-8').split())
+c = io.open(conv, encoding='utf-8').read()
+io.open(conv, 'w', encoding='utf-8').write(re.sub(r'at most \*\*[0-9]+ words\*\*', 'at most **%d words**' % words, c, count=1))
+PYEOF
+out=$(cd "$d" && ./tools/check-dogfood.sh 2>&1) || true
+if printf '%s' "$out" | grep -qF "within the stated budget"; then
+  ok "words joined by a no-break space count as one word on every machine"
+else
+  bad "words joined by a no-break space are counted apart — the budget reads differently per machine"
+  printf '%s\n' "$out" | grep -F "budget" | sed 's/^/        /'
+fi
+
 d=$(fresh_copy)
 if (cd "$d" && ./tools/check-dogfood.sh >/dev/null 2>&1); then
   ok "an untouched copy passes check-dogfood"

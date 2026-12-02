@@ -742,7 +742,11 @@ fi
 # file stood at 615, and the always-on dash fix of 01.08.2026 took it to 640 — a budget nobody
 # could bust because nobody could fail it. The number is read out of the convention file rather
 # than repeated here: two copies of a budget drift, and this checker exists because one already did.
-skill_words=$(LC_ALL=C wc -w < skills/ru-text/SKILL.md | tr -d ' ')
+# Counted as runs of ASCII whitespace, in Python rather than `wc -w`: on 02.12.2026 the CI runner's GNU
+# wc began to split words at the two no-break and three narrow no-break spaces of SKILL.md (655), while
+# BSD wc on the Mac did not (650) — the same file, a different verdict per machine. A budget has to read
+# the same number everywhere, so the separator set is fixed here instead of left to the platform.
+skill_words=$(python3 -c 'import sys; print(len(sys.stdin.buffer.read().split()))' < skills/ru-text/SKILL.md)
 skill_budget=$(grep -oE 'at most \*\*[0-9]+ words\*\*' .claude/CLAUDE.md | grep -oE '[0-9]+' | head -1)
 if [ -z "$skill_budget" ]; then
   bad ".claude/CLAUDE.md no longer states a word budget for SKILL.md"

@@ -12,7 +12,7 @@ Over 2,000 independently formulated linguistic atoms across 7 thematic areas. No
 
 1. **Quality** — every rule must be accurate and actionable
 2. **User care** — plugin helps, never restricts. User's explicit style request overrides defaults
-3. **Performance** — SKILL.md at most **650 words** (measured `LC_ALL=C wc -w`); references load on demand, not at startup. The figure used to read «under 600» and was false: the file was 615 words when nobody checked, and the always-on dash fix of 01.08.2026 took it to 640. The budget is now a gate in `tools/check-dogfood.sh`, not a sentence — a size claim about the one file loaded on every turn is exactly the kind that goes stale in silence.
+3. **Performance** — SKILL.md at most **650 words** (measured as runs of ASCII whitespace by `tools/check-dogfood.sh`; GNU and BSD `wc -w` disagree on no-break spaces); references load on demand, not at startup. The figure used to read «under 600» and was false: the file was 615 words when nobody checked, and the always-on dash fix of 01.08.2026 took it to 640. The budget is now a gate in `tools/check-dogfood.sh`, not a sentence — a size claim about the one file loaded on every turn is exactly the kind that goes stale in silence.
 4. **Legal safety** — no "distilled from", no implied endorsement, no author names in section headers
 
 ## Architecture
