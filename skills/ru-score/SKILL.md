@@ -5,10 +5,7 @@ description: >
   structure, precision for the reader. Triggers: оцени текст, ru-score, оценка качества
   текста, насколько хорош текст, балл за текст. Use when the user wants a number rather than
   a list of findings. Never edits a file.
-allowed-tools: Read, Grep, Glob
-disallowed-tools: Write, Edit, NotebookEdit, Bash, PowerShell, Monitor
-context: fork
-user-invocable: true
+allowed-tools: Read Grep Glob
 ---
 
 # Russian Text Quality Score
@@ -26,8 +23,7 @@ alongside it. Locate that folder once, then read the named files from it:
   which contains `info-style.md`. Every file named below sits in that folder.
 - **Search with file tools, never with a shell.** `Glob` on a pattern like
   `**/ru-text/references/info-style.md`, or whatever file search the host offers, then
-  `Read`. This command has no use for a command line: `Bash` is on its `disallowed-tools`
-  list, and hosts that do not implement that field still refuse it — measured in Claude
+  `Read`. This command has no use for a command line: do not call `Bash` or any shell — measured in Claude
   Cowork on 12.08.2026, where an opening `ls` returned «Permission to use Bash has been
   denied» in red before the search found the corpus anyway. The call bought nothing and
   cost the reader a scare.
@@ -81,9 +77,7 @@ alongside it. Locate that folder once, then read the named files from it:
 
 **Read-only — do NOT modify the source files.** `ru-score` reports a score and issues; it must not write to, edit, or overwrite the analysed file(s).
 
-In Claude Code this is hardened by `disallowed-tools`, which removes the listed tools while the command is active — verified on 2.1.220. The list removes the direct file-writers `Write`, `Edit` and `NotebookEdit`, plus the command-executing tools we identified and tested: `Bash`, `PowerShell` and `Monitor`. It names the paths we closed, not every path that exists. `allowed-tools` pre-approves tools; it does not restrict them.
-
-Four limits, stated plainly. A connected MCP server can expose write tools that a per-tool denial list cannot know about. A named subagent whose own definition grants it `tools: Write` is governed by that definition, not by this list. A later Claude Code release can add a tool this file does not name. And on hosts without `disallowed-tools` support the rule is an instruction rather than a platform guarantee.
+In this build the contract is an instruction, not a tool denial: the Claude directory accepts a short list of skill settings, so the tool-denial list of the full build is not shipped here. `allowed-tools` pre-approves `Read`, `Grep` and `Glob`; it does not restrict anything else. Use only those three. Never call a file writer (`Write`, `Edit`, `NotebookEdit`) or a command runner (`Bash`, `PowerShell`, `Monitor`), and never delegate the scoring to a subagent that can write.
 
 The contract itself is behavioural and does not depend on the list: this command returns a score and never writes.
 

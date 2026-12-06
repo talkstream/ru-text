@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated:** July 30, 2026
+**Last updated:** December 6, 2026
 
 ## Overview
 
@@ -10,7 +10,7 @@ ru-text is a Russian text quality plugin that contains only static Markdown file
 
 - Collect, store, or transmit any personal information
 - Make any network requests to external services
-- Access or modify files outside the plugin directory
+- Modify your files unless you ask it to rewrite one; `ru-check` and `ru-score` are instructed never to write. It reads its own reference files and the text or file you point it at
 - Track usage, analytics, or telemetry
 - Require authentication or login
 - Use cookies or similar tracking technologies
@@ -19,11 +19,11 @@ ru-text is a Russian text quality plugin that contains only static Markdown file
 
 - Markdown reference files with text quality rules
 - A plugin manifest (plugin.json)
-- Slash commands defined as Markdown files
+- Skills defined as Markdown files; each can be called as a slash command in Claude Code
 
 ## How it works
 
-All plugin functionality runs entirely locally within your AI coding assistant. The plugin provides knowledge that the assistant reads from local files. No data leaves your machine.
+The plugin provides knowledge that your AI assistant reads from the plugin's files. The plugin itself sends nothing anywhere; the text you work on is processed by your AI assistant and its model provider under their own terms.
 
 ## Contact
 

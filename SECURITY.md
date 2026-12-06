@@ -12,8 +12,8 @@ Please upgrade to the latest version before reporting.
 
 ## What this plugin is
 
-ru-text is a set of static Markdown files — text-quality rules, a plugin manifest, and slash
-commands defined as Markdown. It collects no data, makes no network requests, and executes no
+ru-text is a set of static Markdown files — text-quality rules, a plugin manifest, and skills
+defined as Markdown. It collects no data, makes no network requests, and executes no
 code (see [PRIVACY_POLICY.md](PRIVACY_POLICY.md)). The realistic security surface is therefore
 small: the main risk is a malicious or mistaken rule edit reaching users through a pull request,
 which is mitigated by review before merge.

@@ -4,15 +4,8 @@ description: >
   Full Russian text quality check against the whole corpus. Triggers: вычитай, вычитай через
   ru-text, прогони ru-text, проверь текст по ru-text, ru-check, полная вычитка. Use when the
   user asks to proofread Russian text, or when a project gate names ru-text. Returns findings
-  with the rule behind each and a proposed replacement; never edits a file. Self-initiated
-  runs start with a fast triage and escalate on evidence; an explicit request always runs the
-  full corpus.
-allowed-tools: Read, Grep, Glob
-disallowed-tools: Write, Edit, NotebookEdit, Bash, PowerShell, Monitor
-context: fork
-model: sonnet
-effort: medium
-user-invocable: true
+  with the rule behind each and a proposed replacement; never edits a file.
+allowed-tools: Read Grep Glob
 ---
 
 # Russian Text Quality Check
@@ -28,8 +21,7 @@ alongside it. Locate that folder once, then read the named files from it:
   which contains `info-style.md`. Every file named below sits in that folder.
 - **Search with file tools, never with a shell.** `Glob` on a pattern like
   `**/ru-text/references/info-style.md`, or whatever file search the host offers, then
-  `Read`. This command has no use for a command line: `Bash` is on its `disallowed-tools`
-  list, and hosts that do not implement that field still refuse it — measured in Claude
+  `Read`. This command has no use for a command line: do not call `Bash` or any shell — measured in Claude
   Cowork on 12.08.2026, where an opening `ls` returned «Permission to use Bash has been
   denied» in red before the search found the corpus anyway. The call bought nothing and
   cost the reader a scare.
@@ -48,12 +40,12 @@ This check runs at one of two depths. Nobody chooses a depth; these rules do.
 («вычитай», «прогони ru-text», a gate that names ru-text, a golden-set run) or triage
 escalated. An explicit request is never answered with triage.
 
-**Triage** — for self-initiated runs only: you produced or encountered Russian text and are
-checking it out of discipline, with no instruction naming ru-text. Load three things and
+**Triage** — only when a standing instruction (a CLAUDE.md line, project instructions) asks
+you to check your own Russian text and nobody asked for this check by name. Load three things and
 nothing else:
 
 1. The ru-text `SKILL.md` — its inline typography table and top stop-words. Skip if it is
-   already in context, which on an always-on host it usually is.
+   already in context.
 2. The «Neuroslop index» section of `addenda.md`: from the `## Neuroslop index` heading to
    the next `##`. Not the rest of the file — the rest is ten times the size.
 3. Section «B. Каталог стоп-слов» of `info-style.md`: from its `## B.` heading to the next
@@ -145,11 +137,7 @@ exists to prevent. No search tool on this host → no triage: run the full check
 
 How this is enforced depends on the host, and it is worth being exact about it.
 
-In Claude Code, `disallowed-tools` removes the listed tools from the pool while the command is active — verified on 2.1.220 by attempting a write through `Write`, through `Bash` redirection, through `Monitor`, and through a delegated subagent: every path was denied and no file was created. `allowed-tools` alone would not achieve this; that field pre-approves tools, it does not restrict them.
-
-The list removes the direct file-writers — `Write`, `Edit`, `NotebookEdit` — and the command-executing tools we identified and tested on 2.1.220: `Bash`, `PowerShell` and `Monitor`. `Monitor` is easy to miss: it runs commands too, and it follows `Bash` permission rules, so a broad `Bash` allow-rule silently pre-approves it while a `disallowed-tools: Bash` entry does not remove it. **The list names the paths we closed, not every path that exists.**
-
-Four limits, stated plainly. A connected MCP server can expose its own write tools, which a per-tool denial list cannot know about. A named subagent whose own definition grants it `tools: Write` is governed by that definition, not by a parent command's denial list. A later Claude Code release can add a tool this file does not name, and a hand-written list does not update itself. And on hosts that do not implement `disallowed-tools`, everything above is an instruction the agent is asked to follow, not a guarantee the platform enforces.
+In this build the contract is an instruction, not a tool denial: the Claude directory accepts a short list of skill settings, so the tool-denial list of the full build is not shipped here. `allowed-tools` pre-approves `Read`, `Grep` and `Glob`; it does not restrict anything else. Use only those three. Never call a file writer (`Write`, `Edit`, `NotebookEdit`) or a command runner (`Bash`, `PowerShell`, `Monitor`), and never delegate the check to a subagent that can write.
 
 Where the mechanism ends, the contract does not: the rule is that this command returns text and never writes, on every host, whatever the tool roster happens to contain.
 

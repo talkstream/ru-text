@@ -1,8 +1,8 @@
 # ru-text
 
-[![Version](https://img.shields.io/github/v/release/talkstream/ru-text?label=version&color=2ea44f)](https://github.com/talkstream/ru-text/releases/latest) [![License](https://img.shields.io/github/license/talkstream/ru-text?label=license&color=blue)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/talkstream/ru-text?style=flat&label=stars)](https://github.com/talkstream/ru-text)
+[![License](https://img.shields.io/github/license/talkstream/ru-text?label=license&color=blue)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/talkstream/ru-text?style=flat&label=stars)](https://github.com/talkstream/ru-text)
 
-[Русский](README.md) · [Install](INSTALL.en.md) · [What changed](CHANGELOG.md) · [Sources](skills/ru-text/references/sources.md)
+[Русский](README.md) · [Install](https://github.com/talkstream/ru-text/blob/main/INSTALL.en.md) · [What changed](https://github.com/talkstream/ru-text/blob/main/CHANGELOG.md) · [Sources](skills/ru-text/references/sources.md)
 
 ## At a glance
 
@@ -29,11 +29,13 @@
 
 Your AI agent is already putting your thoughts into Russian, and it shows: straight quotes where the language wants guillemets, a hyphen where it wants an em dash, "в целях повышения эффективности" ("with a view to increasing the efficiency of"), "Отличный вопрос!" ("Great question!"). The thought is yours; the voice is a machine's.
 
-ru-text is a Russian proofreading skill for AI agents. It works inside the agent and cleans this up as it goes: typography, bureaucratic register, and seventeen tells of machine-written text (neuroslop). For every edit it gives you the fragment and the rule behind it.
+ru-text is a Russian proofreading skill for AI agents. It works inside the agent and, when you ask, cleans this up: typography, bureaucratic register, and seventeen tells of machine-written text (neuroslop). For every edit it gives you the fragment and the rule behind it.
 
 Your words, your style and your tone it does not touch: those are not errors. And it will not rewrite your file until you ask it to.
 
 ## Install
+
+In the Claude directory, ru-text installs with the button on the skill's page. The sentence below is for platforms without such a button: it installs the full build from the main branch, and in that build typography is always on.
 
 Hand this sentence to your AI agent:
 
@@ -43,7 +45,7 @@ Hand this sentence to your AI agent:
 
 That is usually enough: the agent knows where its platform keeps skills better than a year-old instruction does. It works in Claude Code, Codex and ChatGPT, Cursor, GitHub Copilot, Gemini CLI, Google Antigravity, Windsurf, Continue.dev, Cline, JetBrains Junie, OpenClaw and Notion.
 
-If you would rather run a command, two installers do it: `npx skills add talkstream/ru-text` puts all three skills into the project, and `npx skillsbd add talkstream/ru-text/ru-text` installs one into a directory of its own. Details and flags are in [INSTALL.en.md](INSTALL.en.md#one-command).
+If you would rather install with one terminal command, the installers are described in [INSTALL.en.md](https://github.com/talkstream/ru-text/blob/main/INSTALL.en.md#one-command), which covers the full build on the main branch.
 
 In ChatGPT you do not need that sentence — there is a card in the plugin directory:
 
@@ -51,7 +53,7 @@ In ChatGPT you do not need that sentence — there is a card in the plugin direc
 
 Open it and press the plus button. The skill then works in ChatGPT — in the browser, in the desktop app and on the phone. Codex runs it inside that same desktop app; in Codex CLI it is the sentence above that installs it.
 
-The agent picks skills up when a session starts, so start a new one. Then try it on real text: give the agent a paragraph and ask it to "вычитай" ("proofread this"). What comes back is a corrected version and a list of edits. No list — the skill did not load; see [INSTALL.en.md](INSTALL.en.md).
+The agent picks skills up when a session starts, so start a new one. Then try it on real text: give the agent a paragraph and ask it to "вычитай" ("proofread this"). What comes back is a corrected version and a list of edits. No list — the skill did not load; see [INSTALL.en.md](https://github.com/talkstream/ru-text/blob/main/INSTALL.en.md).
 
 ## What a day with it looks like
 
@@ -59,7 +61,7 @@ Three short moves.
 
 **You write, you ask for a proofread.** "Вычитай это письмо" ("proofread this email"). Back comes the corrected text and a list: what was replaced and under which rule. You need not accept all of it — the rule is named, so there is something to argue with.
 
-**The agent writes, and it cleans as it goes.** In text the agent writes itself, typography is applied silently: quotes, dashes, non-breaking spaces. That is the norm of the language, and there is nothing to report.
+**The agent writes, and it cleans when the skill is invoked.** In text the agent writes at your request with ru-text, typography is applied silently: quotes, dashes, non-breaking spaces. That is a norm of writing, and it goes unannounced. Want typography every time? Add the line "Write Russian text with the ru-text skill" to your standing instructions: the CLAUDE.md file in Claude Code, project instructions or personal preferences in the Claude app.
 
 **Before publishing, ask for a score.** "Оцени этот текст по ru-text" ("score this text with ru-text"): 0–10 across five dimensions, and every finding comes with a quotation and the rule. The score can be checked line by line and argued with.
 
@@ -67,7 +69,7 @@ Along with the score, the rubric prints what it did not measure: factual accurac
 
 The two top labels, "Эталонный" ("Benchmark") and "Хороший" ("Good"), do not go to a document that stayed a chat transcript or was written for a search engine: such a text can be clean in every phrase and useless as a whole.
 
-In Claude Code these moves have commands: `/ru-text:ru-check` for the analysis with a rule behind each finding, `/ru-text:ru-score` for the number. On the other platforms, words are enough. The `/ru-text:ru-check` command runs on the latest Sonnet; if Sonnet is not available to you, switch to the latest Opus (`/model opus`) — details in [INSTALL.en.md](INSTALL.en.md#claude-code).
+In Claude Code two of these moves have commands: `/ru-text:ru-check` for the analysis with a rule behind each finding, `/ru-text:ru-score` for the number. On the other platforms, asking in plain words is enough. Both commands run in your conversation, on the model you are talking to.
 
 ## What it catches
 
@@ -121,17 +123,13 @@ On a landing page and in documentation, "команда профессионал
 
 ru-text does not run the whole corpus over every paragraph — that would be waste, and you would be the one paying for it.
 
-One file stays in context permanently (4 kilobytes): the typography table and the top of the stop-word list. The references sit beside it and load when their turn comes. Say "вычитай" and the skill reads the whole corpus.
+When the skill is invoked, one file is in context (4 kilobytes): the typography table and the most frequent stop-words. The references sit beside it and load only when needed. Say "вычитай" and the skill reads the whole corpus; in this build the corpus goes into your conversation's context, up to 280 kilobytes of references.
 
-When the agent checks itself, a fast pass runs: typography and stop-words — the things a single line decides. If five findings accumulate, or a trace of machine writing shows up, the pass expands into a full proofread on its own. The tells themselves it does not judge: each carries a carve-out naming where the device is legitimate, and the carve-outs live only in the full reference. And the fast pass never calls itself a full proofread.
+If your instructions ask the agent to check its own text (a line in CLAUDE.md, say), a fast pass runs: typography and stop-words — the things a single line decides. If five findings accumulate, or a tell of machine writing turns up, the pass expands into a full proofread on its own. The tells themselves it does not judge: each carries a carve-out naming where the device is legitimate, and the carve-outs are written in the addenda.md reference. By the skill's rules, the fast pass does not call itself a full proofread.
 
 ## The corpus
 
-Over 2,000 linguistic atoms: rules, wrong → right pairs, dictionary entries and carve-outs. That is a floor, not an exact number, and a command counts it:
-
-```bash
-tools/extract-atoms.sh skills/ru-text | wc -l
-```
+Over 2,000 linguistic atoms: rules, wrong → right pairs, dictionary entries and carve-outs. That is a lower bound, not an exact number, and the script [`tools/extract-atoms.sh`](https://github.com/talkstream/ru-text/blob/main/tools/extract-atoms.sh) on the repository's main branch counts it.
 
 I used to type that number in by hand. It drifted apart across nine files, and in the note recording the fix I got even the number of files wrong. Now a script prints it.
 
@@ -148,25 +146,28 @@ The corpus sits in 10 reference files, and they load on demand. Open any of them
 - [`scoring.md`](skills/ru-text/references/scoring.md) — the scoring rubric: dimensions, weights, lower bounds
 - [`sources.md`](skills/ru-text/references/sources.md) — sources and attribution
 
+## What's new in 2.11
+
+This is the build for the Claude directory. It holds only the plugin's files, and ru-text does not switch on for every Russian text: you invoke it, or the agent does when the task is about text quality. To keep typography on at all times, add one line to your instructions, as described above. The `/ru-text:ru-check` and `/ru-text:ru-score` commands run in your conversation, on the model you are talking to, and the rule against writing to files is written in the commands themselves.
+
 ## What's new in 2.10
 
 This release refreshes the README and gathers in one place the main points of versions 2.4–2.9.
 
-- **The analysis in Claude Code runs on Sonnet.** The `SKILL.md` of `/ru-text:ru-check` sets `model: sonnet` and `effort: medium`, and tells it to read the references by a direct path; the search stays as the fallback.
-- **In general and web text a percent sign is written flush against the number:** `100%`, not `100 %`. An ordinary space allows a line break, and the sign can end up at the start of the next line. The rule sits in the always-on table. The typography of the instructions themselves (a template with `100 %`, say) is a habit, not a request about style.
+- **In general and web text a percent sign is written flush against the number:** `100%`, not `100 %`. An ordinary space allows a line break, and the sign can end up at the start of the next line. The rule is written in the skill's typography table. The typography of the instructions themselves (a template with `100 %`, say) is a habit, not a request about style.
 - **An ellipsis inside a sentence takes no space before it and a space after it.** At the start and at the end of a sentence the ellipsis sits flush against the word. An omission in a quotation is set the same way as a pause. The contradiction between the two ellipsis rules is resolved.
 - **Digit grouping and the decimal comma no longer quarrel.** `1,500,000` has two commas: they go, and spaces take their place. The rule forbids removing a single comma: it may be a decimal fraction.
 - **The full stop after a unit of measurement stays when it ends the sentence:** "Вес 5 кг." ("Weight 5 kg.") does not run into the next sentence.
 - **A non-breaking space follows all eight one-letter words:** в, к, с, о, у, и, а, я. Short retellings of the rule kept dropping "я"; now the repository's check compares them with the rule.
 - **An entry in the pleonasm table is a finding, not an automatic fix.** The extra word may carry a contrast, and then deleting it changes the meaning.
 
-The full list is in the [CHANGELOG](CHANGELOG.md).
+The full list is in the [CHANGELOG](https://github.com/talkstream/ru-text/blob/main/CHANGELOG.md).
 
 ## Updating
 
-A one-shot install has no update mechanism: the agent installed the skill and forgot about it. There is one signal — the repository's releases: Watch → Custom → Releases. When a release notification arrives, ask your agent to update the skill. Re-running the copy command from the install is no use: it does not update but places the new version inside the old one. The commands for each platform are in [INSTALL.en.md](INSTALL.en.md#updating).
+A one-shot install has no update mechanism: the agent installed the skill and forgot about it. There is one signal — the repository's releases: Watch → Custom → Releases. When a release notification arrives, ask your agent to update the skill. Re-running the copy command from the install is no use: it does not update but places the new version inside the old one. The commands for each platform are in [INSTALL.en.md](https://github.com/talkstream/ru-text/blob/main/INSTALL.en.md#updating).
 
-In the Claude Code community marketplace, ru-text trails the current version by months. `claude plugins list` will show the version installed; if it is old, install the skill by copying: three commands in [INSTALL.en.md](INSTALL.en.md#the-shared-directory).
+In the Claude Code community marketplace, ru-text trails the current version by months. `claude plugins list` will show the version installed; if it is old, install the skill by copying: three commands in [INSTALL.en.md](https://github.com/talkstream/ru-text/blob/main/INSTALL.en.md#the-shared-directory).
 
 ## Sources and credits
 

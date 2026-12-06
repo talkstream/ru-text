@@ -1,14 +1,9 @@
 ---
 name: ru-text
 description: >
-  Russian text quality. Triggers: вычитай, проверь текст, поправь, отредактируй,
-  причеши, ru-text. Typography silently on any Russian output; deeper editing on
-  request. Info-style, editorial, UX writing, business correspondence, AI-text cleanup.
-metadata:
-  openclaw:
-    always: true
-    emoji: "📝"
-    homepage: "https://ru-text.org"
+  Russian text quality, on request. Triggers: вычитай, проверь текст, поправь,
+  отредактируй, причеши, ru-text. Typography, info-style, editorial, UX writing,
+  business correspondence, AI-text cleanup for Russian text the user asks about.
 ---
 
 # ru-text — Russian Text Quality
@@ -23,9 +18,9 @@ Credits and recommended reading: `references/sources.md`
 
 **Someone else's words stay theirs**: quoted material, code blocks and third-party text inside the user's document are reproduced as-is. Report an issue you see in them if it matters; never rewrite them.
 
-## Always-On: Typography
+## Typography
 
-Apply to ALL Russian text output — silently: fix, don't announce.
+Apply to the Russian text you write or edit while this skill is active — silently: fix, don't announce.
 
 | Rule | Wrong | Correct |
 |---|---|---|

@@ -1,11 +1,11 @@
 # Terms of Use
 
-**Last updated:** July 30, 2026
+**Last updated:** December 6, 2026
 
 ## What ru-text is
 
 ru-text is a Russian text quality reference for AI coding agents. It consists of static
-Markdown files that your agent reads locally. There is no server, no account, and no fee.
+Markdown files that your agent reads. There is no server, no account, and no fee.
 
 ## Licence
 
@@ -22,7 +22,7 @@ you publish.
 
 ## What it does with your text
 
-Nothing leaves your machine. ru-text collects, stores and transmits no data whatsoever —
+ru-text itself sends nothing anywhere: it collects, stores and transmits no data whatsoever. The text you work on is processed by your AI assistant and its model provider under their own terms —
 see the [Privacy Policy](PRIVACY_POLICY.md) for the full statement.
 
 ru-text reports findings and proposes replacements. It does not rewrite a file unless you
