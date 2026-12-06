@@ -156,6 +156,14 @@ outcomes do not.
 
 ### Git
 - New commits on main (no amend, no force push — branch is protected)
+- **The `directory` branch is the Claude directory build** (2.11.0, 06.12.2026): a plugin-only tree,
+  invoked on request, with only `name`, `description` and `allowed-tools` in the skills' frontmatter.
+  Once the portal tracks it, every push to it is a new version scanned by the directory. Never merge or
+  cherry-pick it into main, and never make it the default branch. 2.11.0 is taken: main releases above
+  it, and `tools/check-version.sh` (check 1a) refuses a taken number. No tag and no GitHub Release for a
+  directory build — Gemini CLI and the README badge read the Latest release, and the branch has no
+  `gemini-extension.json`. After a main release that the directory should carry, rebuild the branch from
+  main's plugin files with the on-request edits, and bump its version above both lines
 - Commit message: no source author names, no "distilled", no problematic language
 
 ## Gotchas

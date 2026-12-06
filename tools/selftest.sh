@@ -675,6 +675,18 @@ else
   "$d/tools/check-version.sh" 2>&1 | grep -A9 'FAIL' | sed 's/^/        /'
 fi
 
+# A number a side branch already shipped. 2.11.0 went out from the `directory` branch; a
+# main release that agreed at every point on 2.11.0 would pass every other check and still
+# give two different trees one version.
+d=$(fresh_copy)
+for m in .claude-plugin/plugin.json .claude-plugin/marketplace.json .codex-plugin/plugin.json \
+         .cursor-plugin/plugin.json gemini-extension.json openclaw.plugin.json; do
+  sed 's/"version": "[^"]*"/"version": "2.11.0"/' "$d/$m" > "$d/v" && mv "$d/v" "$d/$m"
+done
+sed 's/\*\*Version:\*\* [^ ]*/**Version:** 2.11.0/' "$d/.claude/CLAUDE.md" > "$d/v" && mv "$d/v" "$d/.claude/CLAUDE.md"
+sed 's|class="ver">[0-9.]*<|class="ver">2.11<|' "$d/assets/og/og.html" > "$d/v" && mv "$d/v" "$d/assets/og/og.html"
+expect_version "a number the directory branch already shipped is refused on main" "taken by the directory branch" "$d"
+
 # The prose copy is the half that actually went stale last time. Both READMEs dropped their
 # prose version in favour of a badge that renders live from the releases API, so the one
 # prose point left is the convention file — which is the one that went stale SECOND, after

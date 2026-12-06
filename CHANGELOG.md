@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.11.0] - 2026-12-06 — Claude directory build, branch `directory`
+
+This version is not on main. It lives on the `directory` branch (commit `0bf2255`) and is the build
+submitted to Anthropic's Claude directory, which refused every version since 2.10.10 on files and skill
+settings it accepts only from verified organizations. Main stays on 2.10.10, and its next release is
+numbered above 2.11.0.
+
+### Changed (directory build only)
+
+- The tree holds only the plugin: the three skills, the two Claude manifests, the READMEs, LICENSE,
+  PRIVACY_POLICY, TERMS, SECURITY and the icon.
+- `ru-text` is invoked on request: its description no longer applies typography to every Russian output,
+  and the README says how to keep typography always on with one line in the user's instructions.
+- `ru-check` and `ru-score` carry only `name`, `description` and `allowed-tools`. They run in the user's
+  conversation on its model, and the rule against writing to files is an instruction, not a tool denial.
+- PRIVACY_POLICY, TERMS and SECURITY say what the plugin reads, that it rewrites a file only on request,
+  and that the text is processed by the user's AI assistant and its model provider.
+- The corpus is unchanged: `skills/ru-text/references/` is byte-identical to 2.10.10.
+
 ## [2.10.10] - 2026-10-18
 
 ### Fixed

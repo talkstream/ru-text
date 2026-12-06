@@ -140,6 +140,17 @@ else
   printf '%s\n' "$points" | sed 's/^/        /'
 fi
 
+# ── 1a. A number another branch already shipped ──────────────────────────────────────
+# 2.11.0 shipped on 06.12.2026 from the `directory` branch: the plugin-only build for the
+# Claude directory, invoked on request. That tree is not main's, and main must never carry
+# the same number for different content: catalogues, caches and users key on the version.
+# Add a number here whenever a side branch ships one.
+TAKEN_ELSEWHERE='2.11.0'
+current=$(printf '%s\n' "$points" | head -1 | cut -f2)
+case " $TAKEN_ELSEWHERE " in
+  *" $current "*) bad "version $current is taken by the directory branch — main releases above it" ;;
+  *) ok "version $current is not a number another branch already shipped" ;;
+esac
 
 # ── 1b. The version baked into the social image ──────────────────────────────────────
 # The Open Graph card carries «2.0» as a literal (assets/og/og.html). It is deliberately
