@@ -92,17 +92,22 @@ exists to prevent. No search tool on this host → no triage: run the full check
      space is a line break point and leaves `%` alone on the next line
    - Ellipsis, abbreviations, special characters
 
-   **Spaces: only by codepoint.** An ordinary space and U+00A0 look the same to you, and this
-   command has no tool that prints codepoints: `Bash` is disallowed, and `Grep` and `Glob` are
-   not offered by every Claude Code build. On such a host a space judged «by eye» is a guess, and
-   on text that already carries NBSP the guess reports it missing exactly where it stands.
-   So a space (R16, R30, R36, R44 and any other rule that asks for a non-breaking space)
-   goes into the findings only when a tool has shown you the codepoint of that very space — a
-   `Grep` for U+00A0 over a file you can name, for example. Otherwise it is **not a finding**:
-   put it in a separate short list headed «Не проверено» — place, and the rule that would apply.
-   Never fill that list with guesses about what the text «probably» contains. What needs no
-   codepoint stays a finding: straight quotes, a hyphen doing a dash's work, `...`, a missing
-   space (`100%` aside, R37), digits glued to a unit.
+   **Spaces: only by codepoint.** An ordinary space and U+00A0 look the same to you. Only a tool
+   that shows the codepoint of that very space counts, and none of this command's tools does:
+   `Bash` is disallowed, and the tools that remain return text, not codepoints. On such a host a
+   space judged «by eye» is a guess, and on text that already carries NBSP the guess reports it
+   missing exactly where it stands. So a space already in the source text (R16, R30, R36, R44 and
+   any other rule that asks for a non-breaking space) goes into the findings only when a tool
+   has shown you its codepoint. Otherwise it is **not a finding**: put it under a line that
+   reads exactly «Не проверено:», one place per line with the rule that would apply. Never fill
+   that list with guesses about what the text «probably» contains. What needs no codepoint stays
+   a finding: straight quotes, a hyphen doing a dash's work, `...`, a missing space (`100%`
+   aside, R37), digits glued to a unit.
+
+   **A space your own correction writes needs no reading: you set it.** Write it as U+00A0 and
+   report it as part of that finding: the space before a dash that replaces a hyphen (R16 with
+   R15), the space after `№` that replaces `No.` (R86 with R85), the spaces inside a number you
+   reformat (R36). The codepoint limit applies to spaces that were already in the source text.
 
 2. **Anti-patterns** — read `anti-patterns.md`, then scan for:
    - Bureaucratic language and nominalization
@@ -134,9 +139,10 @@ exists to prevent. No search tool on this host → no triage: run the full check
    - Search-engine addressee (AD-15) — the query phrase repeated where a pronoun would serve
    - Additive pseudo-pair (AD-16) — «не только X, но и Y» where Y adds nothing
    - Comma welded to a dash (AD-17) — a comma and an em dash side by side inside one sentence,
-     both demanded by the same construction: «Отчёт, собранный за ночь, — на столе». Search by
-     codepoint (a tool must show it, see above): the gap between the marks is normally the NBSP R16/R44 require before a dash, so
-     a search written with an ordinary space finds nothing in correctly typeset text. Direct
+     both demanded by the same construction: «Отчёт, собранный за ночь, — на столе». The junction
+     itself is visible and needs no tool. The gap between the marks is normally the NBSP R16/R44
+     require before a dash, so a search for it that assumes an ordinary space finds nothing in
+     correctly typeset text: match both. Direct
      speech («Сроки поедут», — предупредила Петрова) is two constructions meeting, and a comma
      closing homogeneous subordinate clauses before the main clause forms a single mark with the
      dash — different grounds, same outcome: never this rule
@@ -173,5 +179,6 @@ Return:
 1. Corrected text
 2. List of changes grouped by category (typography / style / grammar / domain)
 3. Severity per change: critical / high / medium / low
-4. «Не проверено» — spaces whose codepoint no tool showed (see «Spaces: only by codepoint»): a
-   separate short list of places, not findings and not counted; leave it out when it is empty
+4. «Не проверено:» — one line with exactly these words, then spaces already in the source text
+   whose codepoint no tool showed (see «Spaces: only by codepoint»), one place per line: a
+   separate short list, not findings and not counted; leave it out when it is empty

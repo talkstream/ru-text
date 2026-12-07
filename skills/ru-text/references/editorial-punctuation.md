@@ -76,30 +76,32 @@ NOT introductory (no commas): ведь, вот, именно, между тем 
 
 ### A.6. Dash at an omitted member (неполное предложение)
 
-When a clause leaves out a member, or part of one, that the reader restores from a parallel clause or from the previous sentence, a dash stands at the gap. (ПАС §16; Розенталь §80.2.) The gap is legal and the dash is the norm.
+When a clause leaves out a member, or part of one, that the reader restores from a parallel clause or from the previous sentence, a dash stands at the gap. (ПАС §16, п. 1 and 3; Розенталь §80.2.) A left-out verb of motion in a simple sentence (п. 2) is taken only in the parallel form of the source's own example, «кто — куда, кто — куда»: the source does not say what restores the verb there, and this section does not go beyond that form.
 
 construction|dash?|example
-parallel parts, the gap restored from the first part|yes|Иные считают портрет работой Ван Дейка, другие — Рембрандта
-omitted verb of motion|yes|Татьяна — в лес, медведь — за нею
-gap restored from the previous sentence|yes|В третьей — хижина пастуха. В четвёртой — водяная мельница.
-short parts after a comma, no pause at the gap|optional|Алёша смотрел на них, а они на него
-low intonational division|optional|одна про коров, другая про овец
+parallel parts, the gap restored from the first part|yes|Одни ждут оплаты, другие — отгрузки
+omitted verb of motion, parallel members (п. 2)|yes|Отец — на рынок, мать — в аптеку
+gap restored from the previous sentence, which stands in the text|yes|В первом зале воссоздан вокзал. Во втором — рынок. В третьем — почта.
+no pause at the gap, short parts after a comma|not required: Розенталь §80.2 puts no dash without a pause, the note to ПАС §16 lets it go|Вера смотрела на него, а он на неё
+low intonational division (note to ПАС §16)|optional|одна про дом, другая про сад
 
-A.6.1. The restored word takes the form its own position demands, not the form it has where it is written: «они стояли…: он — растерянный, она — с вызовом» restores стоял and стояла (Розенталь §80.2); «одна история вызывает другую, а та — третью» restores историю (ПАС §16). A counted noun dropped after a second numeral is no exception: «Ресурса хватит на 44 года; в худшем темпе — на 18» is correct, and 18 governs лет in the reader's head, not on the page. Do not flag the bare numeral, and do not ask for the noun on agreement grounds: no written word carries a wrong form. D.2 checks agreement where the noun is written; I.2 is about one written word serving two governors, which a gap does not have. (No source states this for numerals directly; it follows from the examples above.)
+A.6.1. The restored word takes the form its own position demands, not the form it has where it is written: «они вышли порознь: он — через двор, она — через проходную» restores вышел and вышла (the pattern of Розенталь §80.2); «одна задача рождает другую, а та — третью» restores задачу (the pattern of ПАС §16). A counted noun dropped after a second numeral is no exception: «Ресурса хватит на 44 года; в худшем темпе — на 18» is correct, and 18 governs лет in the reader's head, not on the page. Do not flag the bare numeral, and do not ask for the noun on agreement grounds: no written word carries a wrong form. D.2 checks agreement where the noun is written; I.2 is about one written word serving two governors, which a gap does not have. (No source states this for numerals directly; it follows from the examples above.)
 
-A.6.2. Flag a missing dash only where the text itself forces the pause: the incomplete part follows a semicolon or opens a new sentence, and words stand on both sides of the gap. `…на 44 года; в худшем темпе на 18` -> `…на 44 года; в худшем темпе — на 18`. This condition is our reading of «pause» and of «intonational division»; the sources do not word it this way. After a comma, in short parts, the dash is the author's choice either way (ПАС §16, note): do not add it, do not remove it.
+A.6.2. Flag a missing dash only where the text itself forces the pause: the incomplete part follows a semicolon or opens a new sentence, words stand on both sides of the gap, and the gap is a predicate restored from the first part or from the previous sentence (п. 1 and 3). `…на 44 года; в худшем темпе на 18` -> `…на 44 года; в худшем темпе — на 18`. This condition is our reading of «pause» and of «intonational division»; the sources do not word it this way. The two constructions that the note to §16 names as allowed without a dash are never flagged, after a semicolon or a full stop too: a verb of motion that gives the purpose («Мы к вам, за советом») and a subject characterised by place («Бухгалтер у директора; юрист на выезде»). After a comma, in short parts, the dash is the author's choice either way (ПАС §16, note): do not add it, do not remove it.
 
 A.6.3. Where this rule stays silent:
 
 construction|why|source
-Я в Москву, он в Питер|short parts after a comma; the note to §16 lets the dash go|ПАС §16, п. 2, note
+Я в Москву, он в Питер|short parts after a comma; the note to §16 lets the dash go|ПАС §16, п. 2, note
 Я — в Москву, он — в Питер|dash present: the norm, not an excess|ПАС §16, п. 2
-Алёша смотрел на них, а они на него|no pause, no dash|Розенталь §80.2
-Мне 22 года, а ему 25|the omitted noun is legal; with or without a dash|ПАС §16, note
-Учителя — школьникам|two-part sentence «кто — кому»: another rule|ПАС §17
-Журналисты — в горячих точках|two-part sentence «что — где»: another rule|ПАС §17
-В публике волнение|not an incomplete sentence|ПАС §18
-На душе тоска|not an incomplete sentence|ПАС §18
+Вера смотрела на него, а он на неё|no pause, no dash|Розенталь §80.2
+Мы к вам, за советом|a verb of motion with its purpose: the note lets the dash go, a semicolon or full stop before it changes nothing|ПАС §16, note
+Бухгалтер у директора; юрист на выезде|a subject characterised by place, the predicate left out: the note lets the dash go, also after a semicolon|ПАС §16, note
+Мне 22 года, а ему 25|the dash may be absent at a low division (note to §16); the omitted noun is legal by our reading, see A.6.1|ПАС §16, note (dash); our reading (noun)
+Пенсионерам — скидки|two-part sentence «кто — кому»: another rule|ПАС §17
+Репортёры — на месте событий|two-part sentence «что — где»: another rule|ПАС §17
+В коридоре тишина|not an incomplete sentence|ПАС §18
+На сердце радость|not an incomplete sentence|ПАС §18
 10–15 лет; table cells|a range or a cell, not a gap|R21
 
 A.6.4. The dash at a gap is prescribed, not chosen: AD-1 does not count it (AD-1.9), and AD-1.2 and AD-1.3 do not trim it. The only legitimate edit that removes it is writing the omitted predicate back. Writing the noun back does not close the gap: «в худшем темпе — на 18 лет» still lacks «хватит». Severity: low (punctuation, `scoring.md` Г 7–8 band); the protective clauses A.6.1 and A.6.3 are not findings.

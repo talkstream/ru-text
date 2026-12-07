@@ -72,24 +72,6 @@ correct sentences, and a false positive inside a hard dimension costs more than 
 and do not touch the protected registers, but context decides — «роспись на стене» is
 correct — so the list has to carry its condition with each pair.
 
-**Gapping across numerals that govern different forms** — withdrawn as an error class on 07.12.2026;
-the sources permit the gap. «Ресурса хватит на 44 года; в худшем темпе — на 18». This entry used to
-call the gap ungrammatical and ask for «на 18 лет», on the premise that an omitted word is legal only
-when it has the same form in both places. The letter of the references says otherwise: the example of
-Rosenthal § 80.2 restores «стояли» as «[стоял]» and «[стояла]», and the example of ПАС 2006
-(punctuation § 16) restores «история» as «[историю]»; Rosenthal § 184.5 gives «две смелости: одна —
-привитая воспитанием, другая — …». Where the dropped word is restored, it takes the form its own
-position demands, and no written word carries a wrong form. ПАС § 16 puts a dash at the gap; the
-note to it lets the dash go in short parts with little intonational division. No source was found
-that bans dropping a counted noun after a second numeral, nor one that allows it by name (UNVERIFIED; looked
-in Rosenthal § 80, § 164, § 184, § 205 and ПАС § 15–18). The
-rule that replaced it is `editorial-punctuation.md` § A.6 with the paragraph in AD-1.9: the gap is
-legal, the dash at the gap is prescribed and is not counted by AD-1, a missing dash is flagged
-only after a semicolon or a sentence break, and the numeral is never asked to get its noun back.
-The old evidence — a reader's message of 09.10.2026 and two `ru-check` runs that left the sentence
-alone — does not justify a rule: a rule is justified by the letter of a source, not by a reader's
-report or the outcome of a run (`.claude/CLAUDE.md`, «How a rule earns its place»).
-
 ## Rejected, with the reason, so it is not re-proposed
 
 - **Wandering pronoun / ambiguous reference.** The channels split 2–2, and that split is
@@ -102,6 +84,20 @@ report or the outcome of a run (`.claude/CLAUDE.md`, «How a rule earns its plac
   reproducible without a dictionary of set collocations.
 - **Speech insufficiency** («отредактировал и опубликовал в блог»). Not covered either, and
   rejected for reasons of its own rather than coverage.
+- **Gapping across numerals that govern different forms** («Ресурса хватит на 44 года; в худшем
+  темпе — на 18» → «на 18 лет»). Rejected as an error class on 07.12.2026: the premise «an
+  omitted word is legal only when it has the same form in both places» has no source behind it,
+  and the examples of Rosenthal § 80.2 and ПАС 2006 (punctuation § 16) restore the dropped word
+  in a form different from the written one. No source was found that bans dropping a counted
+  noun after a second numeral, nor one that allows it by name (UNVERIFIED; looked in Rosenthal
+  § 80, § 164, § 184, § 205 and ПАС § 15–18); that the gap is legal is our reading of those
+  examples. The old evidence — a reader's message of 09.10.2026 and two `ru-check` runs that
+  left the sentence alone — does not justify a rule: a rule is justified by the letter of a
+  source, not by a reader's report or the outcome of a run (`.claude/CLAUDE.md`, «How a rule
+  earns its place»). What stands instead is `editorial-punctuation.md` § A.6 with the paragraph
+  in AD-1.9: the dash at the gap is prescribed per ПАС § 16 and is not counted by AD-1; a missing
+  dash is flagged only after a semicolon or a sentence break, a condition that is our reading
+  of «pause», not a source's wording; the numeral is never asked to get its noun back.
 - **Stacked «который» clauses**, **collisions of function words**, **accidental rhyme in
   prose** — protected register, overlap with a rejected candidate, or not objective.
 

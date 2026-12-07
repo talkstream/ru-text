@@ -251,15 +251,17 @@ d=$(fresh_copy)
 perl -i -pe 's{^\*\*Trigger construction:\*\* `U\+002C`}{**Trigger constructions:** `U+002C`}' "$d/$A"
 expect_fail "a singular trigger header turned plural is caught" "13 plural trigger blocks" "$d"
 
+# The block is found by the heading of its rule (AD-4, AD-13), not by a line number: an
+# insertion above it must not break the test.
 # A new singular block — codepoint triggers the service does not read — moves only the total.
 d=$(fresh_copy)
-perl -i -pe 's{^(\*\*Trigger constructions:\*\*)$}{**Trigger construction:** a new codepoint trigger.\n\n$1} if $. == 266' "$d/$A"
+perl -i -pe 'if (/^## /) { $h = $_ } s{^(\*\*Trigger constructions:\*\*)$}{**Trigger construction:** a new codepoint trigger.\n\n$1} if $h =~ /^## AD-4\./' "$d/$A"
 expect_fail "a new singular trigger block is caught" "15 trigger blocks of either number" "$d"
 
 # A top-level heading dropped between a rule and its block cuts the block off: the service no
 # longer reads it, and neither does the window — checksum, block count and items all move.
 d=$(fresh_copy)
-perl -i -pe 's{^(\*\*Trigger constructions:\*\*)$}{## Sources\n\n$1} if $. == 777' "$d/$A"
+perl -i -pe 'if (/^## /) { $h = $_ } s{^(\*\*Trigger constructions:\*\*)$}{## Sources\n\n$1} if $h =~ /^## AD-13\./' "$d/$A"
 expect_fail "a trigger block cut off from its rule by a heading is caught" "11 plural trigger blocks" "$d"
 
 d=$(fresh_copy)
