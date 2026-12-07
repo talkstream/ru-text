@@ -155,8 +155,10 @@ s = between(s, "In Claude Code this is hardened by `disallowed-tools`", "Four li
 wr(p, s)
 for p in ("skills/ru-check/SKILL.md", "skills/ru-score/SKILL.md", "skills/ru-text/SKILL.md"):
     if "disallowed-tools" in rd(p): die(f"{p}: still names disallowed-tools after the transform")
-# A shipped skill must not claim a tool denial that this tree does not carry: any sentence that
-# says a tool is disallowed, denied or forbidden is false here, whatever its spelling.
+# A shipped skill must not claim a tool denial that this tree does not carry. The pattern below
+# catches the wordings that have been used or are likely (disallow…, denied, is/are forbidden or
+# blocked); it is not exhaustive: «unavailable» or «removed from the pool» pass, because the same
+# words state host facts elsewhere in the skills. Review the shipped text when a new wording appears.
 CLAIM = re.compile(r"disallow|\bdenied\b|\b(?:is|are) (?:forbidden|blocked)\b", re.I)
 for p in (q for q in keep if re.fullmatch(r"skills/[^/]+/SKILL\.md", q)):
     for n, l in enumerate(rd(p).split("\n"), 1):

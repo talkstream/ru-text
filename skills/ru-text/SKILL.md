@@ -18,7 +18,7 @@ Credits and recommended reading: `references/sources.md`
 
 **Style priority**: if the user explicitly requests a style (casual, academic, SEO, literary), their prompt overrides these defaults where they conflict. The instructions' own typography is not a style request.
 
-**Reviewing vs. rewriting**: when *checking* or proofreading text or a file, return the corrected version plus a list of changes, each naming its rule — do not silently overwrite the source file. Rewrite a file in place only when the user explicitly asks.
+**Reviewing vs. rewriting**: when proofreading text or a file, return the corrected version plus a list of changes, each naming its rule — do not silently overwrite the file. Rewrite a file in place only when the user explicitly asks.
 
 **Someone else's words stay theirs**: quoted material, code blocks and third-party text inside the user's document are reproduced as-is. Report an issue you see in them if it matters; never rewrite them.
 
@@ -70,7 +70,7 @@ If unresolved, search: `Glob("**/ru-text/references/scoring.md")` and use the pa
 
 | Task | File |
 |---|---|
-| Articles, blog posts, SEO, content | info-style.md |
+| Writing/editing articles, blog posts, SEO, content | info-style.md |
 | Interface text, buttons, errors, microcopy | ux-writing.md |
 | Emails, messenger, business correspondence | business-writing.md |
 | Punctuation review, comma placement | editorial-punctuation.md |
@@ -86,6 +86,6 @@ Before delivering Russian text:
 
 - [ ] Quotes: «» primary, „“ nested
 - [ ] Dashes: — in text (NBSP before it), – in ranges, - only in compounds; max 1–2 per paragraph (a parallel row counts as one; dialogue dashes and dashes at an omitted word, as none); trim to the limit, not to zero; edit a row whole or not at all
-- [ ] NBSP after в, к, с, о, у, и, а, я; check by codepoint, not by eye
+- [ ] NBSP after в, к, с, о, у, и, а, я; check by codepoint; unverifiable is not an error
 - [ ] Ellipsis: … (single char)
 - [ ] No double spaces, no space before punctuation
