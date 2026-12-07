@@ -20,7 +20,10 @@
 # (docs.grok.com), which still names the Cursor paths below; Windsurf's docs are Devin
 # Desktop's, where .devin/skills is the native project path and .windsurf/skills is legacy;
 # Continue.dev has no skills page, its paths are stated in its own repository's issue #11758;
-# Notion's old help URL (notion-ai-skills) is 404.
+# Notion's old help URL (notion-ai-skills) is 404. Cursor's page also loads the Claude and Codex
+# directories «for compatibility». Junie's .agents/skills paths are stated for Junie CLI; the
+# page does not say the IDE plugin reads them. Continue's issue also names $CONTINUE_HOME/skills
+# (CLI); it is not a row because the probe cannot expand an environment variable.
 #
 # Columns: platform <TAB> scope <TAB> path <TAB> source <TAB> read-on
 #   scope: user | project | plugin  — «plugin» means the platform has its own installer and
@@ -37,16 +40,20 @@ Cursor	user	~/.agents/skills	https://docs.grok.com/build/agents-window/skills.md
 Cursor	user	~/.cursor/skills	https://docs.grok.com/build/agents-window/skills.md	2026-12-08
 Cursor	project	.agents/skills	https://docs.grok.com/build/agents-window/skills.md	2026-12-08
 Cursor	project	.cursor/skills	https://docs.grok.com/build/agents-window/skills.md	2026-12-08
-GitHub Copilot	user	~/.agents/skills	https://docs.github.com/en/copilot/concepts/agents/about-agent-skills	2026-12-08
-GitHub Copilot	user	~/.copilot/skills	https://docs.github.com/en/copilot/concepts/agents/about-agent-skills	2026-12-08
-GitHub Copilot	project	.agents/skills	https://docs.github.com/en/copilot/concepts/agents/about-agent-skills	2026-12-08
-GitHub Copilot	project	.github/skills	https://docs.github.com/en/copilot/concepts/agents/about-agent-skills	2026-12-08
-GitHub Copilot	project	.claude/skills	https://docs.github.com/en/copilot/concepts/agents/about-agent-skills	2026-12-08
-Windsurf	user	~/.agents/skills	https://docs.devin.ai/desktop/cascade/skills.md	2026-12-08
-Windsurf	user	~/.config/devin/skills	https://docs.devin.ai/desktop/cascade/skills.md	2026-12-08
-Windsurf	project	.agents/skills	https://docs.devin.ai/desktop/cascade/skills.md	2026-12-08
-Windsurf	project	.devin/skills	https://docs.devin.ai/desktop/cascade/skills.md	2026-12-08
-Windsurf	project	.windsurf/skills	https://docs.devin.ai/desktop/cascade/skills.md	2026-12-08
+Cursor	user	~/.claude/skills	https://docs.grok.com/build/agents-window/skills.md	2026-12-08
+Cursor	user	~/.codex/skills	https://docs.grok.com/build/agents-window/skills.md	2026-12-08
+Cursor	project	.claude/skills	https://docs.grok.com/build/agents-window/skills.md	2026-12-08
+Cursor	project	.codex/skills	https://docs.grok.com/build/agents-window/skills.md	2026-12-08
+GitHub Copilot	user	~/.agents/skills	https://docs.github.com/en/copilot/concepts/customizations/agent-skills	2026-12-08
+GitHub Copilot	user	~/.copilot/skills	https://docs.github.com/en/copilot/concepts/customizations/agent-skills	2026-12-08
+GitHub Copilot	project	.agents/skills	https://docs.github.com/en/copilot/concepts/customizations/agent-skills	2026-12-08
+GitHub Copilot	project	.github/skills	https://docs.github.com/en/copilot/concepts/customizations/agent-skills	2026-12-08
+GitHub Copilot	project	.claude/skills	https://docs.github.com/en/copilot/concepts/customizations/agent-skills	2026-12-08
+Windsurf	user	~/.agents/skills	https://docs.devin.ai/desktop/devin-local/customizations.md	2026-12-08
+Windsurf	user	~/.config/devin/skills	https://docs.devin.ai/desktop/devin-local/customizations.md	2026-12-08
+Windsurf	project	.agents/skills	https://docs.devin.ai/desktop/devin-local/customizations.md	2026-12-08
+Windsurf	project	.devin/skills	https://docs.devin.ai/desktop/devin-local/customizations.md	2026-12-08
+Windsurf	project	.windsurf/skills	https://docs.devin.ai/desktop/devin-local/customizations.md	2026-12-08
 Google Antigravity	user	~/.gemini/config/skills	https://antigravity.google/docs/skills	2026-12-08
 Google Antigravity	project	.agents/skills	https://antigravity.google/docs/skills	2026-12-08
 JetBrains Junie	user	~/.agents/skills	https://junie.jetbrains.com/docs/agent-skills.html	2026-12-08

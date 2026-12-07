@@ -4,7 +4,7 @@ Two ways to use ru-text with Notion: as a Notion AI Custom Skill (standalone) or
 
 ## Option A: Notion AI Custom Skill
 
-Turn any Notion page into a Russian text quality assistant. Requires Notion Business or Enterprise plan.
+The skill connects ru-text to Notion Agent, which then checks the quality of Russian text on any page. Notion's help does not name the plans that include skills (as of 8 December 2026).
 
 ### Setup
 
@@ -70,7 +70,7 @@ Score the text quality of my Notion page "About us" using /ru-text:ru-score.
 
 ## Способ А: навык Notion AI
 
-Любая страница Notion превращается в ассистента по качеству русского текста. Нужен Notion Business или Enterprise.
+Навык подключает ru-text к Notion Agent: на любой странице он проверяет качество русского текста. Справка Notion не называет тарифы, на которых доступны навыки (по состоянию на 8 декабря 2026 года).
 
 ### Настройка
 

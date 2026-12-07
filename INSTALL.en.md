@@ -7,7 +7,7 @@ hand to an AI agent, and it installs the skill itself. Come here in three cases:
 hand, the agent got it wrong, or the platform installs through its own tool rather than a
 file copy.
 
-Every path below comes from the vendor's documentation and is recorded machine-readably in
+Every path below comes from the tool makers' documentation. Continue.dev has no skills page, so its paths come from an issue in the project's repository. The same paths are recorded machine-readably in
 [`tools/install-paths.tsv`](tools/install-paths.tsv), with the source URL and the date it was
 last read. To check that a skill actually landed where it should:
 `tools/probe-install.sh check <sandbox> <platform>`.
@@ -21,9 +21,9 @@ Five platforms converged on one location: **`~/.agents/skills/`** for a user-lev
 |---|---|---|
 | Codex CLI | yes | yes |
 | Cursor | yes | yes |
-| Windsurf | yes | yes |
+| Windsurf (now Devin Desktop) | yes | yes |
 | GitHub Copilot | yes | yes |
-| JetBrains Junie | yes | yes, in a trusted project |
+| JetBrains Junie (Junie CLI) | yes | yes, in a trusted project |
 | Google Antigravity | no | yes |
 
 So one install covers most of the field:
@@ -82,6 +82,7 @@ These platforms either do not read the shared directory, or read more than it.
 | Windsurf (now Devin Desktop) | `.devin/skills/` | project; the former `.windsurf/skills/` is still read |
 | Cursor | `~/.cursor/skills/` | user |
 | Cursor | `.cursor/skills/` | project |
+| Cursor | `~/.claude/skills/`, `~/.codex/skills/`, `.claude/skills/`, `.codex/skills/` | for compatibility with Claude Code and Codex |
 | GitHub Copilot | `~/.copilot/skills/` | user |
 | GitHub Copilot | `.github/skills/`, `.claude/skills/` | project |
 | JetBrains Junie | `~/.junie/skills/`, `.junie/skills/` | user and project, native directory |
@@ -89,7 +90,7 @@ These platforms either do not read the shared directory, or read more than it.
 | Cline | `~/.cline/skills/` | user |
 | Cline | `.cline/skills/`, `.clinerules/skills/`, `.claude/skills/` | project |
 
-Junie reads the shared project directory `.agents/skills/` only in a trusted project.
+Junie CLI reads the shared directory `.agents/skills/` only in a trusted project. The documentation does not say whether the Junie plugin in the IDE reads it.
 
 ## Platforms with their own installer
 
@@ -155,10 +156,10 @@ unambiguous skills. Published on [ClawHub](https://clawhub.ai/talkstream/ru-text
 
 Two paths; details in [notion/README.md](notion/README.md).
 
-**The Notion AI skill** requires a Business or Enterprise plan. Copy
+**The skill for Notion Agent.** Copy
 [the template page](notion/ru-text-notion-skill.md) into Notion, open the page menu (three
 dots) → **Use with AI** → **Use as AI skill**. Then select text and pick «ru-text» from the
-menu, or type `@ru-text` in an agent chat.
+menu, or type `/` in a Notion Agent chat and pick the skill.
 
 **Notion via MCP** works with Claude Code and does not depend on the plan: install ru-text in
 Claude Code, connect the [Notion MCP server](https://developers.notion.com/guides/mcp/get-started-with-mcp),

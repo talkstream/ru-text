@@ -6,9 +6,10 @@
 ИИ-агенту, и он поставит навык сам. Сюда стоит заглянуть в трёх случаях: агента под рукой
 нет, агент ошибся, или площадка ставит навык не файлом, а своим установщиком.
 
-Все пути ниже взяты из документации вендоров и записаны машиночитаемо в
-[`tools/install-paths.tsv`](tools/install-paths.tsv) — с адресом источника и датой, когда
-его читали. Проверить, что навык лёг куда надо, можно командой
+Все пути ниже взяты из документации разработчиков инструментов. Для Continue.dev отдельной
+страницы о навыках нет, поэтому его пути взяты из обращения в репозитории проекта. Те же пути
+записаны в машиночитаемом виде в [`tools/install-paths.tsv`](tools/install-paths.tsv) — с адресом
+источника и датой, когда его читали. Проверить, что навык лёг куда надо, можно командой
 `tools/probe-install.sh check <песочница> <площадка>`.
 
 ## Общий каталог
@@ -20,9 +21,9 @@
 |---|---|---|
 | Codex CLI | да | да |
 | Cursor | да | да |
-| Windsurf | да | да |
+| Windsurf (теперь Devin Desktop) | да | да |
 | GitHub Copilot | да | да |
-| JetBrains Junie | да | да, в проекте, которому вы доверяете |
+| JetBrains Junie (Junie CLI) | да | да, в доверенном проекте |
 | Google Antigravity | нет | да |
 
 Поэтому одна установка закрывает почти всё:
@@ -81,6 +82,7 @@ npx skillsbd add talkstream/ru-text/ru-text
 | Windsurf (теперь Devin Desktop) | `.devin/skills/` | проект; прежний `.windsurf/skills/` тоже читается |
 | Cursor | `~/.cursor/skills/` | пользователь |
 | Cursor | `.cursor/skills/` | проект |
+| Cursor | `~/.claude/skills/`, `~/.codex/skills/`, `.claude/skills/`, `.codex/skills/` | для совместимости с Claude Code и Codex |
 | GitHub Copilot | `~/.copilot/skills/` | пользователь |
 | GitHub Copilot | `.github/skills/`, `.claude/skills/` | проект |
 | JetBrains Junie | `~/.junie/skills/`, `.junie/skills/` | пользователь и проект, родной каталог |
@@ -88,7 +90,7 @@ npx skillsbd add talkstream/ru-text/ru-text
 | Cline | `~/.cline/skills/` | пользователь |
 | Cline | `.cline/skills/`, `.clinerules/skills/`, `.claude/skills/` | проект |
 
-Общий каталог проекта `.agents/skills/` Junie читает только в проекте, которому вы доверяете.
+Общий каталог `.agents/skills/` Junie CLI читает только в доверенном проекте. Читает ли его плагин Junie в IDE, документация не говорит.
 
 ## Площадки со своим установщиком
 
@@ -154,10 +156,10 @@ openclaw skills install @talkstream/ru-text
 
 Два пути, подробности — в [notion/README.md](notion/README.md).
 
-**Навык Notion AI** требует тарифа Business или Enterprise. Скопируйте
+**Навык для Notion Agent.** Скопируйте
 [шаблон-страницу](notion/ru-text-notion-skill.md) в Notion, откройте меню страницы (три
-точки) → **Use with AI** → **Use as AI skill**. Дальше выделяете текст и выбираете «ru-text»
-из меню, либо пишете `@ru-text` в чате агента.
+точки) → **Use with AI** → **Use as AI skill**. Затем выделите текст и выберите «ru-text»
+в меню или наберите `/` в чате Notion Agent и выберите навык.
 
 **Notion через MCP** работает с Claude Code и не зависит от тарифа: поставьте ru-text в
 Claude Code, подключите [Notion MCP-сервер](https://developers.notion.com/guides/mcp/get-started-with-mcp)
