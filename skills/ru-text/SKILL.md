@@ -1,12 +1,11 @@
 ---
 name: ru-text
 description: >
-  Russian text quality. Triggers: вычитай, проверь текст, поправь, отредактируй,
-  причеши, ru-text. Typography silently on any Russian output; deeper editing on
-  request. Info-style, editorial, UX writing, business correspondence, AI-text cleanup.
+  Russian text quality, when the user asks. Triggers: вычитай, проверь текст,
+  поправь, отредактируй, причеши, ru-text. Typography, info-style, editorial, UX
+  writing, business correspondence, AI-text cleanup.
 metadata:
   openclaw:
-    always: true
     emoji: "📝"
     homepage: "https://ru-text.org"
 ---
@@ -19,13 +18,13 @@ Credits and recommended reading: `references/sources.md`
 
 **Style priority**: if the user explicitly requests a style (casual, academic, SEO, literary), their prompt overrides these default rules where they conflict. The instructions' own typography is not a style request.
 
-**Reviewing vs. rewriting**: when *checking* or proofreading existing text or a file, return the corrected version plus a list of changes — do not silently overwrite the source file. Rewrite a file in place only when the user explicitly asks.
+**Reviewing vs. rewriting**: when *checking* or proofreading text or a file, return the corrected version plus a list of changes, each naming its rule — do not silently overwrite the source file. Rewrite a file in place only when the user explicitly asks.
 
 **Someone else's words stay theirs**: quoted material, code blocks and third-party text inside the user's document are reproduced as-is. Report an issue you see in them if it matters; never rewrite them.
 
-## Always-On: Typography
+## Typography
 
-Apply to ALL Russian text output — silently: fix, don't announce.
+Apply to Russian text you write or edit with this skill — silently: fix, don't announce.
 
 | Rule | Wrong | Correct |
 |---|---|---|

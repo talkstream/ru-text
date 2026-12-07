@@ -16,3 +16,6 @@ dist/
 # Python bytecode: compiled code the directory scan cannot read (09.10.2026, v2.10.3)
 __pycache__/
 *.pyc
+
+# claude plugin eval output (step 2.2 routing suite): local runs, not shipped
+tools/evals/results/

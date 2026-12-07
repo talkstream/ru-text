@@ -708,9 +708,14 @@ python3 - "$d/skills/ru-text/SKILL.md" <<'PY'
 import io, sys
 p = sys.argv[1]
 s = io.open(p, encoding='utf-8').read()
-s = s.replace('  Russian text quality. Triggers: ',
+old = '  Russian text quality, when the user asks. Triggers: '
+# An anchor that no longer matches turns the corruption into a no-op, and the case then fails
+# with a misleading «PASSED on corrupted input» — it did, when 3.0 reworded the description.
+# Refuse instead, naming the anchor.
+assert s.count(old) == 1, 'fixture anchor not found: ' + old
+s = s.replace(old,
               '  Russian text quality for typography, info-style, editorial, UX writing and\n'
-              '  business correspondence, plus AI-text cleanup. Triggers: ')
+              '  business correspondence, plus AI-text cleanup, when the user asks. Triggers: ')
 io.open(p, 'w', encoding='utf-8').write(s)
 PY
 expect_version "Russian phrases pushed past the head are caught" "past character" "$d"
@@ -721,7 +726,9 @@ python3 - "$d/skills/ru-text/SKILL.md" <<'PY'
 import io, sys
 p = sys.argv[1]
 s = io.open(p, encoding='utf-8').read()
-s = s.replace('  причеши, ru-text.', '  причеши, ru-text. ' + ('padding words to overflow the budget ' * 3))
+old = 'причеши, ru-text.'
+assert s.count(old) == 1, 'fixture anchor not found: ' + old
+s = s.replace(old, old + ' ' + ('padding words to overflow the budget ' * 3))
 io.open(p, 'w', encoding='utf-8').write(s)
 PY
 expect_version "a description over the budget is caught" "over our budget" "$d"

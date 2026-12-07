@@ -29,7 +29,7 @@
 
 Your AI agent is already putting your thoughts into Russian, and it shows: straight quotes where the language wants guillemets, a hyphen where it wants an em dash, "в целях повышения эффективности" ("with a view to increasing the efficiency of"), "Отличный вопрос!" ("Great question!"). The thought is yours; the voice is a machine's.
 
-ru-text is a Russian proofreading skill for AI agents. It works inside the agent and cleans this up as it goes: typography, bureaucratic register, and seventeen tells of machine-written text (neuroslop). For every edit it gives you the fragment and the rule behind it.
+ru-text is a Russian proofreading skill for AI agents. It works inside the agent and, when you ask, cleans this up: typography, bureaucratic register, and seventeen tells of machine-written text (neuroslop). For every edit it gives you the fragment and the rule behind it.
 
 Your words, your style and your tone it does not touch: those are not errors. And it will not rewrite your file until you ask it to.
 
@@ -59,7 +59,7 @@ Three short moves.
 
 **You write, you ask for a proofread.** "Вычитай это письмо" ("proofread this email"). Back comes the corrected text and a list: what was replaced and under which rule. You need not accept all of it — the rule is named, so there is something to argue with.
 
-**The agent writes, and it cleans as it goes.** In text the agent writes itself, typography is applied silently: quotes, dashes, non-breaking spaces. That is the norm of the language, and there is nothing to report.
+**The agent writes, and the skill cleans when it is called.** In text the agent writes with the skill, typography is applied silently: quotes, dashes, non-breaking spaces. That is the norm of writing, and nobody reports it. If you want typography all the time, add the line «Русский текст пиши с навыком ru-text» ("write Russian text with the ru-text skill") to the agent's standing instructions: in Claude Code that is the CLAUDE.md file, in the Claude app the project instructions or personal preferences.
 
 **Before publishing, ask for a score.** "Оцени этот текст по ru-text" ("score this text with ru-text"): 0–10 across five dimensions, and every finding comes with a quotation and the rule. The score can be checked line by line and argued with.
 
@@ -109,7 +109,7 @@ On a landing page and in documentation, "команда профессионал
 
 **Your request outranks the rules.** Say "пиши разговорно" ("write it conversationally") and it will be conversational. Academic, legal, SEO, literary — the same. These are defaults, and a direct request from you cancels them.
 
-**You issue the mandate.** The install sentence asks the agent to invoke the skill when the work is about the quality of Russian text, or when you name ru-text directly. Want it narrower: "вызывай ru-text, только когда я прошу вычитку" ("invoke ru-text only when I ask for a proofread"). Want it wider: "вызывай ru-text на любом русском тексте" ("invoke ru-text on any Russian text"). The agent follows your wording.
+**You issue the mandate.** The install sentence asks the agent to invoke the skill when the work is about the quality of Russian text, or when you name ru-text directly. Want it narrower: "вызывай ru-text, только когда я прошу вычитку" ("invoke ru-text only when I ask for a proofread"). Want it wider: "Русский текст пиши с навыком ru-text" ("write Russian text with the ru-text skill"). The agent follows your wording.
 
 **Nothing is rewritten silently.** When it checks, the skill hands back the corrected version and a list of the changes; it edits your file only if you asked for that directly.
 
@@ -121,9 +121,9 @@ On a landing page and in documentation, "команда профессионал
 
 ru-text does not run the whole corpus over every paragraph — that would be waste, and you would be the one paying for it.
 
-One file stays in context permanently (4 kilobytes): the typography table and the top of the stop-word list. The references sit beside it and load when their turn comes. Say "вычитай" and the skill reads the whole corpus.
+When the skill is called, one file is in context (4 kilobytes): the typography table and the most frequent stop-words. The references sit beside it and load only when needed. Say "полная вычитка" or "прогони ru-text" ("full proofread", "run ru-text") and the skill reads the whole corpus.
 
-When the agent checks itself, a fast pass runs: typography and stop-words — the things a single line decides. If five findings accumulate, or a trace of machine writing shows up, the pass expands into a full proofread on its own. The tells themselves it does not judge: each carries a carve-out naming where the device is legitimate, and the carve-outs live only in the full reference. And the fast pass never calls itself a full proofread.
+If your instructions ask the agent to check its own text (a line in CLAUDE.md, say), a fast pass runs: typography and stop-words — the things a single line decides. If five findings accumulate, or a tell of machine writing shows up, the pass expands into a full proofread on its own. The tells themselves it does not judge: each carries a carve-out naming where the device is legitimate, and the carve-outs live only in the full reference. And the fast pass never calls itself a full proofread.
 
 ## The corpus
 
@@ -153,7 +153,7 @@ The corpus sits in 10 reference files, and they load on demand. Open any of them
 This release refreshes the README and gathers in one place the main points of versions 2.4–2.9.
 
 - **The analysis in Claude Code runs on Sonnet.** The `SKILL.md` of `/ru-text:ru-check` sets `model: sonnet` and `effort: medium`, and tells it to read the references by a direct path; the search stays as the fallback.
-- **In general and web text a percent sign is written flush against the number:** `100%`, not `100 %`. An ordinary space allows a line break, and the sign can end up at the start of the next line. The rule sits in the always-on table. The typography of the instructions themselves (a template with `100 %`, say) is a habit, not a request about style.
+- **In general and web text a percent sign is written flush against the number:** `100%`, not `100 %`. An ordinary space allows a line break, and the sign can end up at the start of the next line. The rule sits in the skill's typography table. If your instructions or a template have `100 %`, that is a habit, not a request about style: in the text the agent writes `100%`.
 - **An ellipsis inside a sentence takes no space before it and a space after it.** At the start and at the end of a sentence the ellipsis sits flush against the word. An omission in a quotation is set the same way as a pause. The contradiction between the two ellipsis rules is resolved.
 - **Digit grouping and the decimal comma no longer quarrel.** `1,500,000` has two commas: they go, and spaces take their place. The rule forbids removing a single comma: it may be a decimal fraction.
 - **The full stop after a unit of measurement stays when it ends the sentence:** "Вес 5 кг." ("Weight 5 kg.") does not run into the next sentence.
