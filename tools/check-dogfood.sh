@@ -465,6 +465,13 @@ CLAIMS = [
     # The Codex manifest's listing text (2.10.1): the OpenAI directory shows it as the long
     # description, so it states the count to users like a README does.
     ('.codex-plugin/plugin.json', '{EN} tells of machine-written Russian'),
+    # The one-line descriptor of every manifest (3.0, plan step 2.4): catalogues show it as the listing line.
+    ('.claude-plugin/plugin.json', '{EN} tells of machine-written text,'),
+    ('.claude-plugin/marketplace.json', '{EN} tells of machine-written text,'),
+    ('.codex-plugin/plugin.json', '{EN} tells of machine-written text,'),
+    ('.cursor-plugin/plugin.json', '{EN} tells of machine-written text,'),
+    ('gemini-extension.json', '{EN} tells of machine-written text,'),
+    ('openclaw.plugin.json', '{EN} tells of machine-written text,'),
     # The roadmaps describe the corpus in the present tense — «Those are v2.0 and they are
     # finished» — so they are consumers, not history, and the wholesale `docs/` exemption
     # was hiding three of them at the previous count.

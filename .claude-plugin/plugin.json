@@ -2,7 +2,7 @@
   "name": "ru-text",
   "displayName": "ru-text",
   "version": "2.10.10",
-  "description": "Russian text quality for AI agents — neuroslop cleanup, typography, information style, editorial standards, UX writing, business correspondence. Scores text 0–10. 2,000+ linguistic atoms.",
+  "description": "Russian text quality for AI agents, when you ask: typography, bureaucratic register, seventeen tells of machine-written text, information style, UX writing, business correspondence. Scores text 0–10. Over 2,000 linguistic atoms.",
   "author": {
     "name": "Arseniy Kamyshev",
     "email": "nafigator@gmail.com",
@@ -19,7 +19,6 @@
   "keywords": [
     "russian",
     "neuroslop",
-    "ai-text-detection",
     "typography",
     "proofreading",
     "editorial",
