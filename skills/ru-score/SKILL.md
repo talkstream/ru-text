@@ -47,6 +47,12 @@ alongside it. Locate that folder once, then read the named files from it:
 
 3. **Evaluate each dimension separately** — score in this order:
    - **T — Типографика** (weight 0.15): quotes, dashes, spaces, special characters per `typography.md`
+     Judge a space (non-breaking or ordinary) only from a codepoint a tool has shown you; you cannot
+     tell U+00A0 from an ordinary space by eye, and this command has no tool that prints codepoints
+     for text passed in the request. A space you could not verify is **not a deduction**: do not
+     lower T for it and do not cite it as an issue; list the places in one short line «Не проверено:
+     …» under the table. Quotes, dashes, `...`, a missing space and a glued unit need no codepoint
+     and count as usual
    - **Ч — Чистота языка** (weight 0.25): stop-words, bureaucratic language, clichés, passive voice per `info-style.md` + `anti-patterns.md`
    - **Г — Грамотность** (weight 0.20): punctuation, agreement, tautology per `editorial-grammar.md` + `editorial-punctuation.md`
    - **С — Структура** (weight 0.20): logical flow, paragraphs, transitions, heading use per `info-style.md` structure section + `addenda.md`
