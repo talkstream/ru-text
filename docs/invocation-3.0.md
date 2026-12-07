@@ -106,3 +106,21 @@ directory build keeps `name`, `description` and `allowed-tools` only, so there t
 (developers.openai.com/codex/skills.md, «Optional metadata»), so we do not set one. `false` there would
 mean only an explicit `$ru-text` calls the skill, which contradicts the trigger words in the description.
 `short_description` in `agents/openai.yaml` and `agents/gemini.yaml` follows the 3.0 descriptor.
+
+## A no-break space does not survive a chat reply
+
+Measured 07.12.2026 (probe in the session scratchpad, `nbsp-probe/probe.py`), Claude Code 2.1.337: Haiku 5.5
+and Sonnet 5.5, asked through `claude -p` to repeat verbatim a string with three U+00A0, returned it with
+none. In all 10 golden transcripts the assistant replies carry no U+00A0 while the inputs carry them. Where
+the character is lost, in the model or in the serialisation, is not verified. So no skill can promise that
+its reply contains a no-break space.
+
+What the text now says, by surface:
+
+- `ru-text`: quotes and dashes are set silently; the READMEs claim no no-break space in a chat reply.
+- `ru-check`: where a no-break space belongs and the check's own correction introduces it (or the source
+  visibly lacks it), it marks the place with «⍽» (U+237D) in the corrected text and the table, and says once
+  that the marker stands for U+00A0. It never states that a space it printed is non-breaking. A space already
+  in the source is judged only from a codepoint a tool has shown; none of its tools shows one, so those
+  places go to «Не проверено:».
+- `ru-score` writes no corrected text and claims nothing about a written space.
