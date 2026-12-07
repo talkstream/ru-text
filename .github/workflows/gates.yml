@@ -12,7 +12,9 @@ name: gates
 
 on:
   push:
-    branches: [main]
+    # v3 is the 3.0 work branch: main gets one merge at the release, so without this the branch
+    # would reach the release having never run CI (late arbiter check of stage 2, 07.12.2026).
+    branches: [main, v3]
   pull_request:
 
 permissions:
