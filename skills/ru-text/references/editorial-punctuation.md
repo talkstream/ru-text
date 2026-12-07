@@ -104,7 +104,7 @@ construction|why|source
 На сердце радость|not an incomplete sentence|ПАС §18
 10–15 лет; table cells|a range or a cell, not a gap|R21
 
-A.6.4. The dash at a gap is prescribed, not chosen, except in short parts after a comma, where A.6.2 leaves it to the author: AD-1 does not count it (AD-1.9), and AD-1.2 and AD-1.3 do not trim it. The only legitimate edit that removes it is writing the omitted predicate back. Writing the noun back does not close the gap: «в худшем темпе — на 18 лет» still lacks «хватит». Severity: low (punctuation, `scoring.md` Г 7–8 band); the protective clauses A.6.1 and A.6.3 are not findings.
+A.6.4. The dash at a gap is not a stylistic dash. Where the norm prescribes it, and also after a comma in short parts, where A.6.2 leaves it to the author and forbids removing it, AD-1 does not count it (AD-1.9), and AD-1.2 and AD-1.3 do not trim it. The only legitimate edit that removes it is writing the omitted predicate back. Writing the noun back does not close the gap: «в худшем темпе — на 18 лет» still lacks «хватит». Severity: low (punctuation, `scoring.md` Г 7–8 band); the protective clauses A.6.1 and A.6.3 are not findings.
 
 ---
 
