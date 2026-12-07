@@ -14,7 +14,7 @@ last read. To check that a skill actually landed where it should:
 
 ## The shared directory
 
-Four platforms converged on one location: **`~/.agents/skills/`** for a user-level install and
+Five platforms converged on one location: **`~/.agents/skills/`** for a user-level install and
 **`.agents/skills/`** inside a project.
 
 | Platform | Reads `~/.agents/skills/` | Reads `.agents/skills/` |
@@ -23,6 +23,7 @@ Four platforms converged on one location: **`~/.agents/skills/`** for a user-lev
 | Cursor | yes | yes |
 | Windsurf | yes | yes |
 | GitHub Copilot | yes | yes |
+| JetBrains Junie | yes | yes, in a trusted project |
 | Google Antigravity | no | yes |
 
 So one install covers most of the field:
@@ -77,17 +78,18 @@ These platforms either do not read the shared directory, or read more than it.
 | Platform | Directory | Scope |
 |---|---|---|
 | Google Antigravity | `~/.gemini/config/skills/` | user; read by Antigravity, Antigravity IDE and Antigravity CLI |
-| Windsurf | `~/.codeium/windsurf/skills/` | user, Cascade's native directory |
-| Windsurf | `.windsurf/skills/` | project |
+| Windsurf (now Devin Desktop) | `~/.config/devin/skills/` | user, native directory |
+| Windsurf (now Devin Desktop) | `.devin/skills/` | project; the former `.windsurf/skills/` is still read |
 | Cursor | `~/.cursor/skills/` | user |
 | Cursor | `.cursor/skills/` | project |
 | GitHub Copilot | `~/.copilot/skills/` | user |
-| GitHub Copilot | `.github/skills/` | project |
-| JetBrains Junie | `.junie/skills/` | project, the only option |
-| Continue.dev | `.continue/skills/` | project |
-| Cline | `.cline/skills/` | project |
+| GitHub Copilot | `.github/skills/`, `.claude/skills/` | project |
+| JetBrains Junie | `~/.junie/skills/`, `.junie/skills/` | user and project, native directory |
+| Continue.dev | `.continue/skills/`, `.claude/skills/` | project |
+| Cline | `~/.cline/skills/` | user |
+| Cline | `.cline/skills/`, `.clinerules/skills/`, `.claude/skills/` | project |
 
-Junie does not read the shared directory at all — it needs `.junie/skills/` specifically.
+Junie reads the shared project directory `.agents/skills/` only in a trusted project.
 
 ## Platforms with their own installer
 

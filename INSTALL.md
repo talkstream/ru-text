@@ -13,7 +13,7 @@
 
 ## Общий каталог
 
-Четыре площадки сошлись на одном месте: **`~/.agents/skills/`** для установки на уровне
+Пять площадок сошлись на одном месте: **`~/.agents/skills/`** для установки на уровне
 пользователя и **`.agents/skills/`** внутри проекта.
 
 | Площадка | Читает `~/.agents/skills/` | Читает `.agents/skills/` |
@@ -22,6 +22,7 @@
 | Cursor | да | да |
 | Windsurf | да | да |
 | GitHub Copilot | да | да |
+| JetBrains Junie | да | да, в проекте, которому вы доверяете |
 | Google Antigravity | нет | да |
 
 Поэтому одна установка закрывает почти всё:
@@ -76,17 +77,18 @@ npx skillsbd add talkstream/ru-text/ru-text
 | Площадка | Каталог | Область |
 |---|---|---|
 | Google Antigravity | `~/.gemini/config/skills/` | пользователь; читают Antigravity, Antigravity IDE и Antigravity CLI |
-| Windsurf | `~/.codeium/windsurf/skills/` | пользователь, родной каталог Cascade |
-| Windsurf | `.windsurf/skills/` | проект |
+| Windsurf (теперь Devin Desktop) | `~/.config/devin/skills/` | пользователь, родной каталог |
+| Windsurf (теперь Devin Desktop) | `.devin/skills/` | проект; прежний `.windsurf/skills/` тоже читается |
 | Cursor | `~/.cursor/skills/` | пользователь |
 | Cursor | `.cursor/skills/` | проект |
 | GitHub Copilot | `~/.copilot/skills/` | пользователь |
-| GitHub Copilot | `.github/skills/` | проект |
-| JetBrains Junie | `.junie/skills/` | проект, единственный вариант |
-| Continue.dev | `.continue/skills/` | проект |
-| Cline | `.cline/skills/` | проект |
+| GitHub Copilot | `.github/skills/`, `.claude/skills/` | проект |
+| JetBrains Junie | `~/.junie/skills/`, `.junie/skills/` | пользователь и проект, родной каталог |
+| Continue.dev | `.continue/skills/`, `.claude/skills/` | проект |
+| Cline | `~/.cline/skills/` | пользователь |
+| Cline | `.cline/skills/`, `.clinerules/skills/`, `.claude/skills/` | проект |
 
-Junie в общий каталог не смотрит вовсе — ему нужен именно `.junie/skills/`.
+Общий каталог проекта `.agents/skills/` Junie читает только в проекте, которому вы доверяете.
 
 ## Площадки со своим установщиком
 

@@ -11,9 +11,16 @@
 # skills live in $HOME/.agents/skills. The repository is what an agent reads first, so the
 # repository has to be the place the true path is written down.
 #
-# The headline the rows show: ~/.agents/skills is read by Codex, Cursor, Windsurf AND
-# GitHub Copilot. It is not a convention one vendor invented — it is where four of them
-# converged, and it is what the skills CLI writes to. Everything else is an exception.
+# The headline the rows show: ~/.agents/skills is read by Codex, Cursor, Windsurf (now Devin
+# Desktop), GitHub Copilot AND JetBrains Junie. It is not a convention one vendor invented —
+# it is where five of them converged, and it is what the skills CLI writes to. Everything
+# else is an exception.
+#
+# Re-read on 08.12.2026: cursor.com/docs/skills.md answers 308 with the Grok Build page
+# (docs.grok.com), which still names the Cursor paths below; Windsurf's docs are Devin
+# Desktop's, where .devin/skills is the native project path and .windsurf/skills is legacy;
+# Continue.dev has no skills page, its paths are stated in its own repository's issue #11758;
+# Notion's old help URL (notion-ai-skills) is 404.
 #
 # Columns: platform <TAB> scope <TAB> path <TAB> source <TAB> read-on
 #   scope: user | project | plugin  — «plugin» means the platform has its own installer and
@@ -24,26 +31,35 @@
 # probe-install.sh asserts the CONTENT of these paths; it cannot tell you a vendor moved one.
 
 platform	scope	path	source	read-on
-Codex CLI	user	~/.agents/skills	https://learn.chatgpt.com/docs/build-skills.md	2026-07-28
-Codex CLI	project	.agents/skills	https://learn.chatgpt.com/docs/build-skills.md	2026-07-28
-Cursor	user	~/.agents/skills	https://cursor.com/docs/skills.md	2026-07-28
-Cursor	user	~/.cursor/skills	https://cursor.com/docs/skills.md	2026-07-28
-Cursor	project	.agents/skills	https://cursor.com/docs/skills.md	2026-07-28
-Cursor	project	.cursor/skills	https://cursor.com/docs/skills.md	2026-07-28
-GitHub Copilot	user	~/.agents/skills	https://docs.github.com/en/copilot/concepts/agents/about-agent-skills	2026-07-28
-GitHub Copilot	user	~/.copilot/skills	https://docs.github.com/en/copilot/concepts/agents/about-agent-skills	2026-07-28
-GitHub Copilot	project	.agents/skills	https://docs.github.com/en/copilot/concepts/agents/about-agent-skills	2026-07-28
-GitHub Copilot	project	.github/skills	https://docs.github.com/en/copilot/concepts/agents/about-agent-skills	2026-07-28
-Windsurf	user	~/.agents/skills	https://docs.devin.ai/desktop/cascade/skills	2026-07-28
-Windsurf	user	~/.codeium/windsurf/skills	https://docs.devin.ai/desktop/cascade/skills	2026-07-28
-Windsurf	project	.agents/skills	https://docs.devin.ai/desktop/cascade/skills	2026-07-28
-Windsurf	project	.windsurf/skills	https://docs.devin.ai/desktop/cascade/skills	2026-07-28
-Google Antigravity	user	~/.gemini/config/skills	https://antigravity.google/docs/skills	2026-07-28
-Google Antigravity	project	.agents/skills	https://antigravity.google/docs/skills	2026-07-28
-JetBrains Junie	project	.junie/skills	https://github.com/vercel-labs/skills	2026-07-28
-Continue.dev	project	.continue/skills	https://github.com/vercel-labs/skills	2026-07-28
-Cline	project	.cline/skills	https://github.com/vercel-labs/skills	2026-07-28
-Claude Code	plugin	-	https://code.claude.com/docs/en/discover-plugins	2026-07-28
-Gemini CLI	plugin	-	https://github.com/talkstream/ru-text	2026-07-28
-OpenClaw	plugin	-	https://clawhub.ai/talkstream/ru-text	2026-07-28
-Notion	plugin	-	https://www.notion.com/help/notion-ai-skills	2026-07-28
+Codex CLI	user	~/.agents/skills	https://learn.chatgpt.com/docs/build-skills.md	2026-12-08
+Codex CLI	project	.agents/skills	https://learn.chatgpt.com/docs/build-skills.md	2026-12-08
+Cursor	user	~/.agents/skills	https://docs.grok.com/build/agents-window/skills.md	2026-12-08
+Cursor	user	~/.cursor/skills	https://docs.grok.com/build/agents-window/skills.md	2026-12-08
+Cursor	project	.agents/skills	https://docs.grok.com/build/agents-window/skills.md	2026-12-08
+Cursor	project	.cursor/skills	https://docs.grok.com/build/agents-window/skills.md	2026-12-08
+GitHub Copilot	user	~/.agents/skills	https://docs.github.com/en/copilot/concepts/agents/about-agent-skills	2026-12-08
+GitHub Copilot	user	~/.copilot/skills	https://docs.github.com/en/copilot/concepts/agents/about-agent-skills	2026-12-08
+GitHub Copilot	project	.agents/skills	https://docs.github.com/en/copilot/concepts/agents/about-agent-skills	2026-12-08
+GitHub Copilot	project	.github/skills	https://docs.github.com/en/copilot/concepts/agents/about-agent-skills	2026-12-08
+GitHub Copilot	project	.claude/skills	https://docs.github.com/en/copilot/concepts/agents/about-agent-skills	2026-12-08
+Windsurf	user	~/.agents/skills	https://docs.devin.ai/desktop/cascade/skills.md	2026-12-08
+Windsurf	user	~/.config/devin/skills	https://docs.devin.ai/desktop/cascade/skills.md	2026-12-08
+Windsurf	project	.agents/skills	https://docs.devin.ai/desktop/cascade/skills.md	2026-12-08
+Windsurf	project	.devin/skills	https://docs.devin.ai/desktop/cascade/skills.md	2026-12-08
+Windsurf	project	.windsurf/skills	https://docs.devin.ai/desktop/cascade/skills.md	2026-12-08
+Google Antigravity	user	~/.gemini/config/skills	https://antigravity.google/docs/skills	2026-12-08
+Google Antigravity	project	.agents/skills	https://antigravity.google/docs/skills	2026-12-08
+JetBrains Junie	user	~/.agents/skills	https://junie.jetbrains.com/docs/agent-skills.html	2026-12-08
+JetBrains Junie	user	~/.junie/skills	https://junie.jetbrains.com/docs/agent-skills.html	2026-12-08
+JetBrains Junie	project	.agents/skills	https://junie.jetbrains.com/docs/agent-skills.html	2026-12-08
+JetBrains Junie	project	.junie/skills	https://junie.jetbrains.com/docs/agent-skills.html	2026-12-08
+Continue.dev	project	.continue/skills	https://github.com/continuedev/continue/issues/11758	2026-12-08
+Continue.dev	project	.claude/skills	https://github.com/continuedev/continue/issues/11758	2026-12-08
+Cline	user	~/.cline/skills	https://docs.cline.bot/customization/skills.md	2026-12-08
+Cline	project	.cline/skills	https://docs.cline.bot/customization/skills.md	2026-12-08
+Cline	project	.clinerules/skills	https://docs.cline.bot/customization/skills.md	2026-12-08
+Cline	project	.claude/skills	https://docs.cline.bot/customization/skills.md	2026-12-08
+Claude Code	plugin	-	https://code.claude.com/docs/en/discover-plugins.md	2026-12-08
+Gemini CLI	plugin	-	https://geminicli.com/docs/extensions/	2026-12-08
+OpenClaw	plugin	-	https://docs.openclaw.ai/tools/skills	2026-12-08
+Notion	plugin	-	https://www.notion.com/help/create-and-manage-skills	2026-12-08
