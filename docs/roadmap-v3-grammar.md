@@ -72,23 +72,23 @@ correct sentences, and a false positive inside a hard dimension costs more than 
 and do not touch the protected registers, but context decides — «роспись на стене» is
 correct — so the list has to carry its condition with each pair.
 
-**Gapping across numerals that govern different forms** — not yet ranked by the arbiter.
-«Ресурса хватит на 44 года; в худшем темпе — на 18» → «на 18 лет». The elided noun is restored
-from the first conjunct, but after a different numeral it takes a different form (D.2: 2–4 →
-genitive singular, 5–20 → genitive plural), so the gap is ungrammatical. A gap is legal only
-when the omitted word has the same form in both places: «летом — 156 ГБ в сутки, за неделю —
-153» is fine. Neighbours that do not cover it: D.2 checks agreement only when the noun is
-written; I.2 is the same mechanism — one shared word needing two forms — but for verbs.
-Mechanical trigger, closed: two numeral + noun groups in parallel conjuncts, the second numeral
-bare (followed by punctuation or the end of the clause), the two numerals fall into D.2
-rows that prescribe different noun forms, and the noun inflects. The last condition is what makes the legal case
-legal: 156 and 153 sit in D.2 rows with different forms too, but «ГБ» is an invariable abbreviation with
-one form after any numeral, so the restored word is identical in both places; without that
-condition the trigger would fire on its own counter-case. The open form — any gap that changes case — stays out for the same reason
-as participial commas. Evidence of the hole: found by a reader in a published page on
-09.10.2026 after two full `ru-check` runs; the second run reproduced the sentence unchanged
-in its own «corrected text». Before shipping: a golden pair (the sentence above and the legal
-«156 / 153» case) and a blind run that does not name the error in the prompt.
+**Gapping across numerals that govern different forms** — withdrawn as an error class on 07.12.2026;
+the sources permit the gap. «Ресурса хватит на 44 года; в худшем темпе — на 18». This entry used to
+call the gap ungrammatical and ask for «на 18 лет», on the premise that an omitted word is legal only
+when it has the same form in both places. The letter of the references says otherwise: the example of
+Rosenthal § 80.2 restores «стояли» as «[стоял]» and «[стояла]», and the example of ПАС 2006
+(punctuation § 16) restores «история» as «[историю]»; Rosenthal § 184.5 gives «две смелости: одна —
+привитая воспитанием, другая — …». Where the dropped word is restored, it takes the form its own
+position demands, and no written word carries a wrong form. ПАС § 16 puts a dash at the gap; the
+note to it lets the dash go in short parts with little intonational division. No source was found
+that bans dropping a counted noun after a second numeral, nor one that allows it by name (UNVERIFIED; looked
+in Rosenthal § 80, § 164, § 184, § 205 and ПАС § 15–18). The
+rule that replaced it is `editorial-punctuation.md` § A.6 with the paragraph in AD-1.9: the gap is
+legal, the dash at the gap is prescribed and is not counted by AD-1, a missing dash is flagged
+only after a semicolon or a sentence break, and the numeral is never asked to get its noun back.
+The old evidence — a reader's message of 09.10.2026 and two `ru-check` runs that left the sentence
+alone — does not justify a rule: a rule is justified by the letter of a source, not by a reader's
+report or the outcome of a run (`.claude/CLAUDE.md`, «How a rule earns its place»).
 
 ## Rejected, with the reason, so it is not re-proposed
 

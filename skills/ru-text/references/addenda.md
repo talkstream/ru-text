@@ -158,6 +158,8 @@ broken-quote schema «П, — а, — п» — are prescribed and have no altern
 toward AD-1.1 at all. This is the reasoning AD-17.1 already applies to the same construction.
 Charging them would fine a text for obeying this corpus.
 
+The dash at the gap of an incomplete clause (`editorial-punctuation.md` §A.6) is prescribed in the same sense: once the word is left out, the norm puts the dash at the gap, and no mark AD-1.2 offers can stand there. It does not count toward AD-1.1, AD-1.2 does not reach it, and a run of such sentences is not AD-1.3's monotony — «В третьей — хижина. В четвёртой — мельница» is the norm's own model (ПАС §16). The one legitimate edit is writing the omitted predicate back, which closes the gap; deleting the dash and leaving the gap is a new defect, not a fix. Where §A.6 leaves the dash to the author — short parts after a comma — it is a chosen dash and counts as usual.
+
 Order of application, because four clauses now touch one number: exclude the prescribed marks
 (AD-1.9), then collapse rows (AD-1.6), then count what is left against AD-1.1.
 
@@ -183,6 +185,7 @@ told which side had been edited and preferred the unedited side.
 | Причины две. Первая — цена. Вторая — сроки. | Announced count and ordinals: one row, one dash toward the budget (AD-1.6). |
 | «4 августа — стенд», «11 августа — приёмка», «20 августа — отчёт» одним списком | Dates in the same position inside one list block: one row (AD-1.6). |
 | — Смету пересчитали к утру, — доложил прораб. | Direct speech: the marks are prescribed, not chosen (AD-1.9). |
+| Ресурса хватит на 44 года; в худшем темпе — на 18. | The dash marks an omitted predicate: prescribed, not counted (AD-1.9, `editorial-punctuation.md` §A.6). |
 ---
 
 ## AD-2. Excessive parcellation (избыточная парцелляция)

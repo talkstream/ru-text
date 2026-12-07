@@ -253,13 +253,13 @@ expect_fail "a singular trigger header turned plural is caught" "13 plural trigg
 
 # A new singular block — codepoint triggers the service does not read — moves only the total.
 d=$(fresh_copy)
-perl -i -pe 's{^(\*\*Trigger constructions:\*\*)$}{**Trigger construction:** a new codepoint trigger.\n\n$1} if $. == 263' "$d/$A"
+perl -i -pe 's{^(\*\*Trigger constructions:\*\*)$}{**Trigger construction:** a new codepoint trigger.\n\n$1} if $. == 266' "$d/$A"
 expect_fail "a new singular trigger block is caught" "15 trigger blocks of either number" "$d"
 
 # A top-level heading dropped between a rule and its block cuts the block off: the service no
 # longer reads it, and neither does the window — checksum, block count and items all move.
 d=$(fresh_copy)
-perl -i -pe 's{^(\*\*Trigger constructions:\*\*)$}{## Sources\n\n$1} if $. == 774' "$d/$A"
+perl -i -pe 's{^(\*\*Trigger constructions:\*\*)$}{## Sources\n\n$1} if $. == 777' "$d/$A"
 expect_fail "a trigger block cut off from its rule by a heading is caught" "11 plural trigger blocks" "$d"
 
 d=$(fresh_copy)
