@@ -66,7 +66,7 @@
 #   R3 «download and run» in a README: `npx `, `uvx `, `curl ... | sh`, `| bash`
 #   R4 an `icon` field in .claude-plugin/plugin.json (the portal warned on the field itself), and
 #      any top-level key of .claude-plugin/plugin.json outside the key set of the reference build
-#      0bf2255 (the portal counted «4 unknown fields»)
+#      0bf2255 (the portal's «4 unknown fields» warning is inside that set: not caught, see R4)
 #   R5 a file outside the allowed list: skills/<n>/SKILL.md and skills/<n>/references/*.md,
 #      .claude-plugin/{plugin,marketplace}.json, README.md, README.en.md, LICENSE,
 #      PRIVACY_POLICY*.md, TERMS*.md, SECURITY.md, SUPPORT.md, assets/icon.png (the validator's
@@ -389,8 +389,9 @@ else:  # release
     # R4 / R5 — icon file, allowed list
     # The key set of the reference build 0bf2255 (`git show 0bf2255:.claude-plugin/plugin.json`;
     # selftest.sh compares this line with it). The portal warned about an `icon` field and, separately,
-    # «4 unknown fields» it did not name (map of 06.12); whether those four are inside this set is
-    # UNVERIFIED — 0bf2255 itself was never scanned. A key outside this set is red here.
+    # «4 unknown fields» it did not name (map of 06.12). The scanned version 1dc8450 had exactly this set
+    # plus `icon` (`git show 1dc8450:.claude-plugin/plugin.json`), so those four ARE inside this set and
+    # R4 does not catch them: a warning tier, not a blocker. A key outside this set is red here.
     REF_KEYS = {"name", "displayName", "version", "description", "author", "homepage", "repository",
                 "documentationUrl", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl", "license", "keywords"}
     if os.path.exists(".claude-plugin/plugin.json"):

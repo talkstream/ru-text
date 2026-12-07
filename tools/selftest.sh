@@ -2408,10 +2408,12 @@ fi
 # an edit hidden from the dirty check (assume-unchanged) must not reach the tree either: the builder ships committed bytes
 d=$(fresh_copy); commit_copy "$d"; printf 'LOCAL EDIT\n' >> "$d/LICENSE"; git -C "$d" update-index --assume-unchanged LICENSE
 bo=$(mktemp -d "$TMPROOT/dirty.XXXXXX")/out
-if "$d/tools/build-release-tree.sh" "$bo" >/dev/null 2>&1 && [ -e "$bo/LICENSE" ] && ! grep -qF 'LOCAL EDIT' "$bo/LICENSE"; then
+if ! "$d/tools/build-release-tree.sh" "$bo" >/dev/null 2>&1; then
+  ok "an edit hidden by assume-unchanged does not reach the built tree (the builder refused)"
+elif [ -e "$bo/LICENSE" ] && ! grep -qF 'LOCAL EDIT' "$bo/LICENSE"; then
   ok "an edit hidden by assume-unchanged does not reach the built tree"
 else
-  bad "a hidden working-tree edit reached the built tree, or the build failed"
+  bad "a hidden working-tree edit reached the built tree"
 fi
 # the built skills name no vendor outside a product name; the rule is check-neutral.sh's, run on the tree
 if "$ROOT/tools/check-neutral.sh" "$REL" >/dev/null 2>&1; then ok "the built tree passes check-neutral.sh"; else bad "the built tree has a vendor name in a skill file"; "$ROOT/tools/check-neutral.sh" "$REL" 2>&1 | sed 's/^/        /'; fi

@@ -59,7 +59,10 @@ Three short moves.
 
 **You write, you ask for a proofread.** "Вычитай это письмо" ("proofread this email"). Back comes the corrected text and a list: what was replaced and under which rule. You need not accept all of it — the rule is named, so there is something to argue with.
 
-**The agent writes, and the skill cleans when it is called.** In text the agent writes with the skill, typography is applied silently: quotes, dashes, non-breaking spaces. That is the norm of writing, and nobody reports it. If you want typography all the time, add the line «Русский текст пиши с навыком ru-text» ("write Russian text with the ru-text skill") to the agent's standing instructions: in Claude Code that is the CLAUDE.md file, in the Claude app the project instructions or personal preferences.
+**The agent writes, and the skill cleans when it is called.** In text the agent writes with the skill, typography is applied silently: quotes, dashes, non-breaking spaces. That is the norm of writing, and nobody reports it.
+
+> [!TIP]
+> **Did you know?** The skill runs when you ask. For typography in all of the agent's Russian text, add one line to the agent's standing instructions: «Русский текст пиши с навыком ru-text» ("write Russian text with the ru-text skill"). In Claude Code that is the CLAUDE.md file, in the Claude app the project instructions or personal preferences.
 
 **Before publishing, ask for a score.** "Оцени этот текст от 0 до 10" ("score this text from 0 to 10"): 0–10 across five dimensions, and every finding comes with a quotation and the rule. The score can be checked line by line and argued with.
 
