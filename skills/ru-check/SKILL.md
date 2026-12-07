@@ -11,6 +11,7 @@ description: >
 allowed-tools: Read, Grep, Glob
 disallowed-tools: Write, Edit, NotebookEdit, Bash, PowerShell, Monitor
 context: fork
+background: false
 model: sonnet
 effort: medium
 user-invocable: true

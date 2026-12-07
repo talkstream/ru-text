@@ -92,3 +92,17 @@ What the suite shows and what it does not:
   slack of rule 2 on the extended suite.
 - `p15` shows that the README's recipe for typography everywhere works on this host and model; on
   other hosts it is not measured.
+
+## Forked skills wait for their result; Codex metadata
+
+`ru-check` and `ru-score` run in a forked subagent (`context: fork`). Claude Code runs such a skill in the
+background unless the skill sets `background: false` (code.claude.com/docs/en/skills.md, the frontmatter
+table, read 07.12.2026). Both set it: the user asked for findings or a score, and waits for them, so the
+answer comes in the turn that asked, not as a later notification. The key acts only in Claude Code; the
+directory build keeps `name`, `description` and `allowed-tools` only, so there the host's default holds.
+
+`agents/openai.yaml` sets `policy.allow_implicit_invocation: true` (its default) and nothing else under
+`policy`: a `products` field is not in the Codex skills documentation as of 07.12.2026
+(developers.openai.com/codex/skills.md, «Optional metadata»), so we do not set one. `false` there would
+mean only an explicit `$ru-text` calls the skill, which contradicts the trigger words in the description.
+`short_description` in `agents/openai.yaml` and `agents/gemini.yaml` follows the 3.0 descriptor.

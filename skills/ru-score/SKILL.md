@@ -8,6 +8,7 @@ description: >
 allowed-tools: Read, Grep, Glob
 disallowed-tools: Write, Edit, NotebookEdit, Bash, PowerShell, Monitor
 context: fork
+background: false
 user-invocable: true
 ---
 
