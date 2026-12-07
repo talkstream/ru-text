@@ -130,6 +130,11 @@ tools/check-private.sh || fail "check-private"
 # shipped in five releases. Nothing in the repository had ever looked at an image file.
 tools/check-assets.sh || fail "check-assets"
 
+# ── 5d. The skills name no vendor's model ───────────────────────────────────────────
+# The same text runs in every host; «Claude, do X» tells the other hosts' models the text is
+# not theirs. Plan of 3.0, step 2.3: a gate, not a habit.
+tools/check-neutral.sh || fail "check-neutral"
+
 # ── 6. No-loss gate against the pinned baseline ─────────────────────────────────────
 # GNU coreutils names it sha256sum; macOS ships shasum and no sha256sum. Checking for
 # both, rather than assuming either, is why this script runs on the author's machine and

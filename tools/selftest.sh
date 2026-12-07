@@ -2060,6 +2060,31 @@ fi
 
 rm -rf "$PB"
 
+# ── check-neutral.sh ──────────────────────────────────────────────────────────
+printf 'selftest: check-neutral.sh\n'
+neutral_case() { # neutral_case <name> <PASS|FAIL> <dir> [needle]
+  out=$(cd "$3" && git add -A >/dev/null 2>&1; ./tools/check-neutral.sh 2>&1) && st=0 || st=$?
+  if [ "$2" = PASS ]; then
+    [ "$st" -eq 0 ] && ok "$1" || { bad "$1 — check-neutral FAILED"; printf '%s\n' "$out" | sed 's/^/        /'; }
+  elif [ "$st" -eq 0 ]; then
+    bad "$1 — check-neutral PASSED on corrupted input"
+  elif printf '%s' "$out" | grep -qF "$4"; then
+    ok "$1"
+  else
+    bad "$1 — failed, but not for the stated reason (wanted: $4)"
+  fi
+}
+d=$(fresh_copy)
+neutral_case "an untouched copy passes check-neutral" PASS "$d"
+d=$(fresh_copy); printf '\nAsk Claude to rewrite the paragraph.\n' >> "$d/skills/ru-text/SKILL.md"
+neutral_case "«Claude» as the model in a skill is refused" FAIL "$d" "skills/ru-text/SKILL.md"
+d=$(fresh_copy); printf '\nIf ChatGPT is the host, stop here.\n' >> "$d/skills/ru-text/references/addenda.md"
+neutral_case "another vendor's name in a reference is refused too" FAIL "$d" "references/addenda.md"
+d=$(fresh_copy); printf '\nIn Claude\nCode the folder is fixed.\n' >> "$d/skills/ru-text/SKILL.md"
+neutral_case "a product name broken across a line still passes" PASS "$d"
+d=$(fresh_copy); printf '\nThis is ClaudeLike text.\n' >> "$d/skills/ru-text/SKILL.md"
+neutral_case "a longer word containing a vendor name is not a finding" PASS "$d"
+
 if [ "${skipped:-0}" -gt 0 ]; then
   printf 'selftest: %d passed, %d failed, %d skipped\n' "$pass" "$fail" "$skipped"
 else
