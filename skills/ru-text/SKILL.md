@@ -24,7 +24,7 @@ Credits and recommended reading: `references/sources.md`
 
 ## Typography
 
-Apply to Russian text you write or edit with this skill — silently: fix, don't announce.
+Text you write yourself: fix silently, don't announce. Text the user gives you to proofread: list typography fixes among the other changes.
 
 | Rule | Wrong | Correct |
 |---|---|---|
@@ -65,7 +65,7 @@ Full stop-word catalog (92 entries): `references/info-style.md`
 
 ## When to Load Reference Files
 
-Reference files (paths are relative to this SKILL.md): `references/<filename>`
+Reference files, relative to this SKILL.md: `references/<filename>`
 If unresolved, search: `Glob("**/ru-text/references/scoring.md")` and use the parent directory.
 
 | Task | File |
@@ -82,7 +82,7 @@ If unresolved, search: `Glob("**/ru-text/references/scoring.md")` and use the pa
 
 ## Quality Checklist
 
-Before delivering Russian text:
+Before delivering:
 
 - [ ] Quotes: «» primary, „“ nested
 - [ ] Dashes: — in text (NBSP before it), – in ranges, - only in compounds; max 1–2 per paragraph (a parallel row counts as one, dialogue dashes as none); trim to the limit, not to zero; edit a row whole or not at all

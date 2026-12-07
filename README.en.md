@@ -61,7 +61,7 @@ Three short moves.
 
 **The agent writes, and the skill cleans when it is called.** In text the agent writes with the skill, typography is applied silently: quotes, dashes, non-breaking spaces. That is the norm of writing, and nobody reports it. If you want typography all the time, add the line «Русский текст пиши с навыком ru-text» ("write Russian text with the ru-text skill") to the agent's standing instructions: in Claude Code that is the CLAUDE.md file, in the Claude app the project instructions or personal preferences.
 
-**Before publishing, ask for a score.** "Оцени этот текст по ru-text" ("score this text with ru-text"): 0–10 across five dimensions, and every finding comes with a quotation and the rule. The score can be checked line by line and argued with.
+**Before publishing, ask for a score.** "Оцени этот текст от 0 до 10" ("score this text from 0 to 10"): 0–10 across five dimensions, and every finding comes with a quotation and the rule. The score can be checked line by line and argued with.
 
 Along with the score, the rubric prints what it did not measure: factual accuracy, fit with the audience, the author's voice, originality, effectiveness, conformity to the brief. Voice is not part of the score: 8.0 for a cautious text and 8.0 for a blunt one mean the same thing.
 
@@ -127,14 +127,14 @@ On a landing page and in documentation, "команда профессионал
 
 Nothing of its own. The skills contain no program code and no server, the plugin makes no network calls and sends nothing to the author: it is Markdown instructions for your AI agent. Your own agent processes the text; where it sends it is decided by its settings and its provider's terms, not by ru-text. The repository also holds shell scripts of checks for the author (`tools/`); the skills do not run them, and the Claude directory build does not include them.
 
-What the skills do in Claude Code once you call them:
+What the skills do once you call them, in Claude Code and in the full build (the repository and its releases on GitHub):
 
 - `ru-text` reads its references (`references/`) as needed; it declares no pre-approved tools, so reading follows your host's ordinary permissions.
 - `ru-check` and `ru-score` read the references and search them: `allowed-tools: Read, Grep, Glob` pre-approves exactly those three tools (it forbids nothing). `disallowed-tools` (`Write`, `Edit`, `NotebookEdit`, `Bash`, `PowerShell`, `Monitor`) is what stops them from writing files and running commands; the list closes the named paths, not every possible one, as [docs/read-only-enforcement.md](docs/read-only-enforcement.md) says.
 - Both run in a separate subagent (`context: fork`) and wait for its result (`background: false`).
 - `ru-check` additionally sets `model: sonnet` and `effort: medium`.
 
-These keys act in Claude Code only. In the Claude directory build each skill keeps just `name`, `description` and `allowed-tools`: your host's defaults apply there, which means `ru-check` is not pinned to Sonnet and there is no subagent, and the ban on writing and running commands is stated in the instruction text, not removed from the tools. The full build is the repository and its releases on GitHub.
+These keys act only in the full build and only in Claude Code. In the Claude directory build each skill keeps just `name`, `description` and `allowed-tools`: your host's defaults apply there, which means `ru-check` is not pinned to Sonnet and there is no subagent, and the ban on writing and running commands is stated in the instruction text, not removed from the tools.
 
 ## What it costs you in context
 
@@ -146,7 +146,7 @@ If your instructions ask the agent to check its own text (a line in CLAUDE.md, s
 
 ## The corpus
 
-Over 2,000 linguistic atoms: rules, wrong → right pairs, dictionary entries and carve-outs. That is a floor, not an exact number, and a command counts it:
+Over 2,000 linguistic atoms: rules, wrong → right pairs, dictionary entries and carve-outs. That is a floor, not an exact number, and a command from the GitHub repository counts it (the Claude directory build has no `tools/`):
 
 ```bash
 tools/extract-atoms.sh skills/ru-text | wc -l

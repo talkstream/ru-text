@@ -85,7 +85,7 @@ construction|comma?|rule
 как правило|yes, both sides|introductory (indicates normality)
 в том числе|comma before|appositional, clarification
 кроме того|yes, after (start); both sides (mid)|introductory
-тем не менее|no after it; before it only where it opens a clause|not introductory (Gramota, answer 235193): «Тем не менее он пришёл»; «Он устал, тем не менее работу закончил»
+тем не менее|no after it; before it only where it opens a clause|not introductory (Gramota, answer 235193): «Тем не менее он пришёл»; «Он устал, тем не менее работа была закончена вовремя»
 однако (start)|no after|adversative conjunction (= но)
 однако (mid/end)|yes, both sides|introductory word
 наконец (итог перечисления)|yes|introductory: во-первых... наконец
