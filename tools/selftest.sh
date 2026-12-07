@@ -2177,6 +2177,130 @@ listing_case "a ghp_ token is refused (item 12)" FAIL "$d" "item 12 —"
 d=$(fresh_copy); printf 'token: "${TOKEN}"\nsk-short\n' > "$d/ok.txt"
 listing_case "a templated token and a short sk- string pass (item 12 control)" PASS "$d"
 
+# ── check-listing.sh --release, and build-release-tree.sh ─────────────────────
+printf 'selftest: build-release-tree.sh, check-listing.sh --release\n'
+# The tree the builder writes from THIS tree is the fixture; every case below corrupts a copy.
+REL=$(mktemp -d "$TMPROOT/rel.XXXXXX")/tree
+if "$ROOT/tools/build-release-tree.sh" "$REL" >/dev/null 2>"$TMPROOT/build.err"; then
+  ok "build-release-tree.sh builds the current tree"
+else
+  bad "build-release-tree.sh FAILED on the current tree"; sed 's/^/        /' "$TMPROOT/build.err"
+fi
+rel_copy() { r=$(mktemp -d "$TMPROOT/relcase.XXXXXX"); cp -R "$REL/." "$r/"; printf '%s' "$r"; }
+# release_case <name> <PASS|FAIL> <tree> [needle] — validate is off, it has its own cases below
+release_case() {
+  rname=$1; rwant=$2; rtree=$3; rneedle=${4:-}
+  rout=$("$ROOT/tools/check-listing.sh" --release "$rtree" --no-validate 2>&1) && rst=0 || rst=$?
+  if [ "$rwant" = PASS ]; then
+    [ "$rst" -eq 0 ] && ok "$rname" || { bad "$rname — check-listing --release FAILED"; printf '%s\n' "$rout" | sed 's/^/        /'; }
+  elif [ "$rst" -eq 0 ]; then
+    bad "$rname — check-listing --release PASSED on corrupted input"
+  elif printf '%s' "$rout" | grep -qF "$rneedle"; then
+    ok "$rname"
+  else
+    bad "$rname — failed, but not for the stated reason (wanted: $rneedle)"; printf '%s\n' "$rout" | sed 's/^/        /'
+  fi
+}
+release_case "the built tree passes check-listing --release" PASS "$REL"
+if command -v claude >/dev/null 2>&1; then
+  if "$ROOT/tools/check-listing.sh" --release "$REL" >/dev/null 2>&1; then
+    ok "the built tree passes claude plugin validate --strict and --strict --profile directory"
+  else
+    bad "the built tree FAILS claude plugin validate through check-listing --release"
+    "$ROOT/tools/check-listing.sh" --release "$REL" 2>&1 | sed 's/^/        /'
+  fi
+  r=$(rel_copy); grep -v '"name"' "$r/.claude-plugin/plugin.json" > "$r/t" && mv "$r/t" "$r/.claude-plugin/plugin.json"
+  if "$ROOT/tools/check-listing.sh" --release "$r" 2>&1 | grep -qF 'item 3 —'; then
+    ok "a manifest that validate rejects is item 3"
+  else
+    bad "a plugin.json without a name was not reported as item 3"
+  fi
+else
+  skip "claude is not on PATH: item 3 (validate) is not exercised"
+fi
+# what the builder must have left out and cut
+if [ ! -e "$REL/tools" ] && [ ! -e "$REL/docs" ] && [ ! -e "$REL/skills/ru-text/agents" ] && [ ! -e "$REL/.claude" ]; then
+  ok "the built tree has no tools/, docs/, agents/ or .claude/"
+else
+  bad "the built tree still holds tools/, docs/, agents/ or .claude/"
+fi
+if grep -q '"icon"' "$REL/.claude-plugin/plugin.json"; then bad "the built plugin.json still has an icon field"; else ok "the built plugin.json has no icon field"; fi
+# R1 — the keys the portal blocked on
+r=$(rel_copy); sed '2a\
+context: fork' "$r/skills/ru-check/SKILL.md" > "$r/t" && mv "$r/t" "$r/skills/ru-check/SKILL.md"
+release_case "a frontmatter key outside name, description, allowed-tools is refused (R1)" FAIL "$r" "item R1 — skills/ru-check/SKILL.md"
+r=$(rel_copy); sed '2a\
+metadata:\
+  openclaw:\
+    emoji: "x"' "$r/skills/ru-text/SKILL.md" > "$r/t" && mv "$r/t" "$r/skills/ru-text/SKILL.md"
+release_case "metadata.openclaw coming back is refused (R1)" FAIL "$r" "key outside name, description, allowed-tools: metadata"
+# R2 — a credential-shaped shell variable
+r=$(rel_copy); mkdir "$r/tools"; printf '#!/bin/sh\npass=0\n' > "$r/tools/t.sh"
+release_case "a shell variable named pass is refused (R2)" FAIL "$r" "item R2 — tools/t.sh:2"
+r=$(rel_copy); mkdir "$r/tools"; printf '#!/bin/sh\nbypass=2\nmy_token=1\n' > "$r/tools/t.sh"
+release_case "my_token= is refused, bypass= is not (R2)" FAIL "$r" "item R2 — tools/t.sh:3"
+# R3 — download and run
+r=$(rel_copy); printf '\nRun: npx something-else add x\n' >> "$r/README.md"
+release_case "an npx line in a README is refused (R3)" FAIL "$r" "item R3 — README.md"
+r=$(rel_copy); printf '\ncurl -fsSL https://example.org/i | sh\n' >> "$r/README.en.md"
+release_case "curl piped to sh in a README is refused (R3)" FAIL "$r" "item R3 — README.en.md"
+r=$(rel_copy); printf '\nrun it with | bash\n' >> "$r/README.en.md"
+release_case "a pipe to bash in a README is refused (R3)" FAIL "$r" "item R3 — README.en.md"
+# R4 — an icon field whose file is absent
+r=$(rel_copy); awk '/"homepage"/ { print "  \"icon\": \"./gone.png\"," } { print }' "$r/.claude-plugin/plugin.json" > "$r/t" && mv "$r/t" "$r/.claude-plugin/plugin.json"
+release_case "an icon field naming a missing file is refused (R4)" FAIL "$r" "item R4 —"
+# R5 — a file outside the allowed list
+r=$(rel_copy); : > "$r/a.ico"
+release_case "a stray file at the root is refused (R5)" FAIL "$r" "item R5 — a.ico"
+r=$(rel_copy); mkdir "$r/skills/ru-text/agents"; : > "$r/skills/ru-text/agents/openai.yaml"
+release_case "skills/*/agents/ is refused (R5)" FAIL "$r" "item R5 — skills/ru-text/agents/openai.yaml"
+r=$(rel_copy); mkdir "$r/tools"; : > "$r/tools/x.md"
+release_case "a tools/ directory is refused (R5)" FAIL "$r" "item R5 — tools: outside"
+r=$(rel_copy); mkdir "$r/.codex-plugin"; : > "$r/.codex-plugin/plugin.json"
+release_case "another host's manifest is refused (R5)" FAIL "$r" "item R5 — .codex-plugin: outside"
+# 13 — archive debris
+r=$(rel_copy); ln -s skills "$r/lnk"
+release_case "a symlink in the tree is refused (13)" FAIL "$r" "item 13 — lnk: symlink"
+r=$(rel_copy); : > "$r/.DS_Store"
+release_case "a .DS_Store in the tree is refused (13)" FAIL "$r" "item 13 — .DS_Store"
+r=$(rel_copy); : > "$r/skills/._SKILL.md"
+release_case "an AppleDouble file in the tree is refused (13)" FAIL "$r" "item 13 — skills/._SKILL.md"
+# 2 — the tag must peel to HEAD at the same version
+r=$(rel_copy); ver=$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$r/.claude-plugin/plugin.json" | head -n 1)
+gitc() { git -C "$r" -c user.name=selftest -c user.email=selftest@example.org -c commit.gpgsign=false -c tag.gpgsign=false "$@"; }
+( gitc init -q . && gitc add -A && gitc commit -q -m one && gitc tag "v$ver" ) >/dev/null 2>&1
+release_case "HEAD on the tag of its own version passes (item 2 control)" PASS "$r"
+printf '\n' >> "$r/README.md"; ( gitc add -A && gitc commit -q -m two ) >/dev/null 2>&1
+release_case "HEAD one commit past the tag of the same version is refused (item 2)" FAIL "$r" "is not tag v$ver^{}"
+r=$(rel_copy); ( gitc init -q . && gitc add -A && gitc commit -q -m one ) >/dev/null 2>&1
+if "$ROOT/tools/check-listing.sh" --release "$r" --no-validate --require-tag 2>&1 | grep -qF "item 2 — no tag"; then
+  ok "--require-tag refuses a tree whose version has no tag (item 2)"
+else
+  bad "--require-tag did not refuse an untagged version"
+fi
+# the builder itself
+d=$(fresh_copy); grep -v 'npx skills add' "$d/README.md" > "$d/t" && mv "$d/t" "$d/README.md"; ( cd "$d" && git add -A ) >/dev/null 2>&1
+if "$d/tools/build-release-tree.sh" "$TMPROOT/anchor-out" >/dev/null 2>"$TMPROOT/anchor.err"; then
+  bad "the builder passed with the README installer sentence gone — a transform that cannot fail"
+elif grep -qF 'found 0 times' "$TMPROOT/anchor.err"; then
+  ok "the builder stops loudly when an anchor is missing"
+else
+  bad "the builder failed, but not on the missing anchor"; sed 's/^/        /' "$TMPROOT/anchor.err"
+fi
+if "$ROOT/tools/build-release-tree.sh" "$REL" >/dev/null 2>&1; then
+  bad "the builder wrote into a directory that was not empty"
+else
+  ok "the builder refuses an out-dir that is not empty"
+fi
+# the built top-level documents name no relative link to a file the tree does not hold
+dangling=0
+for f in "$REL"/README.md "$REL"/README.en.md "$REL"/SUPPORT.md "$REL"/SECURITY.md; do
+  for t in $(grep -oE '\]\([^)#: ]+(#[^) ]*)?\)' "$f" | sed -E 's/^\]\(//; s/#.*//; s/\)$//' | sort -u); do
+    [ -e "$REL/$t" ] || { dangling=$((dangling + 1)); printf '        dangling in %s: %s\n' "${f##*/}" "$t"; }
+  done
+done
+if [ "$dangling" -eq 0 ]; then ok "no relative link in the built top-level documents points outside the tree"; else bad "$dangling dangling relative link(s) in the built documents"; fi
+
 if [ "${skipped:-0}" -gt 0 ]; then
   printf 'selftest: %d passed, %d failed, %d skipped\n' "$pass" "$fail" "$skipped"
 else
