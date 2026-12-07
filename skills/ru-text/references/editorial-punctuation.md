@@ -76,7 +76,7 @@ NOT introductory (no commas): ведь, вот, именно, между тем 
 
 ### A.6. Dash at an omitted member (неполное предложение)
 
-When a clause leaves out a member, or part of one, that the reader restores from a parallel clause or from the previous sentence, a dash stands at the gap. (ПАС §16, п. 1 and 3; Розенталь §80.2.) A left-out verb of motion in a simple sentence (п. 2) is taken only in the parallel form of the source's own example, «кто — куда, кто — куда»: the source does not say what restores the verb there, and this section does not go beyond that form.
+When a clause leaves out a member, or part of one, that the reader restores from a parallel clause or from the previous sentence, a dash stands at the gap. (ПАС §16, п. 1 and 3; Розенталь §80.2.) A left-out verb of motion in a simple sentence (п. 2) is taken only in the parallel form of the source's own example, the schema «кто — куда, кто — куда» (our wording of that form, not a quotation): the source does not say what restores the verb there, and this section does not go beyond that form.
 
 construction|dash?|example
 parallel parts, the gap restored from the first part|yes|Одни ждут оплаты, другие — отгрузки
@@ -104,7 +104,7 @@ construction|why|source
 На сердце радость|not an incomplete sentence|ПАС §18
 10–15 лет; table cells|a range or a cell, not a gap|R21
 
-A.6.4. The dash at a gap is prescribed, not chosen: AD-1 does not count it (AD-1.9), and AD-1.2 and AD-1.3 do not trim it. The only legitimate edit that removes it is writing the omitted predicate back. Writing the noun back does not close the gap: «в худшем темпе — на 18 лет» still lacks «хватит». Severity: low (punctuation, `scoring.md` Г 7–8 band); the protective clauses A.6.1 and A.6.3 are not findings.
+A.6.4. The dash at a gap is prescribed, not chosen, except in short parts after a comma, where A.6.2 leaves it to the author: AD-1 does not count it (AD-1.9), and AD-1.2 and AD-1.3 do not trim it. The only legitimate edit that removes it is writing the omitted predicate back. Writing the noun back does not close the gap: «в худшем темпе — на 18 лет» still lacks «хватит». Severity: low (punctuation, `scoring.md` Г 7–8 band); the protective clauses A.6.1 and A.6.3 are not findings.
 
 ---
 
