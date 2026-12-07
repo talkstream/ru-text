@@ -135,6 +135,11 @@ tools/check-assets.sh || fail "check-assets"
 # not theirs. Plan of 3.0, step 2.3: a gate, not a habit.
 tools/check-neutral.sh || fail "check-neutral"
 
+# ── 5e. What the catalogues look at before they look at the product ─────────────────
+# Items 1 and 4-12 of the pre-submission checklist. `--release` mode is a different gate, run
+# against a release tree at 7.1 and 7.3, and is not part of this sequence.
+tools/check-listing.sh || fail "check-listing"
+
 # ── 6. No-loss gate against the pinned baseline ─────────────────────────────────────
 # GNU coreutils names it sha256sum; macOS ships shasum and no sha256sum. Checking for
 # both, rather than assuming either, is why this script runs on the author's machine and

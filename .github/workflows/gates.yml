@@ -96,6 +96,12 @@ jobs:
       - name: check-neutral — the skills name no vendor's model, only products
         run: tools/check-neutral.sh
 
+      - name: check-listing — what the catalogues look at before the product (checklist items 1, 4-12)
+        # `claude plugin validate` returned 0 on the tree the Claude portal blocked; this is the
+        # part of the portal's and OpenAI's checks that can be run here. --release mode runs
+        # against a release tree at 7.1 and 7.3, not here.
+        run: tools/check-listing.sh
+
       - name: No-loss gate — every atom of the pinned baseline still accounted for
         # The baseline is the v1.10.1 corpus, frozen as a historical artefact: it is NOT
         # regenerated when the corpus changes. That is the whole point — it is the "before"

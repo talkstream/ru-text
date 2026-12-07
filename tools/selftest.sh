@@ -66,7 +66,10 @@ fresh_copy() {
   # silently rather than fatally — a case may deliberately be run against a partial tree.
   cp -R "$ROOT/.claude-plugin" "$ROOT/.codex-plugin" "$ROOT/.cursor-plugin" "$d/" 2>/dev/null || true
   mkdir -p "$d/.claude"
-  for f in gemini-extension.json openclaw.plugin.json README.md README.en.md INSTALL.md INSTALL.en.md .claude/CLAUDE.md; do
+  # LICENSE and the policy files joined with check-listing.sh (item 11 wants a LICENSE; the
+  # release-tree builder copies the rest).
+  for f in gemini-extension.json openclaw.plugin.json README.md README.en.md INSTALL.md INSTALL.en.md .claude/CLAUDE.md \
+           LICENSE SECURITY.md SUPPORT.md PRIVACY_POLICY.md PRIVACY_POLICY.ru.md TERMS.md TERMS.ru.md; do
     [ -f "$ROOT/$f" ] && cp "$ROOT/$f" "$d/$f" 2>/dev/null
   done
   cp -R "$ROOT/notion" "$d/notion" 2>/dev/null || true
@@ -2091,6 +2094,88 @@ d=$(fresh_copy); printf '\nIn Claude\nCode the folder is fixed.\n' >> "$d/skills
 neutral_case "a product name broken across a line still passes" PASS "$d"
 d=$(fresh_copy); printf '\nThis is ClaudeLike text.\n' >> "$d/skills/ru-text/SKILL.md"
 neutral_case "a longer word containing a vendor name is not a finding" PASS "$d"
+
+# ── check-listing.sh, default mode ────────────────────────────────────────────
+printf 'selftest: check-listing.sh\n'
+# listing_case <name> <PASS|FAIL> <dir> [needle] — runs the copy's own checker.
+listing_case() {
+  lname=$1; lwant=$2; ldir=$3; lneedle=${4:-}
+  lout=$(cd "$ldir" && git add -A >/dev/null 2>&1; ./tools/check-listing.sh 2>&1) && lst=0 || lst=$?
+  if [ "$lwant" = PASS ]; then
+    [ "$lst" -eq 0 ] && ok "$lname" || { bad "$lname — check-listing FAILED"; printf '%s\n' "$lout" | sed 's/^/        /'; }
+  elif [ "$lst" -eq 0 ]; then
+    bad "$lname — check-listing PASSED on corrupted input"
+  elif printf '%s' "$lout" | grep -qF "$lneedle"; then
+    ok "$lname"
+  else
+    bad "$lname — failed, but not for the stated reason (wanted: $lneedle)"
+    printf '%s\n' "$lout" | sed 's/^/        /'
+  fi
+}
+d=$(fresh_copy)
+listing_case "an untouched copy passes check-listing" PASS "$d"
+# item 1
+d=$(fresh_copy); sed 's/"version": "[^"]*"/"version": "0.0.1"/' "$d/.cursor-plugin/plugin.json" > "$d/t" && mv "$d/t" "$d/.cursor-plugin/plugin.json"
+listing_case "one manifest on another version is refused (item 1)" FAIL "$d" "item 1 —"
+# item 4: the escape is built at run time, so this file carries no escape of its own
+d=$(fresh_copy); esc=$(printf '\\%s' 'U0001F4DD')
+{ sed -n 1,2p "$d/skills/ru-text/SKILL.md"; printf 'emoji: "%s"\n' "$esc"; sed -n '3,$p' "$d/skills/ru-text/SKILL.md"; } > "$d/t" && mv "$d/t" "$d/skills/ru-text/SKILL.md"
+listing_case "a unicode escape in skill frontmatter is refused (item 4)" FAIL "$d" "item 4 —"
+d=$(fresh_copy); { printf '\n'; cat "$d/skills/ru-text/SKILL.md"; } > "$d/t" && mv "$d/t" "$d/skills/ru-text/SKILL.md"
+listing_case "a SKILL.md whose line 1 is not --- is refused (item 4)" FAIL "$d" "line 1 is not ---"
+# item 5 (ru-text is cross-platform; ru-check and ru-score are the declared Claude-Code-only pair)
+d=$(fresh_copy); sed '2a\
+paths: "**/*.md"' "$d/skills/ru-text/SKILL.md" > "$d/t" && mv "$d/t" "$d/skills/ru-text/SKILL.md"
+listing_case "a frontmatter key outside the six in ru-text is refused (item 5)" FAIL "$d" "key outside the six: paths"
+d=$(fresh_copy); sed '2a\
+allowed-tools: Read, Grep' "$d/skills/ru-text/SKILL.md" > "$d/t" && mv "$d/t" "$d/skills/ru-text/SKILL.md"
+listing_case "a comma-separated allowed-tools is refused (item 5)" FAIL "$d" "allowed-tools must be a space-separated string"
+d=$(fresh_copy); sed 's/^    emoji:.*/    version: 1.0/' "$d/skills/ru-text/SKILL.md" > "$d/t" && mv "$d/t" "$d/skills/ru-text/SKILL.md"
+listing_case "an unquoted number under metadata is refused (item 5)" FAIL "$d" "metadata value must be a quoted string"
+d=$(fresh_copy); sed 's/^    emoji:.*/    always: true/' "$d/skills/ru-text/SKILL.md" > "$d/t" && mv "$d/t" "$d/skills/ru-text/SKILL.md"
+listing_case "an unquoted boolean under metadata is refused (item 5)" FAIL "$d" "metadata value must be a quoted string"
+# item 6
+d=$(fresh_copy); sed 's/^name: ru-text$/name: ru_text/' "$d/skills/ru-text/SKILL.md" > "$d/t" && mv "$d/t" "$d/skills/ru-text/SKILL.md"
+listing_case "a skill name that is not kebab-case and not the folder is refused (item 6)" FAIL "$d" "item 6 —"
+# item 7
+d=$(fresh_copy); grep -v '"developerName"' "$d/.codex-plugin/plugin.json" > "$d/t" && mv "$d/t" "$d/.codex-plugin/plugin.json"
+listing_case "a Codex manifest without developerName is refused (item 7)" FAIL "$d" "interface.developerName missing"
+# item 8: a PNG whose header says 100 x 200
+d=$(fresh_copy); python3 -I -c '
+import struct, sys
+sys.stdout.buffer.write(b"\x89PNG\r\n\x1a\n" + struct.pack(">I4sII", 13, b"IHDR", 100, 200) + b"\x08\x06\x00\x00\x00" + b"\0" * 4)' > "$d/assets/icon.png"
+listing_case "a non-square icon is refused (item 8)" FAIL "$d" "not square (100x200)"
+d=$(fresh_copy); mv "$d/assets/icon.png" "$d/icon-moved.png"
+listing_case "an icon the manifest names but the tree lacks is refused (item 8)" FAIL "$d" "image not found"
+# item 9
+d=$(fresh_copy); sed 's|"logo": "logo-round.png"|"logo": "../logo-round.png"|' "$d/.cursor-plugin/plugin.json" > "$d/t" && mv "$d/t" "$d/.cursor-plugin/plugin.json"
+listing_case "a manifest path with .. is refused (item 9)" FAIL "$d" "item 9 —"
+# item 10
+d=$(fresh_copy); mkdir "$d/many"; i=0; while [ "$i" -lt 520 ]; do : > "$d/many/f$i.txt"; i=$((i + 1)); done
+listing_case "more than 512 files is refused (item 10)" FAIL "$d" "more than 512 files"
+d=$(fresh_copy); head -c 300000 /dev/zero | tr '\0' 'x' > "$d/big.txt"
+listing_case "a text file over 256 KiB is refused (item 10)" FAIL "$d" "big.txt"
+d=$(fresh_copy); for e in ico pdf zip avif; do : > "$d/a.$e"; done
+listing_case "a .ico, .pdf, .zip or .avif file is refused (item 10)" FAIL "$d" "a.avif: binary type"
+d=$(fresh_copy); head -c 300000 /dev/zero > "$d/assets/big.png"
+listing_case "a 300 KB image does not trip the size rule (item 10 control)" PASS "$d"
+d=$(fresh_copy); printf '{}\n' > "$d/package.json"; printf '{}\n' > "$d/package-lock.json"
+listing_case "a root package.json next to a lockfile is refused (item 10)" FAIL "$d" "root package.json with a lockfile"
+d=$(fresh_copy); printf '{}\n' > "$d/package.json"
+listing_case "a root package.json alone is not (item 10 control)" PASS "$d"
+# item 11
+d=$(fresh_copy); printf '# x\n\nthree words here\n\n```\ncode code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code code\n```\n' > "$d/README.md"
+listing_case "a README of three words and a code block is refused (item 11)" FAIL "$d" "fewer than 40"
+d=$(fresh_copy); mv "$d/LICENSE" "$d/license-gone.txt"
+listing_case "a tree without LICENSE is refused (item 11)" FAIL "$d" "no LICENSE"
+# item 12: the secret-shaped strings are assembled here, so this file does not match its own check
+d=$(fresh_copy); tok=$(printf 'a%.0s' 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+printf 'token: "%s"\n' "$tok" > "$d/leak.txt"
+listing_case "a token: assignment with a long value is refused (item 12)" FAIL "$d" "item 12 —"
+d=$(fresh_copy); gh=$(printf 'b%.0s' 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36); printf 'x ghp_%s\n' "$gh" > "$d/leak.txt"
+listing_case "a ghp_ token is refused (item 12)" FAIL "$d" "item 12 —"
+d=$(fresh_copy); printf 'token: "${TOKEN}"\nsk-short\n' > "$d/ok.txt"
+listing_case "a templated token and a short sk- string pass (item 12 control)" PASS "$d"
 
 if [ "${skipped:-0}" -gt 0 ]; then
   printf 'selftest: %d passed, %d failed, %d skipped\n' "$pass" "$fail" "$skipped"
