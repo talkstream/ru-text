@@ -24,7 +24,7 @@ Credits and recommended reading: `references/sources.md`
 
 ## Typography
 
-Text you write yourself: fix silently, don't announce. Text the user gives you to proofread: list typography fixes among the other changes.
+Russian text you write with this skill: fix silently. Text given to proofread: list typography fixes among other changes.
 
 | Rule | Wrong | Correct |
 |---|---|---|
@@ -82,7 +82,7 @@ If unresolved, search: `Glob("**/ru-text/references/scoring.md")` and use the pa
 
 ## Quality Checklist
 
-Before delivering:
+Before delivering Russian text:
 
 - [ ] Quotes: «» primary, „“ nested
 - [ ] Dashes: — in text (NBSP before it), – in ranges, - only in compounds; max 1–2 per paragraph (a parallel row counts as one, dialogue dashes as none); trim to the limit, not to zero; edit a row whole or not at all

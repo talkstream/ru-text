@@ -6,7 +6,11 @@
 #                                               items 2, 3, 13 plus the causes the Claude directory
 #                                               portal actually blocked versions on, against a
 #                                               release tree (a directory, default .); item 2 reads
-#                                               the git repository the tree was built from
+#                                               the git repository the tree was built from. It proves
+#                                               the tag sits on that repository's HEAD, not that the
+#                                               tree was built from that HEAD: the builder prints the
+#                                               commit it built from, and the tree carries no record
+#                                               of it, so build and check from one unmoved HEAD
 #
 # Why it exists. Every catalogue ru-text is submitted to has its own list of things that hold or
 # block a version, and for months those lists lived in a runbook and in someone's memory
@@ -384,8 +388,9 @@ else:  # release
                 if dl.search(l): bad("R3", f"{f}:{n}: a download-and-run line: {l.strip()}")
     # R4 / R5 — icon file, allowed list
     # The key set of the reference build 0bf2255 (`git show 0bf2255:.claude-plugin/plugin.json`;
-    # selftest.sh compares this line with it): the portal listed `icon` and three more fields as
-    # unknown, and a key outside this set is a new such field.
+    # selftest.sh compares this line with it). The portal warned about an `icon` field and, separately,
+    # «4 unknown fields» it did not name (map of 06.12); whether those four are inside this set is
+    # UNVERIFIED — 0bf2255 itself was never scanned. A key outside this set is red here.
     REF_KEYS = {"name", "displayName", "version", "description", "author", "homepage", "repository",
                 "documentationUrl", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl", "license", "keywords"}
     if os.path.exists(".claude-plugin/plugin.json"):

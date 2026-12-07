@@ -15,8 +15,8 @@ Russian output», a heading «Always-On: Typography», and for OpenClaw the load
 ## What changed in the text
 
 - `skills/ru-text/SKILL.md`: the description says «when the user asks»; the heading is
-  «Typography»; the typography table applies to the Russian text written or edited with the
-  skill. The OpenClaw loading switch, always true until 2.10, is removed. The table itself is
+  «Typography»; the typography table applies silently to the Russian text written with the
+  skill, and in text given for proofreading its fixes are listed with the other changes. The OpenClaw loading switch, always true until 2.10, is removed. The table itself is
   unchanged, row for row.
 - `skills/ru-check/SKILL.md`: triage — the fast pass — runs only when a standing instruction
   of the user (a CLAUDE.md line, project instructions) asks the agent to check its own Russian
