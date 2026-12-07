@@ -235,7 +235,7 @@ Approximation exception -- row "10+" only, narrative text only. Do not flag the 
 - Bounds are not approximations (до, от, за, более, свыше, не менее): до сорока -> до 40 секунд
 - Labels are not counts: пункт двадцать, версия двадцать -- row "10+" stands
 
-Never applies to large round numbers -- their row demands mixed form even under a marker (тысяч десять запросов -> 10 тыс. запросов) -- nor in tables, statistics or monetary amounts (last two rows), nor when the same value also stands in digits nearby -- there G.5 governs.
+Never applies to large round numbers -- their row demands mixed form even under a marker (тысяч десять запросов -> около 10 тыс. запросов) -- nor in tables, statistics or monetary amounts (last two rows), nor when the same value also stands in digits nearby -- there G.5 governs.
 
 ### G.2. Ordinal numerals
 
