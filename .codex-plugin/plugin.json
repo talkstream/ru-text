@@ -39,8 +39,8 @@
     "termsOfServiceURL": "https://github.com/talkstream/ru-text/blob/main/TERMS.md",
     "defaultPrompt": [
       "Вычитай этот текст",
-      "Убери из текста нейрослоп",
-      "Оцени качество текста по десятибалльной шкале"
+      "Прогони ru-text по этому письму",
+      "Оцени текст от 0 до 10"
     ]
   }
 }

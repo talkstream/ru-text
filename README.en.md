@@ -67,7 +67,13 @@ Along with the score, the rubric prints what it did not measure: factual accurac
 
 The two top labels, "Эталонный" ("Benchmark") and "Хороший" ("Good"), do not go to a document that stayed a chat transcript or was written for a search engine: such a text can be clean in every phrase and useless as a whole.
 
-In Claude Code these moves have commands: `/ru-text:ru-check` for the analysis with a rule behind each finding, `/ru-text:ru-score` for the number. On the other platforms, words are enough. The `/ru-text:ru-check` command runs on the latest Sonnet; if Sonnet is not available to you, switch to the latest Opus (`/model opus`) — details in [INSTALL.en.md](INSTALL.en.md#claude-code).
+In Claude Code these moves have commands: `/ru-text:ru-check` for the analysis with a rule behind each finding, `/ru-text:ru-score` for the number. On the other platforms, words are enough. In the full build the `/ru-text:ru-check` command runs on the latest Sonnet (the Claude directory build does not pin a model); if Sonnet is not available to you, switch to the latest Opus (`/model opus`) — details in [INSTALL.en.md](INSTALL.en.md#claude-code).
+
+**Three requests to start with.**
+
+- "Вычитай этот текст" ("proofread this text") — edits the text and returns a list of changes (`ru-text`);
+- "Прогони ru-text по этому письму" ("run ru-text on this email") — a check against the whole corpus, no file edited (`ru-check`);
+- "Оцени текст от 0 до 10" ("score this text from 0 to 10") — a score across five dimensions (`ru-score`).
 
 ## What it catches
 
@@ -117,6 +123,19 @@ On a landing page and in documentation, "команда профессионал
 
 **One command turns it off.** In Claude Code — `/plugin`; on the other platforms, delete the skill directory.
 
+## What the plugin runs and sends
+
+Nothing of its own. The skills contain no program code and no server, the plugin makes no network calls and sends nothing to the author: it is Markdown instructions for your AI agent. Your own agent processes the text; where it sends it is decided by its settings and its provider's terms, not by ru-text. The repository also holds shell scripts of checks for the author (`tools/`); the skills do not run them, and the Claude directory build does not include them.
+
+What the skills do in Claude Code once you call them:
+
+- `ru-text` reads its references (`references/`) as needed; it declares no pre-approved tools, so reading follows your host's ordinary permissions.
+- `ru-check` and `ru-score` read the references and search them: `allowed-tools: Read, Grep, Glob` pre-approves exactly those three tools (it forbids nothing). `disallowed-tools` (`Write`, `Edit`, `NotebookEdit`, `Bash`, `PowerShell`, `Monitor`) is what stops them from writing files and running commands; the list closes the named paths, not every possible one, as [docs/read-only-enforcement.md](docs/read-only-enforcement.md) says.
+- Both run in a separate subagent (`context: fork`) and wait for its result (`background: false`).
+- `ru-check` additionally sets `model: sonnet` and `effort: medium`.
+
+These keys act in Claude Code only. In the Claude directory build each skill keeps just `name`, `description` and `allowed-tools`: your host's defaults apply there, which means `ru-check` is not pinned to Sonnet and there is no subagent, and the ban on writing and running commands is stated in the instruction text, not removed from the tools. The full build is the repository and its releases on GitHub.
+
 ## What it costs you in context
 
 ru-text does not run the whole corpus over every paragraph — that would be waste, and you would be the one paying for it.
@@ -152,7 +171,7 @@ The corpus sits in 10 reference files, and they load on demand. Open any of them
 
 This release refreshes the README and gathers in one place the main points of versions 2.4–2.9.
 
-- **The analysis in Claude Code runs on Sonnet.** The `SKILL.md` of `/ru-text:ru-check` sets `model: sonnet` and `effort: medium`, and tells it to read the references by a direct path; the search stays as the fallback.
+- **In the full build the analysis in Claude Code runs on Sonnet.** The `SKILL.md` of `/ru-text:ru-check` sets `model: sonnet` and `effort: medium`, and tells it to read the references by a direct path; the search stays as the fallback. The Claude directory build does not carry these keys: your host's defaults apply there.
 - **In general and web text a percent sign is written flush against the number:** `100%`, not `100 %`. An ordinary space allows a line break, and the sign can end up at the start of the next line. The rule sits in the skill's typography table. If your instructions or a template have `100 %`, that is a habit, not a request about style: in the text the agent writes `100%`.
 - **An ellipsis inside a sentence takes no space before it and a space after it.** At the start and at the end of a sentence the ellipsis sits flush against the word. An omission in a quotation is set the same way as a pause. The contradiction between the two ellipsis rules is resolved.
 - **Digit grouping and the decimal comma no longer quarrel.** `1,500,000` has two commas: they go, and spaces take their place. The rule forbids removing a single comma: it may be a decimal fraction.
