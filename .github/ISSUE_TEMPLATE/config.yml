@@ -3,3 +3,6 @@ contact_links:
   - name: Ask a question
     url: https://github.com/talkstream/ru-text/discussions
     about: Use discussions for questions about rules, usage, or integration
+  - name: Сообщить об уязвимости · Report a vulnerability
+    url: https://github.com/talkstream/ru-text/security/advisories/new
+    about: Закрыто, не в открытом обращении (SECURITY.md) · Privately, not in a public issue

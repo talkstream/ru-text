@@ -1,11 +1,14 @@
 # Terms of Use
 
-**Last updated:** July 30, 2026
+**Last updated:** 7 December 2026 · [Русская версия](TERMS.ru.md)
+
+**Publisher:** Arseniy Kamyshev, the author of ru-text.
 
 ## What ru-text is
 
-ru-text is a Russian text quality reference for AI coding agents. It consists of static
-Markdown files that your agent reads locally. There is no server, no account, and no fee.
+ru-text is a Russian text quality reference for AI agents. It consists of Markdown files
+that your agent reads: three skills and their reference files. There is no server, no account,
+and no fee.
 
 ## Licence
 
@@ -22,8 +25,9 @@ you publish.
 
 ## What it does with your text
 
-Nothing leaves your machine. ru-text collects, stores and transmits no data whatsoever —
-see the [Privacy Policy](PRIVACY_POLICY.md) for the full statement.
+ru-text itself collects, stores and sends no data. The text you give the agent is processed by
+the AI product you use the skill in, under that product's terms — see the
+[Privacy Policy](PRIVACY_POLICY.md) for the full statement.
 
 ru-text reports findings and proposes replacements. It does not rewrite a file unless you
 ask your agent to apply the changes, and quoted material, code and third-party text inside
@@ -44,5 +48,5 @@ the history of every change is public in the repository.
 
 ## Contact
 
-Open an issue on the [GitHub repository](https://github.com/talkstream/ru-text) or write to
-[nafigator@gmail.com](mailto:nafigator@gmail.com).
+Write to [support@ru-text.org](mailto:support@ru-text.org) or open an issue on the
+[GitHub repository](https://github.com/talkstream/ru-text).

@@ -1,0 +1,58 @@
+name: Предложить правило · Propose a rule
+description: Новое правило или правка существующего — с тремя проверками, которые правило проходит до приёма. A new rule or a fix to one, with the three checks every rule passes before it is accepted.
+labels: ["rule-proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Правило попадает в корпус, только если проходит три проверки: верный термин, отсутствие ложных срабатываний, понятная тяжесть. Обоснование — буква источника (справочник, словарь, ответ справочной службы), а не исход одного прогона. Можно писать по-русски или по-английски.
+
+        A rule enters the corpus only if it passes three checks: the right term, no false positives, a clear severity. It is justified by the letter of a source (a reference book, a dictionary, a help-desk answer), not by the outcome of one run. Russian or English is fine.
+  - type: textarea
+    id: rule
+    attributes:
+      label: Правило · The rule
+      description: Что не так и как правильно — одной-двумя фразами. What is wrong and what is right, in a sentence or two.
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Примеры · Examples
+      description: Пары «было → стало» из настоящих текстов. Before → after pairs from real texts.
+      placeholder: |
+        тысяч десять запросов → около 10 тыс. запросов
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Источник · Source
+      description: Где это сказано — со ссылкой или страницей. Where this is stated, with a link or a page.
+    validations:
+      required: true
+  - type: textarea
+    id: terminology
+    attributes:
+      label: 1. Терминология · Terminology
+      description: Как называется явление в источнике и в корпусе (например, «вводное слово» или «союз»). What the source and the corpus call it.
+    validations:
+      required: true
+  - type: textarea
+    id: false-positives
+    attributes:
+      label: 2. Где правило НЕ должно срабатывать · Where it must NOT fire
+      description: "Тексты, которые похожи на ошибку, но верны: если их не учесть, правило ломает правильный текст. Texts that look like the error but are correct."
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: 3. Тяжесть · Severity
+      description: Насколько ошибка мешает читателю. How much the error hurts the reader.
+      options:
+        - высокая — ошибка меняет смысл · high — changes the meaning
+        - средняя — заметная ошибка · medium — a visible error
+        - низкая — шероховатость · low — a rough edge
+    validations:
+      required: true
