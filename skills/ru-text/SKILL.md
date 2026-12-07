@@ -66,7 +66,7 @@ Full stop-word catalog (92 entries): `references/info-style.md`
 ## When to Load Reference Files
 
 Reference files (paths are relative to this SKILL.md): `references/<filename>`
-If the path is not resolved, search: `Glob("**/ru-text/references/scoring.md")` and use the parent directory.
+If unresolved, search: `Glob("**/ru-text/references/scoring.md")` and use the parent directory.
 
 | Task | File |
 |---|---|
@@ -78,7 +78,7 @@ If the path is not resolved, search: `Glob("**/ru-text/references/scoring.md")` 
 | Finding and fixing text problems, diagnostics | anti-patterns.md |
 | Text scoring, quality assessment | scoring.md |
 | Credits, source attribution | sources.md |
-| Experience-based rules (dash overuse, etc.) | addenda.md |
+| Proofreading (always: its neuroslop index); experience rules | addenda.md |
 
 ## Quality Checklist
 

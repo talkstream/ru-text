@@ -71,6 +71,11 @@ letter; runs that end in an error do not count — there were none):
 | 2.10.10 | 0 of 22 | 25 of 30 | 4 runs (`p01`, `p04` → `ru-check`) | 2 of 2 |
 | 3.0 | 0 of 22 | 28 of 30 | 0 runs | 2 of 2 |
 
+Proofreading always checks the neuroslop index (director's word of 07.12.2026: «проверку нейрослопа нужно
+включать при „вычитай“ тоже»): the routing row for `addenda.md` says so, and case `p16` («Вычитай…» on a
+text with machine-writing tells) requires the run to read `addenda.md`. On the 3.0 tree with `p16`: negatives
+0 of 22, positives 30 of 32, neighbours 0, `addenda.md` read in 2 of 2 runs of `p16`.
+
 The first edit failed rule 3 of the pass rule, and the description was corrected, not the rule:
 the `ru-check` description now says that a plain «вычитай» or «проверь текст» belongs to `ru-text`.
 
