@@ -13,7 +13,7 @@ Subordinate clause is separated by comma. Conjunctions: **что, который
 
 Base rule: comma before the conjunction starting the subordinate clause.
 
-A restrictive or intensifying particle standing in front of the conjunction takes the comma with it: the boundary moves left, it does not disappear. `вызывай ru-text только когда я прошу` -> `вызывай ru-text, только когда я прошу`. Particles: только, лишь, исключительно, как раз, даже, ведь, всё же. (ПАС §116–117; Розенталь §33.6.) The mistake is dropping the comma altogether because the particle looks like part of the main clause — it is not, and the clause it introduces is still subordinate.
+A restrictive or intensifying particle standing in front of the conjunction takes the comma with it: the boundary moves left, it does not disappear. `вызывай ru-text только когда я прошу` -> `вызывай ru-text, только когда я прошу`. Particles: только, лишь, исключительно, как раз, даже, ведь, всё же. (ПАС — «Правила русской орфографии и пунктуации», 2006, под ред. В. В. Лопатина — §116–117; Розенталь §33.6.) The mistake is dropping the comma altogether because the particle looks like part of the main clause — it is not, and the clause it introduces is still subordinate.
 
 When comma before "что" is NOT needed:
 
@@ -76,7 +76,7 @@ NOT introductory (no commas): ведь, вот, именно, между тем 
 
 ### A.6. Dash at an omitted member (неполное предложение)
 
-When a clause leaves out a member, or part of one, that the reader restores from a parallel clause or from the previous sentence, a dash stands at the gap. (ПАС §16, п. 1 and 3; Розенталь §80.2.) A left-out verb of motion in a simple sentence (п. 2) is taken only in the parallel form of the source's own example, the schema «кто — куда, кто — куда» (our wording of that form, not a quotation): the source does not say what restores the verb there, and this section does not go beyond that form.
+When a clause leaves out a member, or part of one, that the reader restores from a parallel clause or from the previous sentence, a dash stands at the gap. (Правила русской орфографии и пунктуации, 2006 (ПАС) §16, п. 1 and 3; Розенталь §80.2.) A left-out verb of motion in a simple sentence (п. 2) is taken only in the parallel form of the source's own example, the schema «кто — куда, кто — куда» (our wording of that form, not a quotation): the source does not say what restores the verb there, and this section does not go beyond that form.
 
 construction|dash?|example
 parallel parts, the gap restored from the first part|yes|Одни ждут оплаты, другие — отгрузки
@@ -98,8 +98,8 @@ construction|why|source
 Мы к вам, за советом|a verb of motion with its purpose: the note lets the dash go; that a semicolon or full stop before it changes nothing is our reading|ПАС §16, note (dash); our reading (after a semicolon)
 Бухгалтер у директора; юрист на выезде|a subject characterised by place, the predicate left out: the note lets the dash go; after a semicolon, our reading|ПАС §16, note (dash); our reading (after a semicolon)
 Мне 22 года, а ему 25|the dash may be absent at a low division (note to §16); the omitted noun is legal by our reading, see A.6.1|ПАС §16, note (dash); our reading (noun)
-Пенсионерам — скидки|two-part sentence «кто — кому»: another rule|ПАС §17
-Репортёры — на месте событий|two-part sentence «что — где»: another rule|ПАС §17
+Пенсионерам — скидки|two-part sentence «что — кому»: another rule|ПАС §17
+Репортёры — на месте событий|two-part sentence «кто — где»: another rule|ПАС §17
 В коридоре тишина|not an incomplete sentence|ПАС §18
 На сердце радость|not an incomplete sentence|ПАС §18
 10–15 лет; table cells|a range or a cell, not a gap|R21
