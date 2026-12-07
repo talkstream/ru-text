@@ -12,10 +12,14 @@
 # one forgotten edit is a blocked version, so this script is that hand: everything 0bf2255 did
 # that is a transform of the current tree, written down and run.
 #
-# What it does, from the TRACKED files of this tree (git ls-files):
+# What it does, from the COMMITTED files of this tree (HEAD, not the working tree):
+#   - refuses to run when any file it would ship is modified or staged (a build from «the
+#     tree as it lies on disk» is not reproducible from any commit), copies the committed bytes
+#     (`git show HEAD:<path>`) and prints the source commit sha, so the sha of a published
+#     build can be written down;
 #   - copies only the allowed set: skills/<n>/SKILL.md and skills/<n>/references/**, the two
 #     files of .claude-plugin/, README.md, README.en.md, LICENSE, PRIVACY_POLICY*.md, TERMS*.md,
-#     SECURITY.md, SUPPORT.md and assets/icon.png. No skills/*/agents/ (other hosts' metadata), no tools/, docs/,
+#     SECURITY.md, SUPPORT.md and assets/icon.png (under references/ only *.md). No skills/*/agents/ (other hosts' metadata), no tools/, docs/,
 #     other assets, manifests of other hosts, symlink, hooks;
 #   - cuts every skill's frontmatter to `name, description, allowed-tools` (allowed-tools as a
 #     space-separated string, as in 0bf2255) and removes metadata.openclaw with the rest;
@@ -34,7 +38,7 @@
 # Every transform names its anchor and stops if the anchor is missing or appears twice: a quiet
 # no-op is how a transform stops working after the source text changes.
 #
-# Verify the result with tools/check-listing.sh --release <out-dir> and
+# Verify the result with tools/check-listing.sh --release <out-dir> --source . and
 # `claude plugin validate <out-dir> --strict --profile directory`; tools/selftest.sh does both.
 
 set -eu
@@ -66,16 +70,35 @@ def once(s, old, new, where):
     if n != 1: die(f"{where}: anchor found {n} times, expected 1: {old[:70]!r}")
     return s.replace(old, new)
 
-tracked = subprocess.run(["git", "ls-files", "-z"], capture_output=True, check=True).stdout.decode().split("\0")
-tracked = [p for p in tracked if p]
-ALLOWED = [r"skills/[^/]+/SKILL\.md", r"skills/[^/]+/references/.+", r"\.claude-plugin/(plugin|marketplace)\.json",
+def git(*a): return subprocess.run(["git", *a], capture_output=True, check=True).stdout
+try: head = git("rev-parse", "--verify", "HEAD").decode().strip()
+except subprocess.CalledProcessError: die("this tree has no commit (HEAD): the build is made from committed bytes")
+# (mode, path) of every committed file; 120000 is a symlink and is never shipped
+tree = []
+for e in git("ls-tree", "-r", "-z", "HEAD").decode().split("\0"):
+    if e: meta, path = e.split("\t", 1); tree.append((meta.split()[0], path))
+tracked = [p for _, p in tree]
+modes = dict((p, m) for m, p in tree)
+ALLOWED = [r"skills/[^/]+/SKILL\.md", r"skills/[^/]+/references/.+\.md", r"\.claude-plugin/(plugin|marketplace)\.json",
            r"README(\.en)?\.md", r"LICENSE", r"PRIVACY_POLICY[^/]*\.md", r"TERMS[^/]*\.md", r"SECURITY\.md", r"SUPPORT\.md", r"assets/icon\.png"]
-keep = [p for p in tracked if any(re.fullmatch(a, p) for a in ALLOWED) and not os.path.islink(p)]
+shipped_name = lambda p: any(re.fullmatch(a, p) for a in ALLOWED)
+keep = [p for p in tracked if shipped_name(p) and modes[p] != "120000"]
+# a modified or staged file of the shipped set (renames list both paths); untracked files are not shipped
+dirty = []
+fields = git("status", "--porcelain", "-z", "--untracked-files=no").decode().split("\0")
+i = 0
+while i < len(fields):
+    f = fields[i]; i += 1
+    if len(f) < 4: continue
+    paths = [f[3:]]
+    if f[0] in "RC": paths.append(fields[i]); i += 1
+    dirty += [p for p in paths if shipped_name(p)]
+if dirty: die("refusing to build: modified or staged file(s) of the shipped set: " + ", ".join(sorted(set(dirty))) + " — commit them first")
 for need in ("LICENSE", "README.md", "assets/icon.png", ".claude-plugin/plugin.json", "skills/ru-text/SKILL.md", "skills/ru-check/SKILL.md", "skills/ru-score/SKILL.md"):
     if need not in keep: die(f"{need} is not a tracked file of this tree")
 for p in keep:
     os.makedirs(os.path.join(out, os.path.dirname(p)), exist_ok=True)
-    shutil.copyfile(p, os.path.join(out, p))
+    with open(os.path.join(out, p), "wb") as fh: fh.write(git("show", f"HEAD:{p}"))
 
 def rd(p): return open(os.path.join(out, p), encoding="utf-8").read()
 def wr(p, s): open(os.path.join(out, p), "w", encoding="utf-8").write(s)
@@ -108,7 +131,7 @@ for p in (q for q in keep if re.fullmatch(r"skills/[^/]+/SKILL\.md", q)):
 SHELL_OLD = ("`Bash` is on its `disallowed-tools`\n  list, and a host that does not implement that field can still refuse a shell call and show\n"
              "  the reader a permission error before the search finds the corpus anyway. Such a call buys\n  nothing.")
 SHELL_NEW = ("do not call `Bash` or any shell; a shell call\n  buys nothing and can show the reader a permission error before the search finds the corpus.")
-CONTRACT = ("In this build the contract is an instruction, not a tool denial: the Claude directory accepts a short list of skill "
+CONTRACT = ("In this build the contract is an instruction, not a tool denial: this directory build accepts a short list of skill "
             "settings, so the tool-denial list of the full build is not shipped here. `allowed-tools` pre-approves `Read`, `Grep` and "
             "`Glob`; it does not restrict anything else. Use only those three. Never call a file writer (`Write`, `Edit`, "
             "`NotebookEdit`) or a command runner (`Bash`, `PowerShell`, `Monitor`), and never delegate the %s to a subagent that can write.")
@@ -163,5 +186,9 @@ for p in [q for q in keep if q.endswith(".md") and "/" not in q]:
         lines[hit[0]] = repl
         s = "\n".join(lines)
     wr(p, LINK.sub(absolutise, s))
-print(f"build-release-tree: {len(keep)} files written to {out}")
+print(f"build-release-tree: {len(keep)} files written to {out}, from commit {head}")
 PY
+
+# No vendor name in the text of the built skills outside a product name (check-neutral.sh's rule,
+# run on the output: a transform above can write a name that the source never had).
+"$root/tools/check-neutral.sh" "$out"

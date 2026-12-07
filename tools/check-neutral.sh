@@ -1,7 +1,9 @@
 #!/bin/sh
 # check-neutral.sh — the skills speak of «the model», never of one vendor's model.
 #
-#     tools/check-neutral.sh
+#     tools/check-neutral.sh              the tracked skill files of this repository
+#     tools/check-neutral.sh <tree>       the skill files of a directory (build-release-tree.sh runs it on
+#                                         its output: a transform can write a name the source never had)
 #
 # The same SKILL.md and references are read by Claude Code, Codex, ChatGPT, Cursor, Copilot,
 # Gemini CLI and the rest. An instruction that says «Claude, do X» tells every other host's
@@ -25,11 +27,22 @@
 set -eu
 export LC_ALL=C
 
+[ $# -le 1 ] || { echo "usage: tools/check-neutral.sh [<tree>]" >&2; exit 2; }
+if [ $# -eq 1 ]; then
+  [ -d "$1/skills" ] || { echo "check-neutral: $1 has no skills/ directory" >&2; exit 2; }
+  tree=$(CDPATH= cd -- "$1" && pwd)
+fi
 cd "$(dirname "$0")/.."
 
+# VENDORS is also read by check-listing.sh (item 2.4, the manifests' text); keep it on one line.
 VENDORS='Claude|Anthropic|ChatGPT|OpenAI|Codex|Gemini|Copilot|Cursor|GPT'
 
-files=$(git ls-files skills | grep -E '\.(md|ya?ml)$' || true)
+if [ -n "${tree:-}" ]; then
+  cd "$tree"
+  files=$(find skills -type f | grep -E '\.(md|ya?ml)$' || true)
+else
+  files=$(git ls-files skills | grep -E '\.(md|ya?ml)$' || true)
+fi
 [ -n "$files" ] || { echo "check-neutral: no tracked skill files — nothing was checked" >&2; exit 1; }
 
 n=0

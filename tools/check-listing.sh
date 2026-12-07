@@ -1,11 +1,12 @@
 #!/bin/sh
 # check-listing.sh — what the catalogues look at before they look at the product.
 #
-#     tools/check-listing.sh                    items 1, 4-12 of the pre-submission checklist, this repo
-#     tools/check-listing.sh --release [tree] [--require-tag] [--no-validate]
+#     tools/check-listing.sh                    items 1, 4-12 and 2.4 of the pre-submission checklist, this repo
+#     tools/check-listing.sh --release [tree] [--source <repo>] [--require-tag] [--no-validate]
 #                                               items 2, 3, 13 plus the causes the Claude directory
 #                                               portal actually blocked versions on, against a
-#                                               release tree (a directory, default .)
+#                                               release tree (a directory, default .); item 2 reads
+#                                               the git repository the tree was built from
 #
 # Why it exists. Every catalogue ru-text is submitted to has its own list of things that hold or
 # block a version, and for months those lists lived in a runbook and in someone's memory
@@ -32,12 +33,23 @@
 #      no root package.json next to a lockfile
 #   11 README has >= 40 words outside code blocks, LICENSE present
 #   12 no secret-shaped string in any file, tracked or not (git grep --untracked)
+#   2.4 (step 2.4 of the plan of 3.0) over every tracked `*.json`, every `skills/*/agents/*.yaml` and
+#      the frontmatter of every skills/*/SKILL.md: no U+00A0, U+202F or other Unicode category Cf
+#      character; no `always-on`, `silently`, `self-initiated` (case-insensitive) in a json string
+#      value, a non-comment yaml line or a frontmatter `description`; and in the fields `name`,
+#      `displayName`, `description`, `shortDescription`, `longDescription` of the host manifests no
+#      vendor name from the VENDORS line of tools/check-neutral.sh, outside the product names
+#      that script allows (Claude Code, Claude Cowork, Claude Desktop). NOT checked: icon names, the
+#      OG image, the README, the skill bodies (those are check-neutral.sh and check-typography.sh).
 #
 # RELEASE MODE, against the tree that is to be submitted (the output of tools/build-release-tree.sh,
 # or a checkout):
-#   2  the version's tag, if it exists, peels to HEAD (a re-tagged or moved HEAD at the same version
-#      ships different bytes under one number); --require-tag also demands that the tag exists
-#      (a main release; a directory build carries none, CLAUDE.md «Git»)
+#   2  the version's tag, if it exists, peels to HEAD of the SOURCE repository (--source <repo>; a
+#      tree that is itself a git repository is its own source; a built tree is not one, so pass
+#      the repository it was built from). A re-tagged or moved HEAD at the same version ships
+#      different bytes under one number. --require-tag also demands that the tag exists (a main
+#      release; a directory build carries none, CLAUDE.md «Git») and is an ERROR, not a note,
+#      when there is no git source to look it up in
 #   3  (skipped by --no-validate; the selftest uses it for the cases that are about something else)
 #      `claude plugin validate <tree> --strict` and `--profile directory` (and ./skills), when the
 #      claude CLI is on PATH; absent, a loud note and no verdict — the exit code of this script then
@@ -48,12 +60,14 @@
 #      organisations only)
 #   R2 a shell variable named like a credential (pass, password, token, secret...) in a shell file
 #   R3 «download and run» in a README: `npx `, `uvx `, `curl ... | sh`, `| bash`
-#   R4 an `icon` field in .claude-plugin/plugin.json whose file is absent
-#   R5 a file outside the allowed list: skills/<n>/SKILL.md and skills/<n>/references/**,
+#   R4 an `icon` field in .claude-plugin/plugin.json (the portal warned on the field itself), and
+#      any top-level key of .claude-plugin/plugin.json outside the key set of the reference build
+#      0bf2255 (the portal counted «4 unknown fields»)
+#   R5 a file outside the allowed list: skills/<n>/SKILL.md and skills/<n>/references/*.md,
 #      .claude-plugin/{plugin,marketplace}.json, README.md, README.en.md, LICENSE,
 #      PRIVACY_POLICY*.md, TERMS*.md, SECURITY.md, SUPPORT.md, assets/icon.png (the validator's
 #      conventional icon path: with no icon file at all `validate --strict --profile directory`
-#      fails ICON_MISSING, measured 07.12.2026) and the file plugin.json's `icon` names
+#      fails ICON_MISSING, measured 07.12.2026)
 #
 # NOT here, said so a green line is not read as more than it is: item 14 (the page hashes of
 # runbook §4.1) is a network read of other people's pages and stays a manual step, as does item 15
@@ -70,9 +84,12 @@ mode=default
 tree=
 require_tag=0
 validate=1
+source_arg=
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 while [ $# -gt 0 ]; do
   case $1 in
     --release) mode=release ;;
+    --source) [ $# -ge 2 ] || { echo "check-listing: --source needs a repository" >&2; exit 2; }; source_arg=$2; shift ;;
     --require-tag) require_tag=1 ;;
     --no-validate) validate=0 ;;
     -h|--help) sed -n '2,14p' "$0"; exit 0 ;;
@@ -82,24 +99,34 @@ while [ $# -gt 0 ]; do
   shift
 done
 if [ "$mode" = default ]; then
-  [ -z "$tree" ] || { echo "check-listing: a tree argument needs --release" >&2; exit 2; }
+  [ -z "$tree" ] && [ -z "$source_arg" ] || { echo "check-listing: a tree argument and --source need --release" >&2; exit 2; }
   tree=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 else
   tree=${tree:-.}
   [ -d "$tree" ] || { echo "check-listing: not a directory: $tree" >&2; exit 2; }
   tree=$(CDPATH= cd -- "$tree" && pwd)
 fi
+src=
+if [ -n "$source_arg" ]; then
+  [ -d "$source_arg" ] || { echo "check-listing: --source is not a directory: $source_arg" >&2; exit 2; }
+  src=$(CDPATH= cd -- "$source_arg" && pwd)
+fi
 cd "$tree"
+[ -n "$src" ] || { [ "$mode" = release ] && [ -e .git ] && src=$tree || true; }
+
+# The vendor names are check-neutral.sh's list, read from it: a second copy would drift.
+VENDORS=$(sed -n "s/^VENDORS='\(.*\)'\$/\1/p" "$here/check-neutral.sh" 2>/dev/null || true)
+[ -n "$VENDORS" ] || [ "$mode" != default ] || { echo "check-listing: no VENDORS line in tools/check-neutral.sh" >&2; exit 2; }
 
 findings=$(mktemp "${TMPDIR:-/tmp}/check-listing.XXXXXX")
 trap 'rm -f "$findings"' EXIT INT TERM
 finding() { printf 'check-listing: item %s\n' "$1" >> "$findings"; }
 
 # ── the line-oriented checks ────────────────────────────────────────────────────────
-python3 -I - "$mode" "$tree" >> "$findings" <<'PY'
-import json, os, re, subprocess, sys
+python3 -I - "$mode" "$tree" "$VENDORS" >> "$findings" <<'PY'
+import json, os, re, subprocess, sys, unicodedata
 
-mode, root = sys.argv[1], sys.argv[2]
+mode, root, VENDORS = sys.argv[1], sys.argv[2], sys.argv[3]
 os.chdir(root)
 out = []
 def bad(item, msg): out.append(f"check-listing: item {item} — {msg}")
@@ -264,6 +291,64 @@ if mode == "default":
     else: bad(11, "no README.md")
     if not any(re.match(r"LICENSE", f) for f in ALL if "/" not in f): bad(11, "no LICENSE")
 
+    # 2.4 — invisible characters, the words the listing reads as a tell, vendor names in the cards
+    NOWORD = re.compile(r"always-on|silently|self-initiated", re.I)
+    def invisible(path, lines):
+        for n, l in lines:
+            for c in l:
+                if c in "\u00a0\u202f" or unicodedata.category(c) == "Cf":
+                    bad("2.4", f"{path}:{n}: U+{ord(c):04X} ({unicodedata.name(c, 'unnamed')}) in a listing text")
+                    break
+    def numbered(t): return list(enumerate(t.split("\n"), 1))
+    def strings(node, acc):
+        if isinstance(node, str): acc.append(node)
+        elif isinstance(node, dict):
+            for v in node.values(): strings(v, acc)
+        elif isinstance(node, list):
+            for v in node: strings(v, acc)
+    FIELDS = {"name", "displayName", "description", "shortDescription", "longDescription"}
+    def fields(node, acc):
+        if isinstance(node, dict):
+            for k, v in node.items():
+                if k in FIELDS and isinstance(v, str): acc.append((k, v))
+                else: fields(v, acc)
+        elif isinstance(node, list):
+            for v in node: fields(v, acc)
+    ALLOWED_PRODUCTS = re.compile(r"Claude (Code|Cowork|Desktop)")
+    VEND = re.compile(r"(^|[^A-Za-z_])(" + VENDORS + r")([^A-Za-z_]|$)")
+    for f in ALL:
+        if not os.path.isfile(f): continue
+        if f.endswith(".json"):
+            t = text(f); invisible(f, numbered(t))
+            try: j = json.loads(t)
+            except ValueError: continue
+            vals = []; strings(j, vals)
+            for v in vals:
+                m = NOWORD.search(v)
+                if m: bad("2.4", f"{f}: «{m.group(0)}» in a value: {v[:60]!r}")
+            if f in MANIFESTS:
+                fl = []; fields(j, fl)
+                for k, v in fl:
+                    rest = ALLOWED_PRODUCTS.sub("", re.sub(r"\s+", " ", v))
+                    m = VEND.search(rest)
+                    if m: bad("2.4", f"{f}: vendor name «{m.group(2)}» in {k}: {v[:60]!r}")
+        elif re.fullmatch(r"skills/[^/]+/agents/[^/]+\.ya?ml", f):
+            t = text(f); invisible(f, numbered(t))
+            for n, l in numbered(t):
+                if not l.lstrip().startswith("#") and NOWORD.search(l):
+                    bad("2.4", f"{f}:{n}: «{NOWORD.search(l).group(0)}» in a value: {l.strip()[:60]}")
+    for p in SKILLS:
+        ok, fm = frontmatter(p)
+        invisible(p, fm)
+        desc, ind = [], False
+        for n, l in fm:
+            m = re.match(r"^([^\s#][^:]*):", l)
+            if m: ind = (m.group(1) == "description")
+            if ind: desc.append((n, l))
+        for n, l in desc:
+            m = NOWORD.search(l)
+            if m: bad("2.4", f"{p}:{n}: «{m.group(0)}» in the description: {l.strip()[:60]}")
+
 else:  # release
     # 13 — the archive, checked as a directory
     junk = re.compile(r"(^|/)(__MACOSX|\.DS_Store)(/|$)|(^|/)\._")
@@ -298,16 +383,21 @@ else:  # release
             for n, l in enumerate(text(f).split("\n"), 1):
                 if dl.search(l): bad("R3", f"{f}:{n}: a download-and-run line: {l.strip()}")
     # R4 / R5 — icon file, allowed list
-    icon = None
+    # The key set of the reference build 0bf2255 (`git show 0bf2255:.claude-plugin/plugin.json`;
+    # selftest.sh compares this line with it): the portal listed `icon` and three more fields as
+    # unknown, and a key outside this set is a new such field.
+    REF_KEYS = {"name", "displayName", "version", "description", "author", "homepage", "repository",
+                "documentationUrl", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl", "license", "keywords"}
     if os.path.exists(".claude-plugin/plugin.json"):
-        try: icon = json.loads(text(".claude-plugin/plugin.json")).get("icon")
-        except ValueError: bad("R4", ".claude-plugin/plugin.json: invalid JSON")
-    if icon is not None and not os.path.isfile(os.path.normpath(icon)):
-        bad("R4", f".claude-plugin/plugin.json: icon names a missing file: {icon}")
-    allowed = [r"skills/[^/]+/SKILL\.md", r"skills/[^/]+/references/.+", r"\.claude-plugin/(plugin|marketplace)\.json",
+        try: pj = json.loads(text(".claude-plugin/plugin.json"))
+        except ValueError: pj = None; bad("R4", ".claude-plugin/plugin.json: invalid JSON")
+        if isinstance(pj, dict):
+            if "icon" in pj: bad("R4", f".claude-plugin/plugin.json: an `icon` field ({pj['icon']!r}); the portal warns on the field, the icon file is found by convention")
+            extra = sorted(k for k in pj if k not in REF_KEYS and k != "icon")
+            if extra: bad("R4", f".claude-plugin/plugin.json: key(s) outside the reference build's set: {', '.join(extra)}")
+    allowed = [r"skills/[^/]+/SKILL\.md", r"skills/[^/]+/references/.+\.md", r"\.claude-plugin/(plugin|marketplace)\.json",
                r"README(\.en)?\.md", r"LICENSE", r"PRIVACY_POLICY[^/]*\.md", r"TERMS[^/]*\.md", r"SECURITY\.md", r"SUPPORT\.md",
                r"assets/icon\.png"]
-    if isinstance(icon, str): allowed.append(re.escape(os.path.normpath(icon)))
     # One line per top-level entry, not per file: a whole tools/ is one finding, not 190.
     stray = {}
     for f in ALL:
@@ -332,21 +422,27 @@ if [ "$mode" = release ]; then
   ver=$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' .claude-plugin/plugin.json 2>/dev/null | head -n 1)
   if [ -z "$ver" ]; then
     finding "2 — no version in .claude-plugin/plugin.json"
-  elif [ -e .git ]; then
-    tag=
-    for t in "v$ver" "$ver"; do
-      if git rev-parse -q --verify "refs/tags/$t" >/dev/null 2>&1; then tag=$t; break; fi
-    done
-    if [ -n "$tag" ]; then
-      tc=$(git rev-parse "$tag^{}"); hc=$(git rev-parse HEAD)
-      [ "$tc" = "$hc" ] || finding "2 — HEAD $hc is not tag $tag^{} $tc at the same version $ver"
-    elif [ "$require_tag" -eq 1 ]; then
-      finding "2 — no tag v$ver (--require-tag)"
+  elif [ -n "$src" ]; then
+    if ! git -C "$src" rev-parse --git-dir >/dev/null 2>&1; then
+      finding "2 — the source $src is not a git repository"
     else
-      echo "check-listing: note — no tag for $ver; a directory build carries none (pass --require-tag for a main release)" >&2
+      tag=
+      for t in "v$ver" "$ver"; do
+        if git -C "$src" rev-parse -q --verify "refs/tags/$t" >/dev/null 2>&1; then tag=$t; break; fi
+      done
+      if [ -n "$tag" ]; then
+        tc=$(git -C "$src" rev-parse "$tag^{}"); hc=$(git -C "$src" rev-parse HEAD)
+        [ "$tc" = "$hc" ] || finding "2 — HEAD $hc is not tag $tag^{} $tc at the same version $ver"
+      elif [ "$require_tag" -eq 1 ]; then
+        finding "2 — no tag v$ver (--require-tag)"
+      else
+        echo "check-listing: note — no tag for $ver; a directory build carries none (pass --require-tag for a main release)" >&2
+      fi
     fi
+  elif [ "$require_tag" -eq 1 ]; then
+    finding "2 — --require-tag needs a git source to look the tag up in: $tree is not a git repository, pass --source <repo>"
   else
-    echo "check-listing: note — $tree is not a git repository: item 2 (tag) not applicable" >&2
+    echo "check-listing: note — $tree is not a git repository and no --source: item 2 (tag) NOT checked" >&2
   fi
 
   if [ "$validate" -eq 0 ]; then
@@ -369,7 +465,7 @@ if [ "$n" -gt 0 ]; then
   exit 1
 fi
 if [ "$mode" = default ]; then
-  printf 'check-listing: ok — items 1, 4-12 clean (items 14, 15 are manual)\n'
+  printf 'check-listing: ok — items 1, 4-12 and 2.4 clean (items 14, 15 are manual)\n'
 else
   printf 'check-listing: ok — release tree %s: no finding in items 2, 3, 13 and R1-R5; an item named in a note above was NOT checked; items 14, 15 are manual\n' "$tree"
 fi

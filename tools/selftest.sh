@@ -2177,14 +2177,55 @@ listing_case "a ghp_ token is refused (item 12)" FAIL "$d" "item 12 —"
 d=$(fresh_copy); printf 'token: "${TOKEN}"\nsk-short\n' > "$d/ok.txt"
 listing_case "a templated token and a short sk- string pass (item 12 control)" PASS "$d"
 
+# item 2.4: invisible characters, the words a listing reads as a tell, vendor names in the cards.
+# The characters are made at run time, so this file carries none of its own.
+nbsp=$(printf '\302\240'); nnbsp=$(printf '\342\200\257'); zwsp=$(printf '\342\200\213')
+d=$(fresh_copy); sed "s/\"displayName\": \"ru-text\"/\"displayName\": \"ru-text$nbsp\"/" "$d/.cursor-plugin/plugin.json" > "$d/t" && mv "$d/t" "$d/.cursor-plugin/plugin.json"
+listing_case "a U+00A0 in a manifest is refused (item 2.4)" FAIL "$d" "item 2.4 — .cursor-plugin/plugin.json:3: U+00A0"
+d=$(fresh_copy); sed "s/\"displayName\": \"ru-text\"/\"displayName\": \"ru-text$nnbsp\"/" "$d/.cursor-plugin/plugin.json" > "$d/t" && mv "$d/t" "$d/.cursor-plugin/plugin.json"
+listing_case "a U+202F in a manifest is refused (item 2.4)" FAIL "$d" "U+202F"
+d=$(fresh_copy); sed "s/AI agents/AI${zwsp}agents/" "$d/gemini-extension.json" > "$d/t" && mv "$d/t" "$d/gemini-extension.json"
+listing_case "a category Cf character (U+200B) in a manifest is refused (item 2.4)" FAIL "$d" "U+200B"
+d=$(fresh_copy); printf '# note\n' >> "$d/skills/ru-text/agents/openai.yaml"; printf 'x: "a%sb"\n' "$zwsp" >> "$d/skills/ru-text/agents/openai.yaml"
+listing_case "a category Cf character in agents/*.yaml is refused (item 2.4)" FAIL "$d" "item 2.4 — skills/ru-text/agents/openai.yaml:"
+d=$(fresh_copy); sed "s/AI-text cleanup\./AI-text${nbsp}cleanup./" "$d/skills/ru-text/SKILL.md" > "$d/t" && mv "$d/t" "$d/skills/ru-text/SKILL.md"
+listing_case "a U+00A0 in a SKILL.md frontmatter is refused (item 2.4)" FAIL "$d" "item 2.4 — skills/ru-text/SKILL.md:"
+d=$(fresh_copy); printf '\nBody text with%scharacters is not the frontmatter.\n' "$nbsp" >> "$d/skills/ru-text/SKILL.md"
+listing_case "a U+00A0 in a SKILL.md BODY is not (item 2.4 control: the body is the corpus)" PASS "$d"
+d=$(fresh_copy); sed 's/"description": "Russian text quality for AI agents, when you ask:/"description": "Always-on Russian text quality, when you ask:/' "$d/gemini-extension.json" > "$d/t" && mv "$d/t" "$d/gemini-extension.json"
+listing_case "«always-on» in a json value is refused (item 2.4)" FAIL "$d" "item 2.4 — gemini-extension.json: «Always-on»"
+d=$(fresh_copy); printf 'description: runs silently on every reply\n' >> "$d/skills/ru-text/agents/openai.yaml"
+listing_case "«silently» in agents/*.yaml is refused (item 2.4)" FAIL "$d" "«silently»"
+d=$(fresh_copy); sed 's/AI-text cleanup\./self-initiated cleanup./' "$d/skills/ru-text/SKILL.md" > "$d/t" && mv "$d/t" "$d/skills/ru-text/SKILL.md"
+listing_case "«self-initiated» in a frontmatter description is refused (item 2.4)" FAIL "$d" "«self-initiated» in the description"
+d=$(fresh_copy); printf '# runs silently\n' >> "$d/skills/ru-text/agents/openai.yaml"
+listing_case "«silently» in a yaml comment passes (item 2.4 control)" PASS "$d"
+d=$(fresh_copy); sed 's/"displayName": "ru-text"/"displayName": "ru-text for ChatGPT"/' "$d/.cursor-plugin/plugin.json" > "$d/t" && mv "$d/t" "$d/.cursor-plugin/plugin.json"
+listing_case "a vendor name in displayName is refused (item 2.4)" FAIL "$d" "vendor name «ChatGPT» in displayName"
+d=$(fresh_copy); sed 's/"shortDescription": "Proofread Russian text"/"shortDescription": "Proofread Russian text in Cursor"/' "$d/.codex-plugin/plugin.json" > "$d/t" && mv "$d/t" "$d/.codex-plugin/plugin.json"
+listing_case "a vendor name in shortDescription is refused (item 2.4)" FAIL "$d" "vendor name «Cursor» in shortDescription"
+d=$(fresh_copy); sed 's/"description": "Russian text quality for AI agents, when you ask:/"description": "For Gemini, in Claude Code or Claude\\nCowork: Russian text quality, when you ask:/' "$d/.claude-plugin/plugin.json" > "$d/t" && mv "$d/t" "$d/.claude-plugin/plugin.json"
+listing_case "a vendor name next to allowed product names is still refused (item 2.4)" FAIL "$d" "vendor name «Gemini» in description"
+d=$(fresh_copy); sed 's/"description": "Russian text quality for AI agents, when you ask:/"description": "In Claude Code and Claude Cowork: Russian text quality, when you ask:/' "$d/.claude-plugin/plugin.json" > "$d/t" && mv "$d/t" "$d/.claude-plugin/plugin.json"
+listing_case "product names Claude Code and Claude Cowork pass in a description (item 2.4 control)" PASS "$d"
+
 # ── check-listing.sh --release, and build-release-tree.sh ─────────────────────
 printf 'selftest: build-release-tree.sh, check-listing.sh --release\n'
 # The tree the builder writes from THIS tree is the fixture; every case below corrupts a copy.
+# The builder reads COMMITTED bytes, so the fixture is built from a committed copy of this working
+# tree (SRC): what is being tested is the tree as it lies on disk, committed in a throwaway repository.
+commit_copy() { ( cd "$1" && git add -A && git -c user.name=selftest -c user.email=selftest@example.org -c commit.gpgsign=false commit -q -m copy ) >/dev/null 2>&1; }
+SRC=$(fresh_copy); commit_copy "$SRC"
 REL=$(mktemp -d "$TMPROOT/rel.XXXXXX")/tree
-if "$ROOT/tools/build-release-tree.sh" "$REL" >/dev/null 2>"$TMPROOT/build.err"; then
+if "$SRC/tools/build-release-tree.sh" "$REL" >"$TMPROOT/build.out" 2>"$TMPROOT/build.err"; then
   ok "build-release-tree.sh builds the current tree"
 else
   bad "build-release-tree.sh FAILED on the current tree"; sed 's/^/        /' "$TMPROOT/build.err"
+fi
+if grep -qF "from commit $(git -C "$SRC" rev-parse HEAD)" "$TMPROOT/build.out"; then
+  ok "the builder prints the source commit sha"
+else
+  bad "the builder did not print the sha of the commit it built from"; sed 's/^/        /' "$TMPROOT/build.out"
 fi
 rel_copy() { r=$(mktemp -d "$TMPROOT/relcase.XXXXXX"); cp -R "$REL/." "$r/"; printf '%s' "$r"; }
 # release_case <name> <PASS|FAIL> <tree> [needle] — validate is off, it has its own cases below
@@ -2249,7 +2290,25 @@ release_case "a pipe to bash in a README is refused (R3)" FAIL "$r" "item R3 —
 # R4 — an icon field whose file is absent
 r=$(rel_copy); awk '/"homepage"/ { print "  \"icon\": \"./gone.png\"," } { print }' "$r/.claude-plugin/plugin.json" > "$r/t" && mv "$r/t" "$r/.claude-plugin/plugin.json"
 release_case "an icon field naming a missing file is refused (R4)" FAIL "$r" "item R4 —"
+r=$(rel_copy); awk '/"homepage"/ { print "  \"icon\": \"./assets/icon.png\"," } { print }' "$r/.claude-plugin/plugin.json" > "$r/t" && mv "$r/t" "$r/.claude-plugin/plugin.json"
+release_case "an icon field naming a file that exists is refused too: the portal warns on the field (R4)" FAIL "$r" "an \`icon\` field"
+r=$(rel_copy); awk '/"homepage"/ { print "  \"tags\": [\"x\"]," } { print }' "$r/.claude-plugin/plugin.json" > "$r/t" && mv "$r/t" "$r/.claude-plugin/plugin.json"
+release_case "a plugin.json key outside the reference build's set is refused (R4)" FAIL "$r" "outside the reference build's set: tags"
+# the key set written in check-listing.sh is the key set of the reference build 0bf2255
+if git -C "$ROOT" cat-file -e 0bf2255 2>/dev/null; then
+  want=$(git -C "$ROOT" show 0bf2255:.claude-plugin/plugin.json | python3 -I -c 'import json,sys; print(" ".join(sorted(json.load(sys.stdin))))')
+  have=$(python3 -I -c '
+import re,sys
+t=open(sys.argv[1]).read()
+m=re.search(r"REF_KEYS = \{(.*?)\}", t, re.S)
+print(" ".join(sorted(re.findall(r"\"([^\"]+)\"", m.group(1)))))' "$ROOT/tools/check-listing.sh")
+  if [ "$want" = "$have" ]; then ok "check-listing's reference key set equals the plugin.json of 0bf2255"; else bad "REF_KEYS differs from 0bf2255: wanted [$want] have [$have]"; fi
+else
+  skip "commit 0bf2255 is not in this clone: REF_KEYS not compared with it"
+fi
 # R5 — a file outside the allowed list
+r=$(rel_copy); printf '#!/bin/sh\n' > "$r/skills/ru-text/references/helper.sh"
+release_case "a script under references/ is refused: only *.md there (R5)" FAIL "$r" "item R5 — skills/ru-text/references/helper.sh"
 r=$(rel_copy); : > "$r/a.ico"
 release_case "a stray file at the root is refused (R5)" FAIL "$r" "item R5 — a.ico"
 r=$(rel_copy); mkdir "$r/skills/ru-text/agents"; : > "$r/skills/ru-text/agents/openai.yaml"
@@ -2265,21 +2324,40 @@ r=$(rel_copy); : > "$r/.DS_Store"
 release_case "a .DS_Store in the tree is refused (13)" FAIL "$r" "item 13 — .DS_Store"
 r=$(rel_copy); : > "$r/skills/._SKILL.md"
 release_case "an AppleDouble file in the tree is refused (13)" FAIL "$r" "item 13 — skills/._SKILL.md"
-# 2 — the tag must peel to HEAD at the same version
-r=$(rel_copy); ver=$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$r/.claude-plugin/plugin.json" | head -n 1)
-gitc() { git -C "$r" -c user.name=selftest -c user.email=selftest@example.org -c commit.gpgsign=false -c tag.gpgsign=false "$@"; }
-( gitc init -q . && gitc add -A && gitc commit -q -m one && gitc tag "v$ver" ) >/dev/null 2>&1
-release_case "HEAD on the tag of its own version passes (item 2 control)" PASS "$r"
-printf '\n' >> "$r/README.md"; ( gitc add -A && gitc commit -q -m two ) >/dev/null 2>&1
-release_case "HEAD one commit past the tag of the same version is refused (item 2)" FAIL "$r" "is not tag v$ver^{}"
-r=$(rel_copy); ( gitc init -q . && gitc add -A && gitc commit -q -m one ) >/dev/null 2>&1
-if "$ROOT/tools/check-listing.sh" --release "$r" --no-validate --require-tag 2>&1 | grep -qF "item 2 — no tag"; then
-  ok "--require-tag refuses a tree whose version has no tag (item 2)"
+# 2 — the tag must peel to HEAD of the SOURCE repository at the same version. The built tree is not a
+# git repository, so the repository it was built from is named with --source.
+ver=$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$REL/.claude-plugin/plugin.json" | head -n 1)
+S2=$(fresh_copy); commit_copy "$S2"
+gits() { git -C "$S2" -c user.name=selftest -c user.email=selftest@example.org -c commit.gpgsign=false -c tag.gpgsign=false "$@"; }
+src_case() { # src_case <name> <PASS|FAIL> <needle> [extra check-listing args]
+  sname=$1; swant=$2; sneedle=$3; shift 3
+  sout=$("$ROOT/tools/check-listing.sh" --release "$REL" --no-validate --source "$S2" "$@" 2>&1) && sst=0 || sst=$?
+  if [ "$swant" = PASS ]; then
+    [ "$sst" -eq 0 ] && ok "$sname" || { bad "$sname — FAILED"; printf '%s\n' "$sout" | sed 's/^/        /'; }
+  elif [ "$sst" -eq 0 ]; then bad "$sname — PASSED on corrupted input"
+  elif printf '%s' "$sout" | grep -qF "$sneedle"; then ok "$sname"
+  else bad "$sname — failed, but not for the stated reason (wanted: $sneedle)"; printf '%s\n' "$sout" | sed 's/^/        /'; fi
+}
+gits tag "v$ver" >/dev/null 2>&1
+src_case "HEAD of the source on the tag of its own version passes (item 2 control)" PASS "" --require-tag
+printf '\n' >> "$S2/README.md"; gits add -A >/dev/null 2>&1; gits commit -q -m two >/dev/null 2>&1
+src_case "a tag at the same version pointing at an older commit of the source is refused (item 2)" FAIL "is not tag v$ver^{}"
+S2=$(fresh_copy); commit_copy "$S2"
+src_case "--require-tag with a source that has no tag is refused (item 2)" FAIL "item 2 — no tag v$ver" --require-tag
+if "$ROOT/tools/check-listing.sh" --release "$REL" --no-validate --require-tag 2>&1 | grep -qF "item 2 — --require-tag needs a git source"; then
+  ok "--require-tag on a built tree with no --source is an error, not a note (item 2)"
 else
-  bad "--require-tag did not refuse an untagged version"
+  bad "--require-tag on a built tree without --source was not refused"
 fi
+if "$ROOT/tools/check-listing.sh" --release "$REL" --no-validate 2>&1 | grep -qF "NOT checked"; then
+  ok "without --source and --require-tag the missing item 2 is said aloud, as a note"
+else
+  bad "a built tree without --source printed no note that item 2 was not checked"
+fi
+r=$(rel_copy); ( cd "$r" && git init -q . && git add -A && git -c user.name=selftest -c user.email=selftest@example.org -c commit.gpgsign=false -c tag.gpgsign=false commit -q -m one && git -c user.name=selftest -c user.email=selftest@example.org -c tag.gpgsign=false tag "v$ver" ) >/dev/null 2>&1
+release_case "a tree that is its own git source, HEAD on its tag, passes (item 2 control)" PASS "$r"
 # the builder itself
-d=$(fresh_copy); grep -v 'npx skills add' "$d/README.md" > "$d/t" && mv "$d/t" "$d/README.md"; ( cd "$d" && git add -A ) >/dev/null 2>&1
+d=$(fresh_copy); grep -v 'npx skills add' "$d/README.md" > "$d/t" && mv "$d/t" "$d/README.md"; commit_copy "$d"
 if "$d/tools/build-release-tree.sh" "$TMPROOT/anchor-out" >/dev/null 2>"$TMPROOT/anchor.err"; then
   bad "the builder passed with the README installer sentence gone — a transform that cannot fail"
 elif grep -qF 'found 0 times' "$TMPROOT/anchor.err"; then
@@ -2287,11 +2365,50 @@ elif grep -qF 'found 0 times' "$TMPROOT/anchor.err"; then
 else
   bad "the builder failed, but not on the missing anchor"; sed 's/^/        /' "$TMPROOT/anchor.err"
 fi
-if "$ROOT/tools/build-release-tree.sh" "$REL" >/dev/null 2>&1; then
+if "$SRC/tools/build-release-tree.sh" "$REL" >/dev/null 2>"$TMPROOT/nonempty.err"; then
   bad "the builder wrote into a directory that was not empty"
-else
+elif grep -qF 'not an empty directory' "$TMPROOT/nonempty.err"; then
   ok "the builder refuses an out-dir that is not empty"
+else
+  bad "the builder refused a non-empty out-dir, but not for that reason"; sed 's/^/        /' "$TMPROOT/nonempty.err"
 fi
+# a build is of a commit: an uncommitted edit to a shipped file, staged or not, is refused
+builder_refusal() { # builder_refusal <name> <dir> <needle>
+  bo=$(mktemp -d "$TMPROOT/dirty.XXXXXX")/out
+  if "$2/tools/build-release-tree.sh" "$bo" >/dev/null 2>"$TMPROOT/dirty.err"; then
+    bad "$1 — the builder built from a dirty tree"
+  elif grep -qF "$3" "$TMPROOT/dirty.err"; then
+    ok "$1"
+  else
+    bad "$1 — refused, but not for the stated reason (wanted: $3)"; sed 's/^/        /' "$TMPROOT/dirty.err"
+  fi
+}
+d=$(fresh_copy); commit_copy "$d"; printf '\nan uncommitted line\n' >> "$d/README.md"
+builder_refusal "an unstaged edit to a shipped file stops the builder" "$d" "modified or staged file(s) of the shipped set: README.md"
+d=$(fresh_copy); commit_copy "$d"; printf '\nstaged\n' >> "$d/skills/ru-text/SKILL.md"; ( cd "$d" && git add -A ) >/dev/null 2>&1
+builder_refusal "a staged edit to a shipped file stops the builder" "$d" "skills/ru-text/SKILL.md"
+d=$(fresh_copy); commit_copy "$d"; : > "$d/skills/ru-text/references/new-uncommitted.md"; ( cd "$d" && git add -A ) >/dev/null 2>&1
+builder_refusal "a new staged file of the shipped set stops the builder" "$d" "new-uncommitted.md"
+d=$(fresh_copy); ( cd "$d" && git init -q . ) >/dev/null 2>&1; mkdir "$d/fresh"; ( cd "$d/fresh" && git init -q . ) >/dev/null 2>&1
+mkdir -p "$d/fresh/tools"; cp "$d/tools/build-release-tree.sh" "$d/tools/check-neutral.sh" "$d/fresh/tools/"
+builder_refusal "a repository with no commit stops the builder" "$d/fresh" "no commit"
+d=$(fresh_copy); commit_copy "$d"; printf 'x\n' >> "$d/tools/check-version.sh"
+bo=$(mktemp -d "$TMPROOT/dirty.XXXXXX")/out
+if "$d/tools/build-release-tree.sh" "$bo" >/dev/null 2>&1; then ok "an edit to a file that is not shipped does not stop the builder (control)"; else bad "the builder refused over a file it does not ship"; fi
+# the bytes are the committed ones: nothing uncommitted reaches the tree
+d=$(fresh_copy); commit_copy "$d"; printf 'LOCAL EDIT\n' >> "$d/LICENSE"
+bo=$(mktemp -d "$TMPROOT/dirty.XXXXXX")/out
+if "$d/tools/build-release-tree.sh" "$bo" >/dev/null 2>&1; then
+  bad "the builder built from a dirty LICENSE"
+elif [ ! -e "$bo/LICENSE" ] || ! grep -qF 'LOCAL EDIT' "$bo/LICENSE"; then
+  ok "no uncommitted byte reaches the built tree"
+else
+  bad "an uncommitted edit reached the built tree"
+fi
+# the built skills name no vendor outside a product name; the rule is check-neutral.sh's, run on the tree
+if "$ROOT/tools/check-neutral.sh" "$REL" >/dev/null 2>&1; then ok "the built tree passes check-neutral.sh"; else bad "the built tree has a vendor name in a skill file"; "$ROOT/tools/check-neutral.sh" "$REL" 2>&1 | sed 's/^/        /'; fi
+r=$(rel_copy); printf '\nIn the Claude directory the list is short.\n' >> "$r/skills/ru-check/SKILL.md"
+if "$ROOT/tools/check-neutral.sh" "$r" 2>&1 | grep -qF 'skills/ru-check/SKILL.md'; then ok "check-neutral.sh on a tree refuses «the Claude directory» in a built skill"; else bad "check-neutral.sh on a tree let a vendor name through"; fi
 # the built top-level documents name no relative link to a file the tree does not hold
 dangling=0
 for f in "$REL"/README.md "$REL"/README.en.md "$REL"/SUPPORT.md "$REL"/SECURITY.md; do
