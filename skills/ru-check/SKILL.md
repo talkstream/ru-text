@@ -29,11 +29,10 @@ alongside it. Locate that folder once, then read the named files from it:
 - Look for a directory named `references` whose parent directory is named `ru-text`, and
   which contains `info-style.md`. Every file named below sits in that folder.
 - **Search with file tools, never with a shell.** `Glob` on a pattern like
-  `**/ru-text/references/info-style.md`, or whatever file search the host offers, then
-  `Read`. This command has no use for a command line: `Bash` is on its `disallowed-tools`
-  list, and a host that does not implement that field can still refuse a shell call and show
-  the reader a permission error before the search finds the corpus anyway. Such a call buys
-  nothing.
+  `**/ru-text/references/info-style.md` where the host has it; otherwise read the file by its
+  relative path, `../ru-text/references/info-style.md` from this skill's folder. Then `Read`.
+  Do not call `Bash` or any shell; a shell call buys nothing and can show the reader a
+  permission error before the search finds the corpus.
 - In Claude Code the folder is `${CLAUDE_SKILL_DIR}/../ru-text/references/` — `Read`
   `info-style.md` there first and skip the search. If that path arrives unexpanded or the
   read fails, fall back to the search above.
@@ -95,7 +94,7 @@ exists to prevent. No search tool on this host → no triage: run the full check
    **Spaces: only by codepoint.** An ordinary space and U+00A0 look the same to you. Only a tool
    that shows the codepoint of that very space counts. None of this command's tools does: `Read`
    returns characters, not codepoints (`Grep` and `Glob`, also listed in `allowed-tools`, are not
-   available in Claude Code 2.1.337, checked 07.12.2026), and `Bash` is disallowed. On such a host a
+   available in Claude Code 2.1.337, checked 07.12.2026), and this command does not use `Bash`. On such a host a
    space judged «by eye» is a guess, and on text that already carries NBSP the guess reports it
    missing exactly where it stands. So a space already in the source text (R16, R30, R36, R44 and
    any other rule that asks for a non-breaking space) goes into the findings only when a tool
@@ -109,8 +108,8 @@ exists to prevent. No search tool on this host → no triage: run the full check
    aside, R37), digits glued to a unit.
 
    **A space your own correction introduces is marked, not written.** Your reply may not carry
-   U+00A0: on 07.12.2026, in Claude Code 2.1.337, Haiku 5.5 and Sonnet 5.5 asked to repeat a
-   string with three U+00A0 returned it with none (where it is lost is unverified), so you cannot
+   U+00A0: a model may output an ordinary space instead (seen on 07.12.2026 in
+   Claude Code 2.1.337; where it is lost is unverified), so you cannot
    promise a no-break space in the corrected text or the table. Where your own correction introduces
    one, put «⍽» (U+237D) in its place in the table of changes only: «офисов⍽— в», «№⍽5»,
    «1⍽500⍽000». In the corrected text write an ordinary space there, so the text can be pasted as

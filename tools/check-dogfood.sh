@@ -794,6 +794,46 @@ else
   printf '        probe-install %s\n' "$pr_probe"
 fi
 
+# The three example requests are stated in four places (README.md, README.en.md, the Codex
+# `defaultPrompt`, docs/directory-card.md). They must be the same three, in the same order, each
+# led to the same skill; the English translations in README.en.md and the card must match too.
+examples_agree() {
+  python3 -I - <<'PYX'
+import io, json, re, sys
+def rd(p):
+    try: return io.open(p, encoding='utf-8').read()
+    except OSError: return None
+ru, en, card, cj = rd('README.md'), rd('README.en.md'), rd('docs/directory-card.md'), rd('.codex-plugin/plugin.json')
+if None in (ru, en, card, cj):
+    print("  FAIL  the example requests: one of README.md, README.en.md, docs/directory-card.md, .codex-plugin/plugin.json is missing"); sys.exit(1)
+SK = r"`(ru-text|ru-check|ru-score)`"
+def norm(t): return re.sub(r"\s+", " ", t.replace(" ", " ")).strip()
+r_ru = [(norm(m.group(1)), m.group(2)) for m in re.finditer(r"^- «([^»\n]+)»\s+—\s+[^\n]*\(" + SK + r"\)[;.]$", ru, re.M)]
+r_en = [(norm(m.group(1)), norm(m.group(2)), m.group(3)) for m in re.finditer(r'^- "([^"\n]+)"\s+\("([^"\n]+)"\)\s+—\s+[^\n]*\(' + SK + r"\)[;.]$", en, re.M)]
+head, _, tail = card.partition("## In English")
+c_ru = [(norm(m.group(1)), m.group(2)) for m in re.finditer(r"^\d\. «([^»\n]+)»\s+—\s+навык " + SK, head, re.M)]
+c_en = [(norm(m.group(1)), norm(m.group(2)), m.group(3)) for m in re.finditer(r'^\d\. "([^"\n]+)"\s+\("([^"\n]+)"\)\s+—\s+the ' + SK, tail, re.M)]
+try: dp = [norm(x) for x in json.loads(cj)["interface"]["defaultPrompt"]]
+except (ValueError, KeyError, TypeError): dp = []
+sets = {"README.md": r_ru, "README.en.md": r_en, "docs/directory-card.md (RU)": c_ru, "docs/directory-card.md (EN)": c_en}
+bad = [k + " holds %d" % len(v) for k, v in sets.items() if len(v) != 3]
+if len(dp) != 3: bad.append(".codex-plugin/plugin.json defaultPrompt holds %d" % len(dp))
+if bad:
+    print("  FAIL  the example requests: three expected in every place, but " + "; ".join(bad)); sys.exit(1)
+want = [(t, k) for t, k in r_ru]
+diffs = []
+if [t for t, _ in r_ru] != dp: diffs.append("README.md vs .codex-plugin/plugin.json defaultPrompt")
+if [(t, k) for t, _, k in r_en] != want: diffs.append("README.en.md vs README.md (request or skill)")
+if c_ru != want: diffs.append("docs/directory-card.md (RU) vs README.md")
+if [(t, k) for t, _, k in c_en] != want: diffs.append("docs/directory-card.md (EN) vs README.md (request or skill)")
+if [tr for _, tr, _ in r_en] != [tr for _, tr, _ in c_en]: diffs.append("English translations: README.en.md vs docs/directory-card.md")
+if diffs:
+    print("  FAIL  the example requests differ between the files that must state them alike: " + "; ".join(diffs)); sys.exit(1)
+print("  ok    the three example requests agree in README.md, README.en.md, defaultPrompt and docs/directory-card.md")
+PYX
+}
+if examples_agree; then :; else fail=$((fail + 1)); fi
+
 [ "$fail" -eq 0 ] && { echo "check-dogfood: PASS"; exit 0; }
 echo "check-dogfood: FAIL — $fail check(s)"
 exit 1

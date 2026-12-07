@@ -146,7 +146,7 @@ def between(s, start, end, new, where):
     return s[:i] + new + s[k:]
 
 p = "skills/ru-check/SKILL.md"
-s = once(rd(p), SHELL_OLD, SHELL_NEW, p)
+s = rd(p)  # its shell sentence is already tree-neutral («does not call Bash»): no transform
 s = between(s, "How this is enforced depends on the host", "Four limits, stated plainly.", CONTRACT % "check", p)
 wr(p, s)
 p = "skills/ru-score/SKILL.md"
@@ -155,6 +155,13 @@ s = between(s, "In Claude Code this is hardened by `disallowed-tools`", "Four li
 wr(p, s)
 for p in ("skills/ru-check/SKILL.md", "skills/ru-score/SKILL.md", "skills/ru-text/SKILL.md"):
     if "disallowed-tools" in rd(p): die(f"{p}: still names disallowed-tools after the transform")
+# A shipped skill must not claim a tool denial that this tree does not carry: any sentence that
+# says a tool is disallowed, denied or forbidden is false here, whatever its spelling.
+CLAIM = re.compile(r"disallow|\bdenied\b|\b(?:is|are) (?:forbidden|blocked)\b", re.I)
+for p in (q for q in keep if re.fullmatch(r"skills/[^/]+/SKILL\.md", q)):
+    for n, l in enumerate(rd(p).split("\n"), 1):
+        m = CLAIM.search(l)
+        if m: die(f"{p}:{n}: claims a tool denial the directory tree does not ship («{m.group(0)}»): {l.strip()[:80]}")
 
 # ── plugin.json: no `icon` ───────────────────────────────────────────────────────────
 p = ".claude-plugin/plugin.json"

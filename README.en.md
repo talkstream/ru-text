@@ -59,7 +59,7 @@ Three short moves.
 
 **You write, you ask for a proofread.** "Вычитай это письмо" ("proofread this email"). Back comes the corrected text and a list: what was replaced and under which rule. You need not accept all of it — the rule is named, so there is something to argue with.
 
-**The agent writes, and the skill cleans when it is called.** In text the agent writes with the skill, it silently sets quotes and dashes. That is the norm of writing, and nobody reports it. A no-break space can be set in a file the agent writes through a script, by codepoint; but a chat reply from Haiku or Sonnet in Claude Code did not carry U+00A0 (measured 07.12.2026, cause unverified; details in `docs/invocation-3.0.md`).
+**The agent writes, and the skill cleans when it is called.** In text the agent writes with the skill, it silently sets quotes and dashes. That is the norm of writing, and nobody reports it. In a chat reply, `ru-check` writes ordinary spaces in the corrected text and marks the places of no-break spaces with "⍽" in the table of changes. In a file the agent writes with a tool, a no-break space is set by codepoint (details in `docs/invocation-3.0.md`).
 
 > [!TIP]
 > **Did you know?** The skill runs when you ask. For typography in all of the agent's Russian text, add one line to the agent's standing instructions: «Русский текст пиши с навыком ru-text» ("write Russian text with the ru-text skill"). In Claude Code that is the CLAUDE.md file, in the Claude app the project instructions or personal preferences.

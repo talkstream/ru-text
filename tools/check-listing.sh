@@ -38,7 +38,8 @@
 #   11 README has >= 40 words outside code blocks, LICENSE present
 #   12 no secret-shaped string in any file, tracked or not (git grep --untracked)
 #   2.4 (step 2.4 of the plan of 3.0) over every tracked `*.json`, every `skills/*/agents/*.yaml` and
-#      the frontmatter of every skills/*/SKILL.md: no U+00A0, U+202F or other Unicode category Cf
+#      the frontmatter of every skills/*/SKILL.md and all of docs/directory-card.md (the texts pasted
+#      into the portal): no U+00A0, U+202F or other Unicode category Cf
 #      character; no `always-on`, `silently`, `self-initiated` (case-insensitive) in a json string
 #      value, a non-comment yaml line or a frontmatter `description`; and in the fields `name`,
 #      `displayName`, `description`, `shortDescription`, `longDescription` of the host manifests no
@@ -341,6 +342,8 @@ if mode == "default":
             for n, l in numbered(t):
                 if not l.lstrip().startswith("#") and NOWORD.search(l):
                     bad("2.4", f"{f}:{n}: «{NOWORD.search(l).group(0)}» in a value: {l.strip()[:60]}")
+    # the card the director pastes into the portal: its texts must carry no invisible character
+    if os.path.isfile("docs/directory-card.md"): invisible("docs/directory-card.md", numbered(text("docs/directory-card.md")))
     for p in SKILLS:
         ok, fm = frontmatter(p)
         invisible(p, fm)

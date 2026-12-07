@@ -830,6 +830,16 @@ io.open(p, 'w', encoding='utf-8').write(
 PYEOF
 expect_dogfood "an install prompt that drifted between files is caught" "must quote it identically" "$d"
 
+# The three example requests, stated in four places. A request reworded in the Codex
+# `defaultPrompt` only, or in the portal card only, or an English translation that drifted,
+# must stop the gate; the untouched copy passing is the control (checked above).
+d=$(fresh_copy); sed 's/"Оцени текст от 0 до 10"/"Оцени текст по шкале"/' "$d/.codex-plugin/plugin.json" > "$d/t" && mv "$d/t" "$d/.codex-plugin/plugin.json"
+expect_dogfood "an example request reworded in the Codex defaultPrompt only is caught" "README.md vs .codex-plugin/plugin.json defaultPrompt" "$d"
+d=$(fresh_copy); sed 's/«Прогони ru-text по этому письму»/«Прогони ru-text по письму»/' "$d/docs/directory-card.md" > "$d/t" && mv "$d/t" "$d/docs/directory-card.md"
+expect_dogfood "an example request reworded in the portal card only is caught" "docs/directory-card.md (RU) vs README.md" "$d"
+d=$(fresh_copy); sed 's/("score this text from 0 to 10")/("rate this text")/' "$d/docs/directory-card.md" > "$d/t" && mv "$d/t" "$d/docs/directory-card.md"
+expect_dogfood "an English translation that drifted between README.en.md and the card is caught" "English translations" "$d"
+
 # The two install guides, which nothing compared. `62a164f` corrected «re-running the command
 # updates it» in INSTALL.md and not in INSTALL.en.md, and the English half carried the
 # disproved instruction for eleven days while the English README began asserting it was fixed.
@@ -2194,6 +2204,8 @@ d=$(fresh_copy); sed "s/AI-text cleanup\./AI-text${nbsp}cleanup./" "$d/skills/ru
 listing_case "a U+00A0 in a SKILL.md frontmatter is refused (item 2.4)" FAIL "$d" "item 2.4 — skills/ru-text/SKILL.md:"
 d=$(fresh_copy); printf '\nBody text with%scharacters is not the frontmatter.\n' "$nbsp" >> "$d/skills/ru-text/SKILL.md"
 listing_case "a U+00A0 in a SKILL.md BODY is not (item 2.4 control: the body is the corpus)" PASS "$d"
+d=$(fresh_copy); sed "s/Для вставки в портал/Для вставки в${nbsp}портал/" "$d/docs/directory-card.md" > "$d/t" && mv "$d/t" "$d/docs/directory-card.md"
+listing_case "a U+00A0 in docs/directory-card.md is refused (item 2.4)" FAIL "$d" "item 2.4 — docs/directory-card.md:3: U+00A0"
 d=$(fresh_copy); sed 's/"description": "Russian text quality for AI agents, when you ask:/"description": "Always-on Russian text quality, when you ask:/' "$d/gemini-extension.json" > "$d/t" && mv "$d/t" "$d/gemini-extension.json"
 listing_case "«always-on» in a json value is refused (item 2.4)" FAIL "$d" "item 2.4 — gemini-extension.json: «Always-on»"
 d=$(fresh_copy); printf 'description: runs silently on every reply\n' >> "$d/skills/ru-text/agents/openai.yaml"
@@ -2366,6 +2378,15 @@ elif grep -qF 'found 0 times' "$TMPROOT/anchor.err"; then
   ok "the builder stops loudly when an anchor is missing"
 else
   bad "the builder failed, but not on the missing anchor"; sed 's/^/        /' "$TMPROOT/anchor.err"
+fi
+# a shipped skill that claims a tool denial the directory tree does not carry is refused by the builder
+d=$(fresh_copy); printf '\nIn this command `Bash` is disallowed.\n' >> "$d/skills/ru-check/SKILL.md"; commit_copy "$d"
+if "$d/tools/build-release-tree.sh" "$TMPROOT/claim-out" >/dev/null 2>"$TMPROOT/claim.err"; then
+  bad "the builder shipped a skill that says a tool is disallowed — a guard that cannot fail"
+elif grep -qF 'claims a tool denial' "$TMPROOT/claim.err"; then
+  ok "the builder refuses a shipped skill sentence that claims a disallowed tool"
+else
+  bad "the builder failed on a claimed denial, but not by the guard"; sed 's/^/        /' "$TMPROOT/claim.err"
 fi
 if "$SRC/tools/build-release-tree.sh" "$REL" >/dev/null 2>"$TMPROOT/nonempty.err"; then
   bad "the builder wrote into a directory that was not empty"
