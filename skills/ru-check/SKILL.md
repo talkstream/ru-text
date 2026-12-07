@@ -95,7 +95,7 @@ exists to prevent. No search tool on this host → no triage: run the full check
    **Spaces: only by codepoint.** An ordinary space and U+00A0 look the same to you. Only a tool
    that shows the codepoint of that very space counts. None of this command's tools does: `Read`
    returns characters, not codepoints (`Grep` and `Glob`, also listed in `allowed-tools`, are not
-   available in current Claude Code), and `Bash` is disallowed. On such a host a
+   available in Claude Code 2.1.337, checked 07.12.2026), and `Bash` is disallowed. On such a host a
    space judged «by eye» is a guess, and on text that already carries NBSP the guess reports it
    missing exactly where it stands. So a space already in the source text (R16, R30, R36, R44 and
    any other rule that asks for a non-breaking space) goes into the findings only when a tool
@@ -108,9 +108,10 @@ exists to prevent. No search tool on this host → no triage: run the full check
    **A space your own correction introduces is marked, not written.** Your reply may not carry
    U+00A0: on 07.12.2026, in Claude Code 2.1.337, Haiku 5.5 and Sonnet 5.5 asked to repeat a
    string with three U+00A0 returned it with none (where it is lost is unverified), so you cannot
-   promise a no-break space in the corrected text or the table. Where one belongs, and the
-   correction itself introduces it or the source visibly lacks it, put «⍽» (U+237D) in its place,
-   in the corrected text and in the table: «в⍽начале», «офисов⍽— в», «№⍽5». This covers the space
+   promise a no-break space in the corrected text or the table. Where your own correction introduces
+   one, put «⍽» (U+237D) in its place, in the corrected text and in the table: «офисов⍽— в»,
+   «№⍽5», «1⍽500⍽000». A space already in the source is not marked: you cannot see whether it is
+   ordinary or no-break, so it goes to «Не проверено:». This covers the space
    before a dash that replaces a hyphen (R16 with R15), the space after `№` that replaces `No.`
    (R86 with R85), and the spaces inside a number you reformat (digit groups, R32 and R34). Say once,
    plainly, under the table that «⍽» stands for U+00A0 because the reply may not carry the
