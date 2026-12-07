@@ -1353,11 +1353,11 @@ import io, sys
 p = sys.argv[1]
 s = io.open(p, encoding='utf-8').read()
 import re
-m = re.findall(r'^- (\d+) typography rules \(always applied\)', s, re.M)
+m = re.findall(r'^- (\d+) typography rules \(applied every time the skill runs\)', s, re.M)
 assert len(m) == 1, 'anchor moved; fix the fixture'
-old = '- %s typography rules (always applied)' % m[0]
+old = '- %s typography rules (applied every time the skill runs)' % m[0]
 io.open(p, 'w', encoding='utf-8').write(
-    s.replace(old, '- %s\n\ntypography rules (always applied)' % m[0]))
+    s.replace(old, '- %s\n\ntypography rules (applied every time the skill runs)' % m[0]))
 PYEOF
 expect_dogfood "a Notion claim reassembled across a paragraph break is not counted as present" \
   "does not say" "$d"

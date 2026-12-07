@@ -25,7 +25,7 @@ The skill connects ru-text to Notion Agent, which then checks the quality of Rus
 ### What's included
 
 The skill template is a condensed subset of the corpus:
-- 13 typography rules (always applied)
+- 13 typography rules (applied every time the skill runs)
 - 92 stop-words across 8 categories with replacements
 - 30 anti-patterns (bureaucratic language, passive voice, bloat, pleonasms)
 - AI-text tells (neuroslop): 4 categories, 9 examples
@@ -91,7 +91,7 @@ Score the text quality of my Notion page "About us" using /ru-text:ru-score.
 ### Что входит
 
 Шаблон навыка — сжатая выборка из корпуса:
-- 13 правил типографики (применяются всегда)
+- 13 правил типографики (применяются при каждом вызове навыка)
 - 92 стоп-слова в 8 категориях с заменами
 - 30 антипаттернов (канцелярит, пассивный залог, многословие, плеоназмы)
 - Признаки ИИ-текста (нейрослоп): 4 категории, 9 примеров

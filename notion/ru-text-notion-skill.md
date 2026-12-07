@@ -6,7 +6,7 @@ Independent reference by Arseniy Kamyshev. This template includes the most commo
 
 ## Typography Rules
 
-Apply to ALL Russian text without exception.
+Apply to all Russian text in the selection, without exception.
 
 | Rule | Wrong | Correct |
 |---|---|---|
