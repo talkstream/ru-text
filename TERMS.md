@@ -1,8 +1,8 @@
 # Terms of Use
 
-**Last updated:** 7 December 2026 · [Русская версия](TERMS.ru.md)
+**Last updated:** 8 December 2026 · [Русская версия](TERMS.ru.md)
 
-**Publisher:** Arseniy Kamyshev, the author of ru-text.
+**Publisher:** Arseniy Kamyshev (Individual Entrepreneur Arseniy Sergeevich Kamyshev), the author of ru-text.
 
 ## What ru-text is
 

@@ -1,8 +1,8 @@
 # Privacy Policy
 
-**Last updated:** 7 December 2026 · [Русская версия](PRIVACY_POLICY.ru.md)
+**Last updated:** 8 December 2026 · [Русская версия](PRIVACY_POLICY.ru.md)
 
-**Publisher:** Arseniy Kamyshev, the author of ru-text.
+**Publisher:** Arseniy Kamyshev (Individual Entrepreneur Arseniy Sergeevich Kamyshev), the author of ru-text.
 
 ## In short
 
