@@ -119,7 +119,7 @@ What the text now says, by surface:
 
 - `ru-text`: quotes and dashes are set silently; the READMEs claim no no-break space in a chat reply.
 - `ru-check`: where its own correction introduces a no-break space (a dash in place of a hyphen, `№` in place
-  of `No.`, a reformatted number), it marks the place with «⍽» (U+237D) in the corrected text and the table, and says once
+  of `No.`, a reformatted number), it marks the place with «⍽» (U+237D) in the table of changes only — the corrected text carries an ordinary space there so it can be pasted as is (director's word, 07.12.2026) — and says once
   that the marker stands for U+00A0. It never states that a space it printed is non-breaking. A space already
   in the source is judged only from a codepoint a tool has shown; none of its tools shows one, so those
   places go to «Не проверено:».

@@ -100,8 +100,11 @@ exists to prevent. No search tool on this host → no triage: run the full check
    missing exactly where it stands. So a space already in the source text (R16, R30, R36, R44 and
    any other rule that asks for a non-breaking space) goes into the findings only when a tool
    has shown you its codepoint. Otherwise it is **not a finding**: put it under a line that
-   reads exactly «Не проверено:», one place per line with the rule that would apply. Never fill
-   that list with guesses about what the text «probably» contains. What needs no codepoint stays
+   reads exactly «Не проверено:», one place per line with the rule that would apply. List every
+   place where a rule asks for a non-breaking space — after each one-letter word, between a
+   number and its unit, before each dash — not a sample: a place missing from both the findings
+   and this list is a lost finding. Never fill the list with guesses about what the text
+   «probably» contains. What needs no codepoint stays
    a finding: straight quotes, a hyphen doing a dash's work, `...`, a missing space (`100%`
    aside, R37), digits glued to a unit.
 
@@ -109,13 +112,14 @@ exists to prevent. No search tool on this host → no triage: run the full check
    U+00A0: on 07.12.2026, in Claude Code 2.1.337, Haiku 5.5 and Sonnet 5.5 asked to repeat a
    string with three U+00A0 returned it with none (where it is lost is unverified), so you cannot
    promise a no-break space in the corrected text or the table. Where your own correction introduces
-   one, put «⍽» (U+237D) in its place, in the corrected text and in the table: «офисов⍽— в»,
-   «№⍽5», «1⍽500⍽000». A space already in the source is not marked: you cannot see whether it is
+   one, put «⍽» (U+237D) in its place in the table of changes only: «офисов⍽— в», «№⍽5»,
+   «1⍽500⍽000». In the corrected text write an ordinary space there, so the text can be pasted as
+   is; the table tells the author where to set U+00A0. A space already in the source is not marked: you cannot see whether it is
    ordinary or no-break, so it goes to «Не проверено:». This covers the space
    before a dash that replaces a hyphen (R16 with R15), the space after `№` that replaces `No.`
    (R86 with R85), and the spaces inside a number you reformat (digit groups, R32 and R34). Say once,
-   plainly, under the table that «⍽» stands for U+00A0 because the reply may not carry the
-   character, so the author sets it. Never state that a space you printed is non-breaking: the
+   plainly, under the table that «⍽» stands for U+00A0, that the corrected text carries an
+   ordinary space there because the reply may not carry the character, and that the author sets it. Never state that a space you printed is non-breaking: the
    marker is the whole claim. The codepoint limit above still holds for spaces already in the source.
 
 2. **Anti-patterns** — read `anti-patterns.md`, then scan for:
