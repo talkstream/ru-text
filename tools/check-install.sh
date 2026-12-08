@@ -16,19 +16,27 @@
 # check holds the invariant that matters — no path in a table without a row, no row without the
 # path in a table — and leaves the wording to people.
 #
+# How it reads a table. A table is a run of lines that start with `|`; its FIRST line is its
+# header, the `|---|` line is skipped, the rest are rows. The first cell of a row names the
+# platform: the platform's name from the TSV, alone or followed by « (» («Windsurf (now Devin
+# Desktop)»). A path is a backticked token that starts with `~/` or `.` and ends in `skills` or
+# `skills/` («`$CONTINUE_HOME/skills/`» is not one: no TSV row can hold it).
+#
 # What it checks, in each of INSTALL.md and INSTALL.en.md:
-#   1 the common-directory table (the one whose header names `~/.agents/skills/`): a platform
-#     says yes in a column exactly when the TSV has that platform with that path, and no exactly
-#     when it does not; a cell that is neither is an error; every label is a TSV platform
-#   2 every other TSV path of a platform is named — in backticks, with a trailing slash — on a
-#     table line of that platform (its first cell starts with the platform's name)
-#   3 every backticked skills directory on a table line belongs to that line's platform in the TSV,
-#     and a table line that names one must name a TSV platform
+#   1 the common-directory table — the one whose HEADER names both `~/.agents/skills/` and
+#     `.agents/skills/`: a row says yes in a column exactly when the TSV has that platform with
+#     that path and no exactly when it does not; a cell that is neither is an error; every row
+#     names a platform of the TSV (one with its own installer may appear, and must say no)
+#   2 every other TSV path of a platform is named on a row of that platform, in either table
+#   3 every path on any row, the common table's included, is a TSV path of that row's platform;
+#     a row that names a path must name a platform
 # Together 1 and 2 mean every path-served platform of the TSV appears in both files.
 #
 # Out of scope, on purpose: prose outside the tables (it quotes paths in sentences and commands,
-# and a sentence is read, not matched), and platforms with their own installer (path `-`: they
-# have no path to state). The `read-on` and `source` columns are the TSV's own business.
+# and a sentence is read, not matched); the Scope column and the qualifiers (wording, in two
+# languages); the TSV's `read-on` and `source` columns. Table rows without a leading `|`, which
+# GFM also renders, are not read: neither file writes one. A second table that repeats the common
+# columns under another header is not the common table and is held only by rule 3.
 
 set -eu
 export LC_ALL=C
@@ -54,7 +62,7 @@ for name in INSTALL.md INSTALL.en.md; do
     function errend(msg) { printf "check-install: FAIL — %s: %s\n", doc, msg > "/dev/stderr"; bad = 1 }
     # The TSV platform a first cell names: the whole cell, or the name followed by « (».
     function platform_of(label,   p) {
-      for (p in plat) if (label == p || index(label, p " (") == 1) return p
+      for (p in known) if (label == p || index(label, p " (") == 1) return p
       return ""
     }
     function verdict(cell) {
@@ -62,12 +70,25 @@ for name in INSTALL.md INSTALL.en.md; do
       if (cell ~ /^(нет|no)([ ,;]|$)/) return "no"
       return ""
     }
+    # Rule 3 over one row: every path on it belongs to the row platform p (label for messages).
+    function paths_of_row(line, p, label,   tok, path) {
+      while (match(line, /`[^`]*`/)) {
+        tok = substr(line, RSTART + 1, RLENGTH - 2)
+        line = substr(line, RSTART + RLENGTH)
+        if (tok !~ /^(~\/|\.)/ || tok !~ /skills\/?$/) continue
+        path = tok; sub(/\/$/, "", path)
+        if (p == "") { err("«" label "» names `" tok "` but is not a platform of install-paths.tsv"); continue }
+        if (!((p SUBSEP path) in has)) err(p ": `" tok "` is not a path of " p " in install-paths.tsv")
+        else said[p SUBSEP path] = 1
+      }
+    }
 
     # ── the TSV ──────────────────────────────────────────────────────────────
     FNR == NR {
       n = split($0, f, "\t")
-      if ($0 ~ /^#/ || f[1] == "platform" || n < 3 || f[3] == "-") next
-      plat[f[1]] = 1
+      if ($0 ~ /^#/ || f[1] == "platform" || n < 3) next
+      known[f[1]] = 1
+      if (f[3] == "-") next
       has[f[1] SUBSEP f[3]] = 1
       if (f[3] == "~/.agents/skills" || f[3] == ".agents/skills") common[f[1] SUBSEP f[3]] = 1
       else other[f[1] SUBSEP f[3]] = 1
@@ -75,63 +96,56 @@ for name in INSTALL.md INSTALL.en.md; do
     }
 
     # ── the document ─────────────────────────────────────────────────────────
-    !/^\|/ { in_common = 0; next }
-    /^\|[ \t:|-]*$/ { next }                      # the |---|---| separator
+    { sub(/\r$/, "") }                            # CRLF files read like LF ones
+    !/^\|/ { in_table = 0; in_common = 0; next }
 
-    index($0, "`~/.agents/skills/`") > 0 && !in_common {
-      # The common table header: find which column is the user path and which the project one.
-      in_common = 1; found_common = 1; ucol = 0; pcol = 0
-      n = split($0, c, "|")
-      for (i = 2; i < n; i++) {
-        if (index(c[i], "`~/.agents/skills/`")) ucol = i
-        else if (index(c[i], "`.agents/skills/`")) pcol = i
+    !in_table {
+      # The first line of a table is its header. The common table is the one whose header names
+      # both directories; which column is which is read from the header, not assumed.
+      in_table = 1; ucol = 0; pcol = 0
+      if (index($0, "`~/.agents/skills/`") || index($0, "`.agents/skills/`")) {
+        n = split($0, c, "|")
+        for (i = 2; i < n; i++) {
+          if (index(c[i], "`~/.agents/skills/`")) ucol = i
+          else if (index(c[i], "`.agents/skills/`")) pcol = i
+        }
+        if (ucol && pcol) { in_common = 1; found_common = 1 }
+        else err("a table header names one of `~/.agents/skills/` and `.agents/skills/` but not both")
       }
-      if (!ucol || !pcol) err("the common table header does not name both `~/.agents/skills/` and `.agents/skills/`")
       next
     }
 
-    in_common {
+    /^\|[ \t:|-]*$/ { next }                      # the |---|---| separator
+
+    {
       n = split($0, c, "|")
       label = trim(c[2]); p = platform_of(label)
+    }
+
+    in_common {
       if (p == "") { err("the common table names «" label "», which is not a platform of install-paths.tsv"); next }
       for (k = 1; k <= 2; k++) {
         col = (k == 1) ? ucol : pcol
         path = (k == 1) ? "~/.agents/skills" : ".agents/skills"
-        if (!col) continue
         v = verdict(trim(c[col]))
         if (v == "") { err(p ": the `" path "/` cell «" trim(c[col]) "» is neither yes nor no"); continue }
         if (v == "yes" && !((p SUBSEP path) in has)) err(p ": the table says it reads `" path "/`, install-paths.tsv has no such row")
         if (v == "no" && ((p SUBSEP path) in has)) err(p ": the table says it does not read `" path "/`, install-paths.tsv says it does")
         if (v == "yes") said[p SUBSEP path] = 1
       }
-      next
     }
 
-    {
-      # Any other table line. Only lines that name a skills directory are bound to a platform.
-      line = $0; names = 0
-      n = split($0, c, "|"); label = trim(c[2]); p = platform_of(label)
-      while (match(line, /`[^`]*`/)) {
-        tok = substr(line, RSTART + 1, RLENGTH - 2)
-        line = substr(line, RSTART + RLENGTH)
-        if (tok !~ /skills\/$/) continue
-        names++
-        path = substr(tok, 1, length(tok) - 1)
-        if (p == "") { err("«" label "» names `" tok "` but is not a platform of install-paths.tsv"); continue }
-        if (!((p SUBSEP path) in has)) err(p ": `" tok "` is not a path of " p " in install-paths.tsv")
-        else said[p SUBSEP path] = 1
-      }
-    }
+    { paths_of_row($0, p, label) }
 
     END {
-      if (!found_common) errend("no common table (a table line naming `~/.agents/skills/`)")
+      if (!found_common) errend("no common table (one whose header names `~/.agents/skills/` and `.agents/skills/`)")
       for (k in common) if (!(k in said)) {
         split(k, kp, SUBSEP)
         errend(kp[1] ": install-paths.tsv says it reads `" kp[2] "/`, the common table does not say yes")
       }
       for (k in other) if (!(k in said)) {
         split(k, kp, SUBSEP)
-        errend(kp[1] ": `" kp[2] "/` is in install-paths.tsv and on no table line of " kp[1])
+        errend(kp[1] ": `" kp[2] "/` is in install-paths.tsv and on no table row of " kp[1])
       }
       exit bad
     }
@@ -142,4 +156,4 @@ if [ "$failed" -ne 0 ]; then
   printf 'check-install: FAIL — the INSTALL tables and tools/install-paths.tsv disagree\n' >&2
   exit 1
 fi
-printf 'check-install: ok    INSTALL.md and INSTALL.en.md name exactly the %d path rows of tools/install-paths.tsv\n' "$rows"
+printf 'check-install: ok    INSTALL.md and INSTALL.en.md agree with the %d path rows of tools/install-paths.tsv\n' "$rows"
