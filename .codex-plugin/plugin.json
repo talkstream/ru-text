@@ -34,13 +34,26 @@
       "Read"
     ],
     "websiteURL": "https://ru-text.org",
-    "privacyPolicyURL": "https://github.com/talkstream/ru-text/blob/main/PRIVACY_POLICY.md",
-    "supportURL": "https://github.com/talkstream/ru-text/issues",
-    "termsOfServiceURL": "https://github.com/talkstream/ru-text/blob/main/TERMS.md",
+    "privacyPolicyURL": "https://ru-text.org/en/privacy/",
+    "supportURL": "https://ru-text.org/en/support/",
+    "termsOfServiceURL": "https://ru-text.org/en/terms/",
     "defaultPrompt": [
       "Вычитай этот текст",
       "Прогони ru-text по этому письму",
       "Оцени текст от 0 до 10"
     ]
+  },
+  "extensions": {
+    "com.openai": {
+      "publication": {
+        "release_notes": "Version 3.0. The three skills run when you ask. For typography in all of an agent's Russian text, add one line to your own instructions: «Русский текст пиши с навыком ru-text». ru-check and ru-score judge spaces by their codepoint: a space no tool could read is listed as not checked, never as an error, and the corrected text keeps ordinary spaces, with «⍽» marking in the table of changes where a no-break space belongs. The rule on the dash at an omitted word now cites its sources and says where it stays silent.",
+        "translations": {
+          "ru-RU": {
+            "subtitle": "Вычитка русского текста",
+            "description": "ru-text вычитывает русский текст для ИИ-агентов. Его правила охватывают типографику (кавычки-ёлочки, тире, неразрывные пробелы, разряды чисел), канцелярит, 17 признаков машинного текста (нейрослоп), UX-тексты и деловую переписку. На каждую правку он даёт цитату и правило, по которому она сделана.\n\nТри навыка, и каждый работает по вашей просьбе. ru-text вычитывает и правит: возвращает исправленный текст со списком правок, справочники загружает по мере надобности. ru-check проверяет текст по всему корпусу и возвращает замечания, у каждого — правило и предложенная замена; файл он не правит. ru-score оценивает текст от 0 до 10 по пяти шкалам, с цитатой и правилом к каждому замечанию.\n\nДля всех, кто пишет по-русски с ИИ-агентом: разработчиков, редакторов, продуктовых и маркетинговых команд.\n\nОграничения: только русский язык. В корпусе более 2 000 лингвистических атомов в десяти справочниках. Его правила — умолчания: явная просьба о стиле (разговорном, научном, юридическом, поисковом, художественном) их отменяет. Без просьбы ru-text файл не переписывает, цитаты и код оставляет как есть, факты не проверяет. В сеть он не обращается и данных не собирает."
+          }
+        }
+      }
+    }
   }
 }

@@ -2225,6 +2225,34 @@ listing_case "a skill name that is not kebab-case and not the folder is refused 
 # item 7
 d=$(fresh_copy); grep -v '"developerName"' "$d/.codex-plugin/plugin.json" > "$d/t" && mv "$d/t" "$d/.codex-plugin/plugin.json"
 listing_case "a Codex manifest without developerName is refused (item 7)" FAIL "$d" "interface.developerName missing"
+# item 7, the publication block: each limit of submission.md has a red case and the boundary a green one.
+# pub_edit <dir> <python statement over P, the publication object; X is the com.openai object>
+pub_edit() {
+  python3 -I - "$1/.codex-plugin/plugin.json" "$2" <<'PY'
+import json, sys
+f, stmt = sys.argv[1], sys.argv[2]
+j = json.load(open(f, encoding="utf-8"))
+X = j["extensions"]["com.openai"]; P = X["publication"]
+exec(stmt)
+open(f, "w", encoding="utf-8").write(json.dumps(j, ensure_ascii=False, indent=2) + "\n")
+PY
+}
+d=$(fresh_copy); pub_edit "$d" 'P["translations"]["ru-RU"]["subtitle"] = "я" * 31'
+listing_case "a translated subtitle of 31 characters is refused (item 7)" FAIL "$d" "translations.ru-RU.subtitle must be one line of 1..30 characters (31)"
+d=$(fresh_copy); pub_edit "$d" 'P["translations"]["ru-RU"]["subtitle"] = "я" * 30'
+listing_case "a translated subtitle of exactly 30 characters passes (item 7)" PASS "$d"
+d=$(fresh_copy); pub_edit "$d" 'P["translations"]["ru-RU"]["subtitle"] = "Вычитка\nтекста"'
+listing_case "a translated subtitle on two lines is refused (item 7)" FAIL "$d" "translations.ru-RU.subtitle must be one line"
+d=$(fresh_copy); pub_edit "$d" 'P["translations"]["ru-RU"]["description"] = "я" * 4001'
+listing_case "a translated description of 4001 characters is refused (item 7)" FAIL "$d" "translations.ru-RU.description must be 1..4000 characters"
+d=$(fresh_copy); pub_edit "$d" 'P["translations"]["ru-RU"]["description"] += "\tконец"'
+listing_case "a tab in a translated description is refused (item 7)" FAIL "$d" "translations.ru-RU.description must be 1..4000 characters"
+d=$(fresh_copy); pub_edit "$d" 'P["translations"]["russian"] = P["translations"].pop("ru-RU")'
+listing_case "a translation keyed by something that is not a locale is refused (item 7)" FAIL "$d" "key 'russian' is not a locale"
+d=$(fresh_copy); pub_edit "$d" 'P["release_notes"] = ""'
+listing_case "empty release notes, which clear the saved ones, are refused (item 7)" FAIL "$d" "publication.release_notes must be non-empty"
+d=$(fresh_copy); pub_edit "$d" 'X["publication"] = "notes"'
+listing_case "a publication that is not an object is refused (item 7)" FAIL "$d" "extensions.com.openai.publication is not an object"
 # item 8: a PNG whose header says 100 x 200
 d=$(fresh_copy); python3 -I -c '
 import struct, sys

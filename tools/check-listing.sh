@@ -246,6 +246,34 @@ if mode == "default":
             v = i.get(k)
             if not ntext(v) or not v.startswith("./"): bad(7, f"{p}: interface.{k} missing or not ./-relative")
             elif not os.path.isfile(v): bad(7, f"{p}: interface.{k} file not found: {v}")
+        # extensions.com.openai.publication — release notes and translated listing text. Read on
+        # 09.12.2026 from developers.openai.com/plugins/deploy/submission.md («Configure onboarding,
+        # review, and publication», «Translate listing text»): release_notes is a string, and an
+        # empty one CLEARS the saved notes; a translation's subtitle is one line of up to 30
+        # characters, its description up to 4000 with \n allowed; tabs and other control
+        # characters are rejected. Limits apply to the exact text, spaces included.
+        ext = (j.get("extensions") or {}).get("com.openai") or {}
+        pub = ext.get("publication") if isinstance(ext, dict) else None
+        if pub is not None and not isinstance(pub, dict):
+            bad(7, f"{p}: extensions.com.openai.publication is not an object")
+        elif pub:
+            CTRL = re.compile(r"[\x00-\x09\x0b-\x1f\x7f]")
+            rn = pub.get("release_notes")
+            if rn is not None and (not ntext(rn) or CTRL.search(rn)):
+                bad(7, f"{p}: publication.release_notes must be non-empty text without control characters (an empty string clears the saved notes)")
+            tr = pub.get("translations")
+            if tr is not None and not isinstance(tr, dict):
+                bad(7, f"{p}: publication.translations is not an object")
+            for loc, t in (tr or {}).items():
+                if not re.fullmatch(r"[a-z]{2,3}(-[A-Za-z0-9]{2,8})+", loc):
+                    bad(7, f"{p}: publication.translations key {loc!r} is not a locale such as ru-RU")
+                if not isinstance(t, dict):
+                    bad(7, f"{p}: publication.translations.{loc} is not an object"); continue
+                s, ds = t.get("subtitle"), t.get("description")
+                if s is not None and (not ntext(s) or len(s) > 30 or "\n" in s or CTRL.search(s)):
+                    bad(7, f"{p}: publication.translations.{loc}.subtitle must be one line of 1..30 characters ({len(s) if isinstance(s, str) else type(s).__name__})")
+                if ds is not None and (not ntext(ds) or len(ds) > 4000 or CTRL.search(ds)):
+                    bad(7, f"{p}: publication.translations.{loc}.description must be 1..4000 characters, \\n the only control character ({len(ds) if isinstance(ds, str) else type(ds).__name__})")
 
     # 8 — icons the manifests name (check-assets.sh holds the 50 KB limit and base paths)
     def icons(node, acc):

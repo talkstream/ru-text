@@ -465,6 +465,9 @@ CLAIMS = [
     # The Codex manifest's listing text (2.10.1): the OpenAI directory shows it as the long
     # description, so it states the count to users like a README does.
     ('.codex-plugin/plugin.json', '{EN} tells of machine-written Russian'),
+    # Its Russian translation (3.0, plan step 5.3: publication.translations.ru-RU), shown to users
+    # of the ru-RU locale in place of the English text.
+    ('.codex-plugin/plugin.json', '{N} признаков машинного текста (нейрослоп)'),
     # The one-line descriptor of every manifest (3.0, plan step 2.4): catalogues show it as the listing line.
     ('.claude-plugin/plugin.json', '{EN} tells of machine-written text,'),
     ('.claude-plugin/marketplace.json', '{EN} tells of machine-written text,'),
