@@ -19,15 +19,19 @@
 # How it reads a table. A table is a run of lines that start with `|`; its FIRST line is its
 # header, the `|---|` line is skipped, the rest are rows. The first cell of a row names the
 # platform: the platform's name from the TSV, alone or followed by « (» («Windsurf (now Devin
-# Desktop)»). A path is a backticked token that starts with `~/` or `.` and ends in `skills` or
-# `skills/` («`$CONTINUE_HOME/skills/`» is not one: no TSV row can hold it).
+# Desktop)»). A path is a backticked token that starts with `~/`, `$HOME/` or `.` and has a
+# `skills` segment; it is read up to that segment, with `$HOME/` read as `~/`. So
+# `~/.codex/skills/ru-text/` and `$HOME/.codex/skills` are both `~/.codex/skills` — the error
+# of 28.07 in the two spellings a vendor page or a copied command would give it. A token with
+# another prefix («`$CONTINUE_HOME/skills/`») is not a path: no TSV row can hold it.
 #
 # What it checks, in each of INSTALL.md and INSTALL.en.md:
 #   1 the common-directory table — the one whose HEADER names both `~/.agents/skills/` and
 #     `.agents/skills/`: a row says yes in a column exactly when the TSV has that platform with
 #     that path and no exactly when it does not; a cell that is neither is an error; every row
 #     names a platform of the TSV (one with its own installer may appear, and must say no)
-#   2 every other TSV path of a platform is named on a row of that platform, in either table
+#   2 every other TSV path of a platform is named on a row of that platform, in either table;
+#     a common directory counts only in the common table (a platform moved out of it is missing)
 #   3 every path on any row, the common table's included, is a TSV path of that row's platform;
 #     a row that names a path must name a platform
 # Together 1 and 2 mean every path-served platform of the TSV appears in both files.
@@ -75,11 +79,12 @@ for name in INSTALL.md INSTALL.en.md; do
       while (match(line, /`[^`]*`/)) {
         tok = substr(line, RSTART + 1, RLENGTH - 2)
         line = substr(line, RSTART + RLENGTH)
-        if (tok !~ /^(~\/|\.)/ || tok !~ /skills\/?$/) continue
-        path = tok; sub(/\/$/, "", path)
+        path = tok; sub(/^\$HOME\//, "~/", path)
+        if (path !~ /^(~\/|\.)/ || !match(path, /(^|\/)skills(\/|$)/)) continue
+        path = substr(path, 1, RSTART + RLENGTH - 1); sub(/\/$/, "", path)
         if (p == "") { err("«" label "» names `" tok "` but is not a platform of install-paths.tsv"); continue }
         if (!((p SUBSEP path) in has)) err(p ": `" tok "` is not a path of " p " in install-paths.tsv")
-        else said[p SUBSEP path] = 1
+        else if (!((p SUBSEP path) in common)) said[p SUBSEP path] = 1
       }
     }
 

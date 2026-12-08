@@ -2083,7 +2083,8 @@ fi
 rm -rf "$PB"
 
 # ── check-install.sh ──────────────────────────────────────────────────────────
-# The INSTALL tables against install-paths.tsv. Every arm has a red case, and each reading rule
+# The INSTALL tables against install-paths.tsv. Every arm has a red case (the two guards on the
+# TSV itself included), and each reading rule
 # that a loosening would turn permissive has a case that goes the other way: the NBSP in a label,
 # the « (» after a platform's name, the word boundary after yes and no. Green cases pin the scope:
 # a table about something else, a platform with its own installer saying no, a path-shaped
@@ -2152,6 +2153,19 @@ d=$(fresh_copy); sed 's#^\(| Continue.dev | .* | project\) |#\1; the CLI also re
 install_case "a path-shaped qualifier no TSV row can hold is not a path" PASS "$d"
 d=$(fresh_copy); awk '{ printf "%s\r\n", $0 }' "$d/INSTALL.md" > "$d/t" && mv "$d/t" "$d/INSTALL.md"
 install_case "CRLF line endings read like LF" PASS "$d"
+d=$(fresh_copy); after_line "$d/INSTALL.en.md" "$EN_LAST" '| Codex CLI | `$HOME/.codex/skills/` | user |'
+install_case "a path spelled with \$HOME/ is read as ~/" FAIL "$d" 'Codex CLI: `$HOME/.codex/skills/` is not a path of Codex CLI'
+d=$(fresh_copy); after_line "$d/INSTALL.en.md" "$EN_LAST" '| Codex CLI | `~/.codex/skills/ru-text/` | user |'
+install_case "a path with the skill's own folder after it is read up to skills" FAIL "$d" 'Codex CLI: `~/.codex/skills/ru-text/` is not a path of Codex CLI'
+d=$(fresh_copy); after_line "$d/INSTALL.en.md" "$EN_LAST" '| Codex CLI | `$HOME/.agents/skills/ru-text/` | user |'
+install_case "a true path in either spelling, with the skill folder, passes" PASS "$d"
+d=$(fresh_copy); grep -v '^| Cursor | yes | yes |' "$d/INSTALL.en.md" > "$d/t"
+after_line "$d/t" "$EN_LAST" '| Cursor | `~/.agents/skills/`, `.agents/skills/` | user and project |'; mv "$d/t" "$d/INSTALL.en.md"
+install_case "a platform moved out of the common table into a row is still missing from it" FAIL "$d" 'Cursor: install-paths.tsv says it reads `~/.agents/skills/`, the common table does not say yes'
+d=$(fresh_copy); mv "$d/tools/install-paths.tsv" "$d/gone.tsv"
+install_case "a missing TSV is refused" FAIL "$d" 'install-paths.tsv is missing'
+d=$(fresh_copy); awk -F'\t' '/^#/ || $1 == "platform" || $3 == "-"' "$d/tools/install-paths.tsv" > "$d/t" && mv "$d/t" "$d/tools/install-paths.tsv"
+install_case "a TSV with no path rows is refused" FAIL "$d" 'has no path rows'
 d=$(fresh_copy); printf '\n| Column | Value |\n|---|---|\n| Mode | `on request` |\n' >> "$d/INSTALL.md"
 install_case "a table about something else is out of scope" PASS "$d"
 
