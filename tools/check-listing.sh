@@ -252,26 +252,32 @@ if mode == "default":
         # empty one CLEARS the saved notes; a translation's subtitle is one line of up to 30
         # characters, its description up to 4000 with \n allowed; tabs and other control
         # characters are rejected. Limits apply to the exact text, spaces included.
-        ext = (j.get("extensions") or {}).get("com.openai") or {}
+        exts = j.get("extensions")
+        ext = exts.get("com.openai") if isinstance(exts, dict) else None
+        if exts is not None and not isinstance(exts, dict):
+            bad(7, f"{p}: extensions is not an object")
+        elif ext is not None and not isinstance(ext, dict):
+            bad(7, f"{p}: extensions.com.openai is not an object")
         pub = ext.get("publication") if isinstance(ext, dict) else None
         if pub is not None and not isinstance(pub, dict):
             bad(7, f"{p}: extensions.com.openai.publication is not an object")
         elif pub:
             CTRL = re.compile(r"[\x00-\x09\x0b-\x1f\x7f]")
+            BREAK = re.compile(r"[\n\u2028\u2029\x85]")
             rn = pub.get("release_notes")
             if rn is not None and (not ntext(rn) or CTRL.search(rn)):
                 bad(7, f"{p}: publication.release_notes must be non-empty text without control characters (an empty string clears the saved notes)")
             tr = pub.get("translations")
             if tr is not None and not isinstance(tr, dict):
                 bad(7, f"{p}: publication.translations is not an object")
-            for loc, t in (tr or {}).items():
-                if not re.fullmatch(r"[a-z]{2,3}(-[A-Za-z0-9]{2,8})+", loc):
+            for loc, t in (tr.items() if isinstance(tr, dict) else ()):
+                if not re.fullmatch(r"[a-z]{2,3}(-[A-Za-z0-9]{2,8})*", loc):
                     bad(7, f"{p}: publication.translations key {loc!r} is not a locale such as ru-RU")
                 if not isinstance(t, dict):
                     bad(7, f"{p}: publication.translations.{loc} is not an object"); continue
-                s, ds = t.get("subtitle"), t.get("description")
-                if s is not None and (not ntext(s) or len(s) > 30 or "\n" in s or CTRL.search(s)):
-                    bad(7, f"{p}: publication.translations.{loc}.subtitle must be one line of 1..30 characters ({len(s) if isinstance(s, str) else type(s).__name__})")
+                st, ds = t.get("subtitle"), t.get("description")
+                if st is not None and (not ntext(st) or len(st) > 30 or BREAK.search(st) or CTRL.search(st)):
+                    bad(7, f"{p}: publication.translations.{loc}.subtitle must be one line of 1..30 characters ({len(st) if isinstance(st, str) else type(st).__name__})")
                 if ds is not None and (not ntext(ds) or len(ds) > 4000 or CTRL.search(ds)):
                     bad(7, f"{p}: publication.translations.{loc}.description must be 1..4000 characters, \\n the only control character ({len(ds) if isinstance(ds, str) else type(ds).__name__})")
 

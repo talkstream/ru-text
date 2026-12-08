@@ -46,7 +46,7 @@
   "extensions": {
     "com.openai": {
       "publication": {
-        "release_notes": "Version 3.0. The three skills run when you ask. For typography in all of an agent's Russian text, add one line to your own instructions: «Русский текст пиши с навыком ru-text». ru-check and ru-score judge spaces by their codepoint: a space no tool could read is listed as not checked, never as an error, and the corrected text keeps ordinary spaces, with «⍽» marking in the table of changes where a no-break space belongs. The rule on the dash at an omitted word now cites its sources and says where it stays silent.",
+        "release_notes": "Version 3.0. The three skills run when you ask. For typography in all of an agent's Russian text, add one line to your own instructions: «Русский текст пиши с навыком ru-text». ru-check and ru-score judge spaces by their codepoint: a space no tool could read is listed as not checked, never as an error. ru-check's corrected text keeps ordinary spaces, and «⍽» in its table of changes marks where a no-break space belongs. New rule: the dash at an omitted word, with its sources, the cases that take no dash, and an exemption from the dash budget.",
         "translations": {
           "ru-RU": {
             "subtitle": "Вычитка русского текста",

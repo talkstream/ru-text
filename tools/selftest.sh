@@ -2267,6 +2267,28 @@ d=$(fresh_copy); pub_edit "$d" 'P["release_notes"] = ""'
 listing_case "empty release notes, which clear the saved ones, are refused (item 7)" FAIL "$d" "publication.release_notes must be non-empty"
 d=$(fresh_copy); pub_edit "$d" 'X["publication"] = "notes"'
 listing_case "a publication that is not an object is refused (item 7)" FAIL "$d" "extensions.com.openai.publication is not an object"
+d=$(fresh_copy); pub_edit "$d" 'P["release_notes"] += "\x07"'
+listing_case "a control character in the release notes is refused (item 7)" FAIL "$d" "publication.release_notes must be non-empty text without control characters"
+d=$(fresh_copy); pub_edit "$d" 'P["translations"] = ["ru-RU"]'
+listing_case "translations given as a list are refused, not crashed on (item 7)" FAIL "$d" "publication.translations is not an object"
+d=$(fresh_copy); pub_edit "$d" 'P["translations"]["ru-RU"] = "Вычитка"'
+listing_case "a translation that is not an object is refused (item 7)" FAIL "$d" "publication.translations.ru-RU is not an object"
+d=$(fresh_copy); pub_edit "$d" 'P["translations"]["ru-RU"]["subtitle"] = ""'
+listing_case "an empty translated subtitle is refused (item 7)" FAIL "$d" "translations.ru-RU.subtitle must be one line of 1..30 characters (0)"
+d=$(fresh_copy); pub_edit "$d" 'P["translations"]["ru-RU"]["subtitle"] = "Вычитка\x0bтекста"'
+listing_case "a control character in a translated subtitle is refused (item 7)" FAIL "$d" "translations.ru-RU.subtitle must be one line"
+d=$(fresh_copy); pub_edit "$d" 'P["translations"]["ru-RU"]["subtitle"] = "Вычитка текста"'
+listing_case "a Unicode line separator in a translated subtitle is refused (item 7)" FAIL "$d" "translations.ru-RU.subtitle must be one line"
+d=$(fresh_copy); pub_edit "$d" 'P["translations"]["ru-RU"]["description"] = "   "'
+listing_case "a translated description of spaces only is refused (item 7)" FAIL "$d" "translations.ru-RU.description must be 1..4000 characters"
+d=$(fresh_copy); pub_edit "$d" 'P["translations"]["ru-RU"]["description"] = "я" * 4000'
+listing_case "a translated description of exactly 4000 characters passes (item 7)" PASS "$d"
+d=$(fresh_copy); pub_edit "$d" 'P["translations"]["ru"] = P["translations"].pop("ru-RU")'
+listing_case "a bare language code is a locale too (item 7)" PASS "$d"
+d=$(fresh_copy); pub_edit "$d" 'j["extensions"]["com.openai"] = "x"'
+listing_case "a com.openai that is not an object is refused (item 7)" FAIL "$d" "extensions.com.openai is not an object"
+d=$(fresh_copy); pub_edit "$d" 'j["extensions"] = []'
+listing_case "extensions that are not an object are refused (item 7)" FAIL "$d" "extensions is not an object"
 # item 8: a PNG whose header says 100 x 200
 d=$(fresh_copy); python3 -I -c '
 import struct, sys
