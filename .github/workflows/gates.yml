@@ -96,6 +96,9 @@ jobs:
       - name: check-neutral — the skills name no vendor's model, only products
         run: tools/check-neutral.sh
 
+      - name: check-install — the INSTALL tables say what tools/install-paths.tsv says
+        run: tools/check-install.sh
+
       - name: check-listing — what the catalogues look at before the product (checklist items 1, 4-12)
         # `claude plugin validate` returned 0 on the tree the Claude portal blocked; this is the
         # part of the portal's and OpenAI's checks that can be run here. --release mode runs

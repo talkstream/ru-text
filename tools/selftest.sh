@@ -2082,6 +2082,46 @@ fi
 
 rm -rf "$PB"
 
+# ── check-install.sh ──────────────────────────────────────────────────────────
+# The INSTALL tables against install-paths.tsv. Every arm has a red case: a path edited on
+# one side only, a yes that the TSV does not back and a no that it contradicts, a deleted
+# row, a platform the table does not know, a cell that is neither yes nor no — and one green
+# case that pins the scope, a table about something else.
+printf 'selftest: check-install.sh\n'
+install_case() { # install_case <name> <PASS|FAIL> <dir> [needle]
+  out=$("$3/tools/check-install.sh" "$3" 2>&1) && st=0 || st=$?
+  if [ "$2" = PASS ]; then
+    [ "$st" -eq 0 ] && ok "$1" || { bad "$1 — check-install FAILED"; printf '%s\n' "$out" | sed 's/^/        /'; }
+  elif [ "$st" -eq 0 ]; then
+    bad "$1 — check-install PASSED on corrupted input"
+  elif printf '%s' "$out" | grep -qF "$4"; then
+    ok "$1"
+  else
+    bad "$1 — failed, but not for the stated reason (wanted: $4)"
+    printf '%s\n' "$out" | sed 's/^/        /'
+  fi
+}
+d=$(fresh_copy)
+install_case "an untouched copy passes check-install" PASS "$d"
+d=$(fresh_copy); sed 's|^\(Cline	user	\)~/.cline/skills	|\1~/.cline/skillz	|' "$d/tools/install-paths.tsv" > "$d/t" && mv "$d/t" "$d/tools/install-paths.tsv"
+install_case "a path changed in the TSV and not in the tables is refused" FAIL "$d" 'Cline: `~/.cline/skillz/` is in install-paths.tsv and on no table line of Cline'
+d=$(fresh_copy); sed 's#^| Cline | `~/.cline/skills/` |#| Cline | `~/.clin/skills/` |#' "$d/INSTALL.en.md" > "$d/t" && mv "$d/t" "$d/INSTALL.en.md"
+install_case "a path changed in one language only is refused, in that file" FAIL "$d" 'INSTALL.en.md:90: Cline: `~/.clin/skills/` is not a path of Cline'
+d=$(fresh_copy); sed 's#^| Google Antigravity | нет | да |#| Google Antigravity | да | да |#' "$d/INSTALL.md" > "$d/t" && mv "$d/t" "$d/INSTALL.md"
+install_case "a yes in the common table that the TSV does not back is refused" FAIL "$d" 'Google Antigravity: the table says it reads `~/.agents/skills/`'
+d=$(fresh_copy); sed 's#^| Codex CLI | да | да |#| Codex CLI | нет | да |#' "$d/INSTALL.md" > "$d/t" && mv "$d/t" "$d/INSTALL.md"
+install_case "a no in the common table that the TSV contradicts is refused" FAIL "$d" 'Codex CLI: the table says it does not read `~/.agents/skills/`'
+d=$(fresh_copy); grep -v '^| Cursor | yes | yes |' "$d/INSTALL.en.md" > "$d/t" && mv "$d/t" "$d/INSTALL.en.md"
+install_case "a platform dropped from the common table is refused" FAIL "$d" 'Cursor: install-paths.tsv says it reads `~/.agents/skills/`'
+d=$(fresh_copy); printf 'Zed\tuser\t~/.zed/skills\thttps://example.invalid/skills\t2026-12-09\n' >> "$d/tools/install-paths.tsv"
+install_case "a platform added to the TSV and to no table is refused" FAIL "$d" 'Zed: `~/.zed/skills/` is in install-paths.tsv and on no table line of Zed'
+d=$(fresh_copy); printf '| Zed | `~/.zed/skills/` | user |\n' >> "$d/INSTALL.en.md"
+install_case "a table line naming a platform the TSV does not know is refused" FAIL "$d" '«Zed» names `~/.zed/skills/`'
+d=$(fresh_copy); sed 's#^| Codex CLI | yes | yes |#| Codex CLI | maybe | yes |#' "$d/INSTALL.en.md" > "$d/t" && mv "$d/t" "$d/INSTALL.en.md"
+install_case "a common-table cell that is neither yes nor no is refused" FAIL "$d" 'is neither yes nor no'
+d=$(fresh_copy); printf '\n| Column | Value |\n|---|---|\n| Mode | `on request` |\n' >> "$d/INSTALL.md"
+install_case "a table about something else is out of scope" PASS "$d"
+
 # ── check-neutral.sh ──────────────────────────────────────────────────────────
 printf 'selftest: check-neutral.sh\n'
 neutral_case() { # neutral_case <name> <PASS|FAIL> <dir> [needle]

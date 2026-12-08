@@ -135,6 +135,11 @@ tools/check-assets.sh || fail "check-assets"
 # not theirs. Plan of 3.0, step 2.3: a gate, not a habit.
 tools/check-neutral.sh || fail "check-neutral"
 
+# ── 5d, cont. The INSTALL tables say what install-paths.tsv says ─────────────────────────
+# The TSV is the one structural source of the paths (plan of 3.0, step 5.2); the site reads it
+# directly, the two INSTALL files are held to it here.
+tools/check-install.sh || fail "check-install"
+
 # ── 5e. What the catalogues look at before they look at the product ─────────────────
 # Items 1 and 4-12 of the pre-submission checklist. `--release` mode is a different gate, run
 # against a release tree at 7.1 and 7.3, and is not part of this sequence.
