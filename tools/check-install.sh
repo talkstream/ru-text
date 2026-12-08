@@ -19,11 +19,14 @@
 # How it reads a table. A table is a run of lines that start with `|`; its FIRST line is its
 # header, the `|---|` line is skipped, the rest are rows. The first cell of a row names the
 # platform: the platform's name from the TSV, alone or followed by « (» («Windsurf (now Devin
-# Desktop)»). A path is a backticked token that starts with `~/`, `$HOME/` or `.` and has a
-# `skills` segment; it is read up to that segment, with `$HOME/` read as `~/`. So
-# `~/.codex/skills/ru-text/` and `$HOME/.codex/skills` are both `~/.codex/skills` — the error
-# of 28.07 in the two spellings a vendor page or a copied command would give it. A token with
-# another prefix («`$CONTINUE_HOME/skills/`») is not a path: no TSV row can hold it.
+# Desktop)»). A path is a backticked token that starts with `~/`, `$HOME/`, `${HOME}/` or `.`
+# (double quotes around it and a leading `./` dropped) and has a `skills` segment; it is read up to that
+# segment, `$HOME/` as `~/`. So `~/.codex/skills/ru-text/` and `"$HOME/.codex/skills"` are both
+# `~/.codex/skills` — the error of 28.07 in the spellings a vendor page gives it. On a row that
+# names no platform only a token ENDING in `skills` or `skills/` is read: `.claude/skills/ru-text`
+# in a table about something else is a file, not an install path. Not read at all: another
+# prefix («`$CONTINUE_HOME/skills/`», no TSV row can hold it), Windows and absolute spellings,
+# and commands inside a cell — a command is prose to this check.
 #
 # What it checks, in each of INSTALL.md and INSTALL.en.md:
 #   1 the common-directory table — the one whose HEADER names both `~/.agents/skills/` and
@@ -79,8 +82,12 @@ for name in INSTALL.md INSTALL.en.md; do
       while (match(line, /`[^`]*`/)) {
         tok = substr(line, RSTART + 1, RLENGTH - 2)
         line = substr(line, RSTART + RLENGTH)
-        path = tok; sub(/^\$HOME\//, "~/", path)
+        path = tok; sub(/^"/, "", path); sub(/"$/, "", path)
+        if (index(path, "$HOME/") == 1) path = "~/" substr(path, 7)
+        else if (index(path, "${HOME}/") == 1) path = "~/" substr(path, 9)
+        sub(/^\.\//, "", path)
         if (path !~ /^(~\/|\.)/ || !match(path, /(^|\/)skills(\/|$)/)) continue
+        if (p == "" && RSTART + RLENGTH - 1 < length(path)) continue
         path = substr(path, 1, RSTART + RLENGTH - 1); sub(/\/$/, "", path)
         if (p == "") { err("«" label "» names `" tok "` but is not a platform of install-paths.tsv"); continue }
         if (!((p SUBSEP path) in has)) err(p ": `" tok "` is not a path of " p " in install-paths.tsv")

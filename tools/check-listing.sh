@@ -223,7 +223,8 @@ if mode == "default":
         try: j = json.loads(text(p))
         except ValueError as e: bad(7, f"{p}: invalid JSON: {e}"); continue
         codex = p.endswith(".codex-plugin/plugin.json")
-        i = j.get("interface") or ((j.get("extensions") or {}).get("com.openai") or {}).get("interface")
+        x0 = j.get("extensions"); x0 = x0.get("com.openai") if isinstance(x0, dict) else None
+        i = j.get("interface") or (x0.get("interface") if isinstance(x0, dict) else None)
         if codex:
             for k in ("name", "version", "description"):
                 if not ntext(j.get(k)): bad(7, f"{p}: {k} missing or empty")
@@ -251,7 +252,8 @@ if mode == "default":
         # review, and publication», «Translate listing text»): release_notes is a string, and an
         # empty one CLEARS the saved notes; a translation's subtitle is one line of up to 30
         # characters, its description up to 4000 with \n allowed; tabs and other control
-        # characters are rejected. Limits apply to the exact text, spaces included.
+        # characters are rejected. Limits apply to the exact text, spaces included. «Control
+        # characters» is read as C0 and C1 both; which ones the vendor rejects is not listed.
         exts = j.get("extensions")
         ext = exts.get("com.openai") if isinstance(exts, dict) else None
         if exts is not None and not isinstance(exts, dict):
@@ -262,7 +264,7 @@ if mode == "default":
         if pub is not None and not isinstance(pub, dict):
             bad(7, f"{p}: extensions.com.openai.publication is not an object")
         elif pub:
-            CTRL = re.compile(r"[\x00-\x09\x0b-\x1f\x7f]")
+            CTRL = re.compile(r"[\x00-\x09\x0b-\x1f\x7f-\x9f]")
             BREAK = re.compile(r"[\n\u2028\u2029\x85]")
             rn = pub.get("release_notes")
             if rn is not None and (not ntext(rn) or CTRL.search(rn)):

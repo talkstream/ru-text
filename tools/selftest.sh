@@ -2156,12 +2156,22 @@ install_case "CRLF line endings read like LF" PASS "$d"
 d=$(fresh_copy); after_line "$d/INSTALL.en.md" "$EN_LAST" '| Codex CLI | `$HOME/.codex/skills/` | user |'
 install_case "a path spelled with \$HOME/ is read as ~/" FAIL "$d" 'Codex CLI: `$HOME/.codex/skills/` is not a path of Codex CLI'
 d=$(fresh_copy); after_line "$d/INSTALL.en.md" "$EN_LAST" '| Codex CLI | `~/.codex/skills/ru-text/` | user |'
-install_case "a path with the skill's own folder after it is read up to skills" FAIL "$d" 'Codex CLI: `~/.codex/skills/ru-text/` is not a path of Codex CLI'
+install_case "a wrong path with the skill's own folder after it is still refused" FAIL "$d" 'Codex CLI: `~/.codex/skills/ru-text/` is not a path of Codex CLI'
 d=$(fresh_copy); after_line "$d/INSTALL.en.md" "$EN_LAST" '| Codex CLI | `$HOME/.agents/skills/ru-text/` | user |'
 install_case "a true path in either spelling, with the skill folder, passes" PASS "$d"
 d=$(fresh_copy); grep -v '^| Cursor | yes | yes |' "$d/INSTALL.en.md" > "$d/t"
 after_line "$d/t" "$EN_LAST" '| Cursor | `~/.agents/skills/`, `.agents/skills/` | user and project |'; mv "$d/t" "$d/INSTALL.en.md"
 install_case "a platform moved out of the common table into a row is still missing from it" FAIL "$d" 'Cursor: install-paths.tsv says it reads `~/.agents/skills/`, the common table does not say yes'
+d=$(fresh_copy); after_line "$d/INSTALL.en.md" "$EN_LAST" '| Codex CLI | `${HOME}/.codex/skills/` | user |'
+install_case "a path spelled with \${HOME}/ is read as ~/" FAIL "$d" 'Codex CLI: `${HOME}/.codex/skills/` is not a path of Codex CLI'
+d=$(fresh_copy); after_line "$d/INSTALL.en.md" "$EN_LAST" '| Codex CLI | `"$HOME/.codex/skills"` | user |'
+install_case "a quoted path is read without its quotes" FAIL "$d" 'Codex CLI: `"$HOME/.codex/skills"` is not a path of Codex CLI'
+d=$(fresh_copy); sed 's#^| Cline | `~/.cline/skills/` |#| Cline | `./.cline/skills/` |#' "$d/INSTALL.en.md" > "$d/t" && mv "$d/t" "$d/INSTALL.en.md"
+install_case "a leading ./ does not change a path" FAIL "$d" 'Cline: `~/.cline/skills/` is in install-paths.tsv and on no table row of Cline'
+d=$(fresh_copy); after_line "$d/INSTALL.en.md" "$EN_LAST" '| Cline | `./.cline/skills/` | project, spelled with ./ |'
+install_case "a leading ./ before a true path passes" PASS "$d"
+d=$(fresh_copy); printf '\n| File | What |\n|---|---|\n| `.claude/skills/ru-text` | the link the skills CLI makes |\n' >> "$d/INSTALL.en.md"
+install_case "a file under a skills folder, in a table about something else, is not an install path" PASS "$d"
 d=$(fresh_copy); mv "$d/tools/install-paths.tsv" "$d/gone.tsv"
 install_case "a missing TSV is refused" FAIL "$d" 'install-paths.tsv is missing'
 d=$(fresh_copy); awk -F'\t' '/^#/ || $1 == "platform" || $3 == "-"' "$d/tools/install-paths.tsv" > "$d/t" && mv "$d/t" "$d/tools/install-paths.tsv"
@@ -2277,8 +2287,16 @@ d=$(fresh_copy); pub_edit "$d" 'P["translations"]["ru-RU"]["subtitle"] = ""'
 listing_case "an empty translated subtitle is refused (item 7)" FAIL "$d" "translations.ru-RU.subtitle must be one line of 1..30 characters (0)"
 d=$(fresh_copy); pub_edit "$d" 'P["translations"]["ru-RU"]["subtitle"] = "Вычитка\x0bтекста"'
 listing_case "a control character in a translated subtitle is refused (item 7)" FAIL "$d" "translations.ru-RU.subtitle must be one line"
-d=$(fresh_copy); pub_edit "$d" 'P["translations"]["ru-RU"]["subtitle"] = "Вычитка текста"'
+d=$(fresh_copy); pub_edit "$d" 'P["translations"]["ru-RU"]["subtitle"] = "Вычитка\u2028текста"'
 listing_case "a Unicode line separator in a translated subtitle is refused (item 7)" FAIL "$d" "translations.ru-RU.subtitle must be one line"
+d=$(fresh_copy); pub_edit "$d" 'P["translations"]["ru-RU"]["subtitle"] = "Вычитка текста"'
+listing_case "a paragraph separator in a translated subtitle is refused (item 7)" FAIL "$d" "translations.ru-RU.subtitle must be one line"
+d=$(fresh_copy); pub_edit "$d" 'P["translations"]["ru-RU"]["subtitle"] = "Вычитка\x85текста"'
+listing_case "a NEL in a translated subtitle is refused (item 7)" FAIL "$d" "translations.ru-RU.subtitle must be one line"
+d=$(fresh_copy); pub_edit "$d" 'P["translations"]["ru-RU"]["description"] += "\x9b"'
+listing_case "a C1 control character in a translated description is refused (item 7)" FAIL "$d" "translations.ru-RU.description must be 1..4000 characters"
+d=$(fresh_copy); pub_edit "$d" 'del j["interface"]; j["extensions"]["com.openai"] = "x"'
+listing_case "a non-object com.openai without an interface is refused, not crashed on (item 7)" FAIL "$d" "interface object missing"
 d=$(fresh_copy); pub_edit "$d" 'P["translations"]["ru-RU"]["description"] = "   "'
 listing_case "a translated description of spaces only is refused (item 7)" FAIL "$d" "translations.ru-RU.description must be 1..4000 characters"
 d=$(fresh_copy); pub_edit "$d" 'P["translations"]["ru-RU"]["description"] = "я" * 4000'
