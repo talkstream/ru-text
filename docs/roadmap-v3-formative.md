@@ -1,8 +1,11 @@
-# v3.0 — the formative direction
+# 3.x — the formative direction
+
+Planned for «v3.0» when this file was written; 3.0 (December 2026) shipped without it — on-request
+invocation, packaging and corrections — and this direction moved to the 3.x line.
 
 Everything ru-text does today is a refusal. Stop-words, канцелярит, anti-patterns, the
 seventeen tells of machine-written prose: the corpus is a list of what not to write, and it
-is good at it. v3.0 adds the other half — what a living, literate Russian sentence *does*,
+is good at it. A 3.x release would add the other half — what a living, literate Russian sentence *does*,
 stated so that a checker can point at it.
 
 This file is the backlog for that direction. Nothing here is scheduled and nothing here is
@@ -31,7 +34,7 @@ opposite on both counts. «Use a concrete noun instead of a category noun» has 
 match against, its judgement depends on what the sentence is doing, and a false positive
 tells a competent writer their good sentence is wrong — which is how a tool loses a user.
 
-Three constraints follow, and they are why this is v3.0 and not a patch to v2.0:
+Three constraints follow, and they are why this is a line of its own and not a patch to v2.0:
 
 **Every formative rule must be demonstrable on a fragment.** If the guidance cannot be
 shown by quoting six words and explaining the alternative in two lines, it is taste, and
@@ -43,7 +46,7 @@ each anchor describes degrees of wrongness. A rule that rewards a well-chosen ve
 nowhere to land — adding points for virtue invites exactly the optimisation the five
 orthogonal dimensions exist to prevent (see `scoring.md`, «Why context-aware evaluation»).
 Whether the formative half scores at all, or only advises, is the first design question of
-v3.0 and it precedes any rule.
+this work and it precedes any rule.
 
 **The prohibitions of v2.0 must survive intact.** Two classes are off limits by the
 director's standing decision and stay off limits here: dry academic and regulatory register

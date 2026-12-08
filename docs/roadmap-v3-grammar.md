@@ -1,4 +1,7 @@
-# v3.0 — the grammar layer the corpus does not have
+# 3.x — the grammar layer the corpus does not have
+
+Planned for «v3.0» when this file was written; 3.0 (December 2026) shipped without it, and the layer
+moved to the 3.x line.
 
 A separate file from `roadmap-v3-formative.md` on purpose. That one opens the formative
 half — what a living sentence *does* — and declares the prohibitive half finished. This one
