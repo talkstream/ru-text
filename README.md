@@ -2,7 +2,19 @@
 
 [![Version](https://img.shields.io/github/v/release/talkstream/ru-text?label=version&color=2ea44f)](https://github.com/talkstream/ru-text/releases/latest) [![License](https://img.shields.io/github/license/talkstream/ru-text?label=license&color=blue)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/talkstream/ru-text?style=flat&label=stars)](https://github.com/talkstream/ru-text)
 
-[English](README.en.md) · [Установка](INSTALL.md) · [Что изменилось](CHANGELOG.md) · [Источники](skills/ru-text/references/sources.md)
+[English](README.en.md) · [Сайт](https://ru-text.org) · [Установка](INSTALL.md) · [Что изменилось](CHANGELOG.md) · [Источники](skills/ru-text/references/sources.md)
+
+## Коротко
+
+- **Что это.** Навык вычитки русского текста для ИИ-агентов. Проверяет типографику, канцелярит и признаки машинного текста, а к каждой правке называет правило.
+- **Для кого.** Для тех, кто пишет или правит русский текст с ИИ-агентом: авторов, редакторов, UX-писателей и ведущих деловую переписку.
+- **Где работает.** Claude Code, Codex и ChatGPT, Cursor, GitHub Copilot, Gemini CLI и другие (полный список — в разделе «Установка»).
+- **Лицензия и данные.** Лицензия MIT. Навык не обращается к сети и не собирает данных.
+- **Выпуски.** 35 выпусков с марта 2026 года.
+- **Звёзды.** 319 звёзд на GitHub.
+- **Каталоги.** Навык входит в подборку [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills), у которой больше 37 000 звёзд на GitHub.
+
+Цифры в этом блоке — на 9 декабря 2026 года.
 
 ИИ-агент уже записывает ваши мысли по-русски, и это видно: прямые кавычки вместо ёлочек, дефис вместо тире, «в целях повышения эффективности», «Отличный вопрос!». Мысль ваша, а звучит как машина.
 

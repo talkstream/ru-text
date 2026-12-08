@@ -2,17 +2,19 @@
 
 [![Version](https://img.shields.io/github/v/release/talkstream/ru-text?label=version&color=2ea44f)](https://github.com/talkstream/ru-text/releases/latest) [![License](https://img.shields.io/github/license/talkstream/ru-text?label=license&color=blue)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/talkstream/ru-text?style=flat&label=stars)](https://github.com/talkstream/ru-text)
 
-[Русский](README.md) · [Install](INSTALL.en.md) · [What changed](CHANGELOG.md) · [Sources](skills/ru-text/references/sources.md)
+[Русский](README.md) · [Website](https://ru-text.org/en/) · [Install](INSTALL.en.md) · [What changed](CHANGELOG.md) · [Sources](skills/ru-text/references/sources.md)
 
 ## At a glance
 
 - **What it is.** A Russian proofreading skill for AI agents. It checks typography, bureaucratic register and machine-written text, and shows the rule behind every edit.
-- **Who it is for.** People who use an AI agent to write or edit Russian: authors, editors, UX writers, business correspondence.
+- **Who it is for.** People who use an AI agent to write or edit Russian: authors, editors, UX writers and people who handle business correspondence.
 - **Works in.** Claude Code, Codex and ChatGPT, Cursor, GitHub Copilot, Gemini CLI and others (full list under Install).
-- **Open source.** MIT licence. The skill makes no network calls and collects no data.
-- **Releases.** 35 releases since March 2026, as of 2 December 2026.
-- **Adoption.** 314 GitHub stars as of 2 December 2026.
-- **Listed in** [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills), a curated list of agent skills with more than 37,000 stars.
+- **Licence and data.** MIT licence. The skill makes no network calls and collects no data.
+- **Releases.** 35 releases since March 2026.
+- **Stars.** 319 GitHub stars.
+- **Catalogues.** The skill is in [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills), a curated list of agent skills with more than 37,000 GitHub stars.
+
+Figures in this block are as of 9 December 2026.
 
 <details>
 <summary>สรุปภาษาไทย · Summary in Thai</summary>
@@ -22,7 +24,7 @@
 - สำหรับผู้ที่เขียนหรือตรวจแก้ภาษารัสเซียด้วยเอเจนต์ AI
 - ใช้งานได้ใน Claude Code, Codex และ ChatGPT, Cursor, GitHub Copilot, Gemini CLI และอื่นๆ
 - ซอฟต์แวร์โอเพนซอร์ส สัญญาอนุญาตแบบ MIT ตัวทักษะไม่เรียกใช้งานเครือข่ายและไม่เก็บข้อมูลใดๆ
-- ออกแล้ว 35 รีลีสตั้งแต่เดือนมีนาคม 2569 และมี 314 ดาว (stars) บน GitHub ณ วันที่ 2 ธันวาคม 2569
+- ออกแล้ว 35 รีลีสตั้งแต่เดือนมีนาคม 2569 และมี 319 ดาว (stars) บน GitHub ณ วันที่ 9 ธันวาคม 2569
 - อยู่ใน VoltAgent/awesome-agent-skills ซึ่งเป็นรายชื่อทักษะเอเจนต์ที่คัดสรรโดยผู้อื่น
 
 </details>
