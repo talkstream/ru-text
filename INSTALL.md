@@ -98,15 +98,22 @@ npx skillsbd add talkstream/ru-text/ru-text
 
 ### Claude Code
 
+Внутри сессии Claude Code — по одной команде:
+
 ```
-/plugin marketplace add anthropics/claude-plugins-community
-/plugin install ru-text@claude-community
+/plugin marketplace add talkstream/ru-text
+/plugin install ru-text@ru-text
 ```
 
-Это команды **терминального CLI**. В приложении Claude Desktop плагины ставятся через
+В терминале те же команды пишутся так: `claude plugin marketplace add talkstream/ru-text`, затем
+`claude plugin install ru-text@ru-text`. В приложении Claude Desktop плагины ставятся через
 интерфейс: кнопка **+** рядом с полем ввода → **Plugins** → **Add plugin**; там же
-добавляется маркетплейс. Одна установка обслуживает CLI, приложение (локальные и
+добавляется маркетплейс `talkstream/ru-text`. Одна установка обслуживает CLI, приложение (локальные и
 SSH-сессии), VS Code и JetBrains.
+
+Маркетплейс ru-text отдаёт текущую версию из репозитория. В общем каталоге Anthropic плагин тоже есть
+(`/plugin marketplace add anthropics/claude-plugins-community`, затем `/plugin install ru-text@claude-community`),
+но каталог закрепляет версию и отстаёт: 9 декабря 2026 года он отдавал 2.0.1 от 1 августа.
 
 **Модель.** Полная вычитка `/ru-text:ru-check` в Claude Code работает на последней версии
 Sonnet (сейчас это 5.5) с `effort` на уровне `medium`: так записано в `SKILL.md` команды
@@ -228,11 +235,10 @@ npx skillsbd add talkstream/ru-text/ru-text
 не переносится. Объявите плагин в поле `enabledPlugins` файла `.claude/settings.json` в
 репозитории — тогда он ставится при старте сессии. В WSL-сессиях плагины недоступны вовсе.
 
-**Пин в community-маркетплейсе Anthropic отстаёт от релиза, и надолго.** Маркетплейс
-закрепляет плагин на конкретном коммите, а не следит за релизами. Закрепление двигает ночной
-сводный прогон, обновляющий до 30 плагинов за раз при более чем 2 тыс. записей в каталоге, и
-обход алфавитный. Что стоит у вас, покажет `claude plugins list`. Нужна свежая версия
-сразу — ставьте копированием или из исходников.
+**Пин в общем каталоге Anthropic отстаёт от релиза, и надолго.** Каталог закрепляет плагин на
+конкретном коммите, а автоматическое обновление закрепления сейчас выключено: 9 декабря 2026 года
+каталог отдавал 2.0.1 от 1 августа. Что стоит у вас, покажет `claude plugins list`. Нужна свежая
+версия — ставьте из маркетплейса ru-text (выше) или копированием.
 
 **`npx skills add talkstream/ru-text` ставит три навыка**, а не один: `ru-text`, `ru-check` и
 `ru-score`. В Claude Code последние два — слэш-команды, на остальных площадках отдельные
@@ -281,8 +287,8 @@ npx skills add talkstream/ru-text -y -g     # он же, пользовател�
 codex plugin marketplace upgrade
 gemini extensions update ru-text
 openclaw skills update @talkstream/ru-text
-claude plugins marketplace update claude-community
-claude plugins update ru-text@claude-community
+claude plugins marketplace update ru-text
+claude plugins update ru-text@ru-text     # затем перезапустите Claude Code
 ```
 
 Обновление идёт в ту же область, что и установка: если ставили с `-g`, обновляйте тоже с

@@ -98,15 +98,23 @@ Copying files here is pointless: the platform has its own mechanism.
 
 ### Claude Code
 
+Inside a Claude Code session, one command at a time:
+
 ```
-/plugin marketplace add anthropics/claude-plugins-community
-/plugin install ru-text@claude-community
+/plugin marketplace add talkstream/ru-text
+/plugin install ru-text@ru-text
 ```
 
-Those are **terminal CLI** commands. In the Claude Desktop app, plugins install through the
+In a terminal the same commands read `claude plugin marketplace add talkstream/ru-text`, then
+`claude plugin install ru-text@ru-text`. In the Claude Desktop app, plugins install through the
 interface: the **+** button next to the prompt box → **Plugins** → **Add plugin**, where the
-marketplace can be added as well. One install serves the CLI, the app (local and SSH
-sessions), VS Code and JetBrains.
+`talkstream/ru-text` marketplace can be added as well. One install serves the CLI, the app (local
+and SSH sessions), VS Code and JetBrains.
+
+The ru-text marketplace serves the current version from the repository. The plugin is in Anthropic's
+community catalogue too (`/plugin marketplace add anthropics/claude-plugins-community`, then
+`/plugin install ru-text@claude-community`), but the catalogue pins a version and lags: on 9 December
+2026 it served 2.0.1 of 1 August.
 
 **Model.** In Claude Code the full check `/ru-text:ru-check` runs on the latest Sonnet
 (currently 5.5) at `effort` level `medium`: the command's `SKILL.md` says so (the `model` and
@@ -225,11 +233,10 @@ finds nothing: we walked the whole catalogue and ru-text is not in it. Install b
 over. Declare the plugin under `enabledPlugins` in the repository's `.claude/settings.json`,
 and it is installed at session start. WSL sessions have no plugins at all.
 
-**The Anthropic community-marketplace pin trails the release, by months.** The marketplace
-pins the plugin to a specific commit rather than tracking releases. The pin is moved by a
-nightly sweep that updates up to 30 plugins per run against a catalogue of more than 2,000
-entries, walking it roughly alphabetically. `claude plugins list` shows what you have. If you
-need the current version now, install by copying or from source.
+**The Anthropic community-catalogue pin trails the release, by months.** The catalogue pins the
+plugin to a specific commit, and the automatic re-pinning is switched off at present: on 9 December
+2026 it served 2.0.1 of 1 August. `claude plugins list` shows what you have. If you need the current
+version, install from the ru-text marketplace above or by copying.
 
 **`npx skills add talkstream/ru-text` installs three skills**, not one: `ru-text`, `ru-check`
 and `ru-score`. In Claude Code the latter two are slash commands; elsewhere they are
@@ -279,8 +286,8 @@ npx skills add talkstream/ru-text -y -g     # the same, user scope
 codex plugin marketplace upgrade
 gemini extensions update ru-text
 openclaw skills update @talkstream/ru-text
-claude plugins marketplace update claude-community
-claude plugins update ru-text@claude-community
+claude plugins marketplace update ru-text
+claude plugins update ru-text@ru-text     # then restart Claude Code
 ```
 
 The update goes to the same scope as the install: if you installed with `-g`, update with `-g`
