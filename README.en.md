@@ -120,13 +120,13 @@ On a landing page and in documentation, "команда профессионал
 
 **Your request outranks the rules.** Say "пиши разговорно" ("write it conversationally") and it will be conversational. Academic, legal, SEO, literary — the same. These are defaults, and a direct request from you cancels them.
 
-**You issue the mandate.** The install sentence asks the agent to invoke the skill when the work is about the quality of Russian text, or when you name ru-text directly. Want it narrower: "вызывай ru-text, только когда я прошу вычитку" ("invoke ru-text only when I ask for a proofread"). Want it wider: "Русский текст пиши с навыком ru-text" ("write Russian text with the ru-text skill"). The agent follows your wording.
+**You decide when the skill is called.** The install sentence asks the agent to invoke the skill when the work is about the quality of Russian text, or when you name ru-text directly. Want it less often: add to the agent's standing instructions "вызывай ru-text, только когда я прошу вычитку" ("invoke ru-text only when I ask for a proofread"). Want it always: "Русский текст пиши с навыком ru-text" ("write Russian text with the ru-text skill"). The agent follows your wording.
 
-**Nothing is rewritten silently.** When it checks, the skill hands back the corrected version and a list of the changes; it edits your file only if you asked for that directly.
+**Your file does not change unasked.** When it checks, the skill hands back the corrected version and a list of the changes; it edits your file only if you asked for that directly.
 
 **Someone else's text stays theirs.** Quotations, code and third-party fragments inside your document are reproduced as they are: a remark about them, perhaps; an edit to them, never.
 
-**One command turns it off.** In Claude Code — `/plugin`; on the other platforms, delete the skill directory.
+**It switches off where it was installed.** In Claude Code the plugin is disabled or removed in the `/plugin` list; in ChatGPT, claude.ai and Notion, where it was added; in Gemini CLI and OpenClaw, with the tool that installed it. If you installed it with the phrase, delete its `ru-text` folder.
 
 ## What the plugin runs and sends
 
