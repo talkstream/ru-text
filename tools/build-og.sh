@@ -6,7 +6,8 @@
 #
 # The source is assets/og/og.html. This script only sets a canvas and a variant and asks a
 # browser to draw it, so the design lives in a file a reviewer can read and diff rather than
-# in a binary nobody can open.
+# in a binary nobody can open. The mark is not drawn in the source: it takes the files of the
+# mark from assets/brand/, and this script refuses a card on which they are missing or unseen.
 #
 # Four assets, each size a consumer's requirement rather than a preference:
 #   1200x628  Open Graph — what a link preview shows in a chat or a feed
@@ -44,7 +45,17 @@ CHECK=0
 [ "${1-}" = "--check" ] && CHECK=1
 
 [ -f "$SRC" ] || { echo "build-og: FAIL — no $SRC" >&2; exit 1; }
-[ -f assets/mark.png ] || { echo "build-og: FAIL — $SRC needs assets/mark.png and it is missing" >&2; exit 1; }
+# The mark comes from its files, not from a drawing in the page: the files sit outside MIT
+# (TRADEMARKS.md), the page is under it. Three guards: both files exist, the source draws no
+# path of its own, and (in render below) the mark is on the pixels.
+MARKS=$(sed -n "s|.*url('\.\./\(brand/znak-[a-z]*\.svg\)').*|assets/\1|p" "$SRC" | sort -u)
+[ "$(printf '%s\n' "$MARKS" | grep -c .)" -eq 2 ] || { echo "build-og: FAIL — $SRC must name exactly two mark files (brand/znak-*.svg), found: $MARKS" >&2; exit 1; }
+for f in $MARKS; do
+  [ -f "$f" ] || { echo "build-og: FAIL — $SRC references $f and it is missing" >&2; exit 1; }
+done
+if grep -q '<path' "$SRC"; then
+  echo "build-og: FAIL — $SRC draws a path: the mark is redrawn, and it must be taken from assets/brand/" >&2; exit 1
+fi
 
 # The font files come from the source, not from a second list here. Two hand-kept lists of
 # the same paths is how a rename passes one and fails the other.
@@ -174,10 +185,20 @@ if im.size != (w * 2, h * 2):
 # The variant switch is one line of JavaScript in og.html. If it ever breaks, every image
 # renders dark and gets committed in silence, so the ground colour is checked, not assumed.
 corner = im.getpixel((4, 4))
-want = (255, 255, 255) if variant == 'light' else (13, 17, 23)
+want = (251, 251, 248) if variant == 'light' else (24, 24, 27)
 if max(abs(a - b) for a, b in zip(corner, want)) > 6:
     sys.stderr.write('build-og: FAIL — the %s variant did not engage: corner is %s, expected %s\n'
                      % (variant, corner, want))
+    sys.exit(1)
+# The mark is a background image: a file that did not load leaves the card without a mark and
+# without an error. Count the accent pixels of the cursor in the mark's frame (2x render).
+x0, y0 = 2 * (w - 352), 2 * ((h - 288) // 2 + 24)
+accent = (240, 86, 74) if variant == 'dark' else (196, 38, 29)
+frame = im.crop((x0, y0, x0 + 576, y0 + 576))
+seen = sum(n for n, p in frame.getcolors(576 * 576) if max(abs(a - b) for a, b in zip(p, accent)) <= 6)
+if seen < 66355:  # 90 % of the cursor, 192 x 384 px at 2x
+    sys.stderr.write('build-og: FAIL — the mark is not on the %s card: %d accent pixels in its frame, need 66355\n'
+                     % (variant, seen))
     sys.exit(1)
 im.resize((w, h), Image.LANCZOS).save(dest, 'JPEG', quality=100, subsampling=0, optimize=True)
 PY

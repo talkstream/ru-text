@@ -217,3 +217,5 @@ Arseniy Kamyshev — [nafigator@gmail.com](mailto:nafigator@gmail.com) · [Teleg
 Next I want a Telegram bot and a browser extension. Ideas and remarks go to [issues](https://github.com/talkstream/ru-text/issues) or [discussions](https://github.com/talkstream/ru-text/discussions). Found a wrong rule? Write to me: the corpus grows on findings like that too. In the CHANGELOG I credit the person who found it.
 
 [MIT](LICENSE) · [Privacy policy](PRIVACY_POLICY.md) · the skill makes no network calls and collects no data. This page was proofread by the current version of ru-text.
+
+The name «ru-text», the mark «Т-каретка» and the mark files (the SVG versions `znak*.svg` and `zamok-*.svg` in `assets/brand/`, and every icon, favicon and preview image that carries it) are not licensed under MIT. The palette and `DESIGN.md` stay under MIT. See the [Name and Mark Policy](TRADEMARKS.md).

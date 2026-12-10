@@ -19,7 +19,7 @@
 #     build can be written down;
 #   - copies only the allowed set: skills/<n>/SKILL.md and skills/<n>/references/**, the two
 #     files of .claude-plugin/, README.md, README.en.md, LICENSE, PRIVACY_POLICY*.md, TERMS*.md,
-#     SECURITY.md, SUPPORT.md and assets/icon.png (under references/ only *.md). No skills/*/agents/ (other hosts' metadata), no tools/, docs/,
+#     SECURITY.md, SUPPORT.md, TRADEMARKS*.md (the notice must travel with the mark in assets/icon.png) and assets/icon.png (under references/ only *.md). No skills/*/agents/ (other hosts' metadata), no tools/, docs/,
 #     other assets, manifests of other hosts, symlink, hooks;
 #   - cuts every skill's frontmatter to `name, description, allowed-tools` (allowed-tools as a
 #     space-separated string, as in 0bf2255) and removes metadata.openclaw with the rest;
@@ -80,7 +80,7 @@ for e in git("ls-tree", "-r", "-z", "HEAD").decode().split("\0"):
 tracked = [p for _, p in tree]
 modes = dict((p, m) for m, p in tree)
 ALLOWED = [r"skills/[^/]+/SKILL\.md", r"skills/[^/]+/references/.+\.md", r"\.claude-plugin/(plugin|marketplace)\.json",
-           r"README(\.en)?\.md", r"LICENSE", r"PRIVACY_POLICY[^/]*\.md", r"TERMS[^/]*\.md", r"SECURITY\.md", r"SUPPORT\.md", r"assets/icon\.png"]
+           r"README(\.en)?\.md", r"LICENSE", r"PRIVACY_POLICY[^/]*\.md", r"TERMS[^/]*\.md", r"SECURITY\.md", r"SUPPORT\.md", r"TRADEMARKS(\.ru)?\.md", r"assets/icon\.png"]
 shipped_name = lambda p: any(re.fullmatch(a, p) for a in ALLOWED)
 keep = [p for p in tracked if shipped_name(p) and modes[p] != "120000"]
 # a modified or staged file of the shipped set (renames list both paths); untracked files are not shipped
@@ -94,7 +94,7 @@ while i < len(fields):
     if f[0] in "RC": paths.append(fields[i]); i += 1
     dirty += [p for p in paths if shipped_name(p)]
 if dirty: die("refusing to build: modified or staged file(s) of the shipped set: " + ", ".join(sorted(set(dirty))) + " — commit them first")
-for need in ("LICENSE", "README.md", "assets/icon.png", ".claude-plugin/plugin.json", "skills/ru-text/SKILL.md", "skills/ru-check/SKILL.md", "skills/ru-score/SKILL.md"):
+for need in ("LICENSE", "README.md", "TRADEMARKS.md", "TRADEMARKS.ru.md", "assets/icon.png", ".claude-plugin/plugin.json", "skills/ru-text/SKILL.md", "skills/ru-check/SKILL.md", "skills/ru-score/SKILL.md"):
     if need not in keep: die(f"{need} is not a tracked file of this tree")
 for p in keep:
     os.makedirs(os.path.join(out, os.path.dirname(p)), exist_ok=True)

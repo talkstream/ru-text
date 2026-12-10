@@ -264,7 +264,11 @@ guard_complete() { # $1=label  $2=value  $3=claim list
         # A letter before the digits means an identifier, not a count: typography.md
         # carries rule R92, and a guard that reads it as a stale claim about the
         # catalogue is the crying-wolf failure this design exists to avoid.
-        grep -nE "(^|[^0-9A-Za-zА-Яа-яЁё])$2([^0-9]|$)" "$f" 2>/dev/null | sed "s|^|$f:|"
+        # A decimal is not a count either: «2.92:1» is a contrast ratio, and its «92» is the
+        # fraction's tail; the same goes for the Russian comma, «2,92». The digits-dot-digits
+        # and digits-comma-digits runs are blanked before the match (the line count stays, so
+        # the hit still names its line).
+        sed -E 's/[0-9]+[.,][0-9]+//g' "$f" 2>/dev/null | grep -nE "(^|[^0-9A-Za-zА-Яа-яЁё])$2([^0-9]|$)" | sed "s|^|$f:|"
       done)
   if [ -z "$hits" ]; then
     ok "$1: no unregistered occurrence of $2 outside the listed places"

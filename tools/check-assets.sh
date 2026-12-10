@@ -3,19 +3,24 @@
 #
 #     tools/check-assets.sh
 #
-# Three assertions, each bought with a real failure:
+# Four assertions, each bought with a real failure:
 #
 # 1. The path resolves. A manifest may name an icon the repository does not have, and nothing
 #    downstream complains: awesome-codex-plugins' generator reads `interface.composerIcon`,
 #    fails to fetch it, and publishes the listing with no icon at all. Silence, not an error.
 #
 # 2. The image is square. On 30.07.2026 the OpenAI plugin portal rejected our upload with
-#    «Image must be square; provided image is 981x993» — logo-round.png had been that shape
+#    «Image must be square; provided image is 981x993» — the old logo had been that shape
 #    since the day it was drawn, through five releases, because no gate ever looked. Padded
 #    to 993x993 in the same commit as this file.
 #
 # 3. An icon is at most 50 KB. That is awesome-codex-plugins' own hard gate
 #    (scripts/validate-plugin-pr.py); over it, the mirror PR fails CI.
+#
+# 4. The icon by convention. assets/icon.png is in no manifest the loop below reads: the tree of
+#    the Claude directory has no `icon` field, and tools/build-release-tree.sh ships exactly this
+#    file. It is held here by path: present, a PNG, square, within the limit, and the same bytes
+#    as assets/brand/icon-512.png (the NOTICE says it is the same icon).
 #
 # Deliberately dependency-free: PNG dimensions come out of the IHDR chunk, which is the first
 # chunk of every PNG by specification, so this runs identically on macOS and on the ubuntu
@@ -25,9 +30,9 @@
 # One wrinkle the first version of this file got wrong, caught by running it: the two vendors
 # resolve a relative path from different places. Codex documents the PLUGIN ROOT as the base
 # (developers.openai.com/plugins/build/plugins.md, read 30.07.2026 — «Keep skills/, hooks/,
-# assets/ … at the plugin root»), which is why its manifest writes `./assets/icon.png` while
-# sitting one directory down. Cursor's used to write `../logo-round.png` on the assumption
-# that its base is the manifest's own directory; its reference says otherwise
+# assets/ … at the plugin root»), which is why its manifest writes a `./`-relative path while
+# sitting one directory down. Cursor's used to write a `..`-relative path to the old round logo
+# on the assumption that its base is the manifest's own directory; its reference says otherwise
 # (cursor.com/docs/reference/plugins.md:388-391, read 09.10.2026: `assets/logo.svg` in plugin
 # `my-plugin/` resolves to `my-plugin/assets/logo.svg`), and its checklist forbids `..`
 # (:518). Since 2.10.2 both manifests resolve from the plugin root. A checker that assumes one
@@ -125,6 +130,24 @@ for m in sorted(manifests):
         if w != h:
             problems.append('not square (%dx%d): %s' % (w, h, label))
 
+# 4. The icon by convention (see the header): no manifest names it, so the loop above never saw it.
+ICON = 'assets/icon.png'
+BRAND_ICON = 'assets/brand/icon-512.png'
+checked += 1
+if not os.path.exists(ICON):
+    problems.append('missing file: %s (the icon by convention)' % ICON)
+else:
+    if os.path.getsize(ICON) > icon_max:
+        problems.append('icon over %d bytes (%d): %s' % (icon_max, os.path.getsize(ICON), ICON))
+    try:
+        w, h = png_size(ICON)
+        if w != h:
+            problems.append('not square (%dx%d): %s' % (w, h, ICON))
+    except (ValueError, OSError) as e:
+        problems.append('unreadable as PNG (%s): %s' % (e, ICON))
+    if os.path.exists(BRAND_ICON) and open(ICON, 'rb').read() != open(BRAND_ICON, 'rb').read():
+        problems.append('%s differs from %s: NOTICE.md says it is the same icon' % (ICON, BRAND_ICON))
+
 if problems:
     for p in problems:
         sys.stderr.write('check-assets: %s\n' % p)
@@ -136,5 +159,5 @@ if checked == 0:
                      'the checker is looking in the wrong place\n')
     sys.exit(1)
 
-print('gates: ok    %d manifest image reference(s): present, square, within size' % checked)
+print('gates: ok    %d manifest image reference(s): present, square, within size; icon by convention held' % checked)
 PY

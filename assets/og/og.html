@@ -4,25 +4,17 @@
 <meta charset="utf-8">
 <title>ru-text — Open Graph source</title>
 <!--
-  The source of every social image this project ships. Rendered by tools/build-og.sh.
+  Source of the social cards. One markup, two themes: the theme is chosen at render time with ?v=light and changes
+  only the colour tokens under :root. Layout, sizes and copy exist once, so the two cards cannot drift apart.
 
-  Why this file exists instead of a design file: the image is a generated artefact, and this
-  repository's own standard is that a generated artefact has a committed generator you can
-  read and diff. The .pen it was drawn in is gitignored binary — it cannot be reviewed, and
-  a change to it leaves no trace. This can.
+  The colour literals below are tokens of ../brand/DESIGN.md. The version badge is edited here by hand
+  (tools/check-version.sh, check 1b); tools/build-og.sh then renders the cards.
+  Sizes are absolute px against a fixed viewport (1200x628 or 1280x640, set by the renderer): a design measured in
+  pixels is the one a reviewer can check with a colour picker. The face is vendored under ../fonts/; a network font
+  fails silently, so the renderer asserts that the face is loaded and that no request leaves file://.
 
-  ONE markup, two variants. The layout, the sizes and the copy exist exactly once; the
-  variants differ only in the colour tokens under :root.light. That is deliberate: the last
-  time this project kept two copies of the same content by hand, the English README shipped
-  a release behind. Two cards cannot drift when there is only one of them.
-
-  The font is vendored under assets/fonts/ rather than pulled from Google Fonts, because a
-  network font fails SILENTLY — the build succeeds, the fallback renders, and the image
-  changes without anyone noticing. build-og.sh asserts the face actually loaded.
-
-  Sizes are absolute px against a fixed viewport, not relative units. The canvas is always
-  1200x628 or 1280x640, both set by the renderer, and a design measured in pixels is the one
-  a reviewer can check with a colour picker.
+  The mark is not drawn here: the card shows the files of the mark, ../brand/znak-inversiya.svg on dark and
+  ../brand/znak-osnovnoj.svg on light. Those files are outside MIT (TRADEMARKS.md); this page is under it.
 -->
 <style>
 @font-face {
@@ -42,26 +34,19 @@
                  U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* GitHub's own dark palette, inherited from the previous social preview. The image lives on
-   GitHub, so it does not fight the page it sits on — that restraint is most of why the
-   earlier card read as «thin». */
 :root {
-  --bg: #0D1117;
-  --fg: #E6EDF3;
-  --muted: #8B949E;
-  --faint: #8B949E;      /* raised from #6E7681: 4.12:1 on this bg is below the AA floor */
-  --accent: #58A6FF;
-  --disc: #FFFFFF;
-  --ring: transparent;   /* a white disc on a dark ground needs no edge */
+  --bg: #18181b;
+  --fg: #f4f3ee;
+  --soft: #b9b5ad;
+  --faint: #b9b5ad;
+  --accent: #f0564a;
 }
 :root.light {
-  --bg: #FFFFFF;
-  --fg: #1F2328;
-  --muted: #59636E;
-  --faint: #6E7781;      /* 4.55:1 on white — already above AA, darkening it adds weight */
-  --accent: #0550AE;     /* not #0969DA: 5.19:1 vs the dark variant's 7.49:1 is not parity */
-  --disc: #FFFFFF;
-  --ring: #D0D7DE;       /* the mark keeps its own figure and ground; only the page inverts */
+  --bg: #fbfbf8;
+  --fg: #18181b;
+  --soft: #57534e;
+  --faint: #6f6a61;
+  --accent: #c4261d;
 }
 
 * { box-sizing: border-box; }
@@ -72,83 +57,45 @@ body {
   height: 100vh;
   display: flex;
   align-items: center;
-  gap: 56px;
-  padding: 0 60px;
+  justify-content: space-between;
+  padding: 0 64px;
   background: var(--bg);
   font-family: 'Golos Text', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
 }
 
-.mark {
-  flex: 0 0 auto;
-  width: 244px;
-  height: 244px;
-  border-radius: 50%;
-  background: var(--disc);
-  box-shadow: inset 0 0 0 1px var(--ring);
-  background-image: url('../mark.png');
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 184px 184px;
-}
-
-.copy { display: flex; flex-direction: column; align-items: flex-start; }
-
-/* The one number that governs the lower block. Three intervals from one token — the
-   previous version used 26 / 30 / 17 and read as a clump rather than a list. */
-.copy > * + * { margin-top: 22px; }
-
-.title { display: flex; align-items: baseline; gap: 16px; margin-top: 0; }
-
-.word {
-  font-size: 62px;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: 0;
-  color: var(--fg);
-}
-
-/* The version is a badge, not a tail of the wordmark: at 31px in the accent colour it sat on
-   the same baseline as a 62px word and read as an orphan. A pill states what it is.
-
-   `align-items: center` centres it against the word's LINE BOX, which reserves space for
-   ascenders and descenders that «ru-text» never uses, so the pill lands 2px high. The offset
-   below is measured off a render — ink centres were word 231.5, pill 229.5 — not eyeballed. */
-.title { align-items: center; }
+.copy { width: 720px; display: flex; flex-direction: column; align-items: flex-start; }
+.title { display: flex; align-items: center; gap: 20px; }
+.word { font-size: 72px; font-weight: 700; line-height: 1.1; letter-spacing: 0; color: var(--fg); }
 .ver {
   font-size: 23px; font-weight: 600; line-height: 1; color: var(--accent);
   padding: 8px 15px 9px; border-radius: 999px;
-  position: relative; top: 2px;
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
 }
+.sub { margin-top: 16px; font-size: 32px; font-weight: 400; line-height: 1.3; color: var(--soft); }
+.rule { margin-top: 24px; width: 64px; height: 2px; background: var(--accent); }
+.dom { margin-top: 24px; font-size: 18px; font-weight: 400; line-height: 1.35; color: var(--faint); }
+.dom span { display: block; width: max-content; white-space: nowrap; }
+.site { margin-top: 12px; font-size: 18px; font-weight: 400; line-height: 1.35; color: var(--soft); }
 
-.sub {
-  font-size: 31px;
-  font-weight: 400;
-  line-height: 1.3;
-  color: var(--muted);
-  margin-top: 16px;      /* the headline step, deliberately tighter than the token below */
+/* mark: u = 24px, 288 x 288; centred by the flex row, then moved down by one module. A margin-top on a centred flex
+   item moves it by half (12 px), so the shift is a relative offset, which leaves the centring alone. */
+.mark {
+  flex: none; display: block; width: 288px; height: 288px; position: relative; top: 24px;
+  background: url('../brand/znak-inversiya.svg') center / 288px 288px no-repeat;
 }
-
-.rule { width: 58px; height: 2px; background: var(--accent); }
-
-.dom { font-size: 16px; font-weight: 400; line-height: 1.35; color: var(--faint); }
-
-.plat { font-size: 17px; font-weight: 400; line-height: 1.35; color: var(--accent); }
+:root.light .mark { background-image: url('../brand/znak-osnovnoj.svg'); }
 </style>
 <script>
-  // Build-time only. The variant is an input to the render, not a runtime behaviour: the
-  // renderer loads og.html?v=light and screenshots what comes out. Keeping it here instead
-  // of duplicating the file is what makes drift between the variants impossible.
+  // Build-time only: the renderer loads og.html?v=light. The variant is an input of the render, not a behaviour.
   if (new URLSearchParams(location.search).get('v') === 'light') {
     document.documentElement.className = 'light';
   }
 </script>
 </head>
 <body>
-  <div class="mark"></div>
   <div class="copy">
     <div class="title">
       <span class="word">ru-text</span>
@@ -156,12 +103,9 @@ body {
     </div>
     <div class="sub">Вычитка русского текста для ИИ-агентов</div>
     <div class="rule"></div>
-    <div class="dom">Нейрослоп · Типографика · Инфостиль · Редактура · UX-тексты · Деловая переписка</div>
-    <!-- «Codex и ChatGPT» as one item, the phrasing README.md already uses: ChatGPT appears
-         in no platform inventory in this repository, and its only surface in INSTALL.md is
-         a Codex mode. «и другие» rather than «ещё 3» on purpose — a baked count is a second
-         hand-maintained number with no gate, and platform 13 would make the image lie. -->
-    <div class="plat">Claude Code &nbsp;·&nbsp; Codex и&nbsp;ChatGPT &nbsp;·&nbsp; Cursor &nbsp;·&nbsp; GitHub Copilot &nbsp;·&nbsp; Gemini CLI &nbsp;·&nbsp; и&nbsp;другие</div>
+    <div class="dom"><span>Нейрослоп · Типографика · Инфостиль</span><span>Редактура · UX-тексты · Деловая переписка</span></div>
+    <div class="site">ru-text.org · MIT · бесплатно</div>
   </div>
+  <div class="mark" aria-hidden="true"></div>
 </body>
 </html>

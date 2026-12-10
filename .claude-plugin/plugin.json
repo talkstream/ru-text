@@ -10,7 +10,7 @@
   },
   "homepage": "https://ru-text.org",
   "repository": "https://github.com/talkstream/ru-text",
-  "icon": "./assets/icon.png",
+  "icon": "./assets/brand/icon-512.png",
   "documentationUrl": "https://ru-text.org/en/install/",
   "supportUrl": "https://ru-text.org/en/support/",
   "privacyPolicyUrl": "https://ru-text.org/en/privacy/",

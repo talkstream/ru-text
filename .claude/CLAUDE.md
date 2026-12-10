@@ -34,7 +34,9 @@ notion/ru-text-notion-skill.md  → Notion AI Custom Skill template (self-contai
 notion/README.md                → Bilingual Notion setup guide (AI Skill + MCP workflow)
 README.md + README.en.md        → bilingual docs (RU primary = GitHub default; EN in README.en.md; welcoming EN switcher atop README.md)
 PRIVACY_POLICY.md               → zero data collection statement
-assets/icon.png                 → 512×512 marketplace icon (Codex composerIcon; derived from logo-round.png)
+assets/icon.png                 → 512×512 icon of the Claude directory tree (tools/build-release-tree.sh; the tree has no icon field), same bytes as assets/brand/icon-512.png — held by tools/check-assets.sh
+assets/brand/                   → the mark, the icons, the palette, DESIGN.md, NOTICE.md
+TRADEMARKS.md + TRADEMARKS.ru.md → Name and Mark Policy
 ```
 
 Progressive disclosure: Claude reads SKILL.md first (typography rules, top stop-words, routing table), then loads domain-specific references only when the task requires them.

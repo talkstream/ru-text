@@ -1,0 +1,34 @@
+/* Exported from DESIGN.md (assets/brand/DESIGN.md): change DESIGN.md first, then this file. */
+:root{
+  --paper: #fbfbf8;
+  --paper-2: #f4f3ee;
+  --ink: #18181b;
+  --ink-soft: #57534e;
+  --ink-faint: #6f6a61;
+  --line: #e7e4dd;
+  --accent: #c4261d;
+  --night: #18181b;
+  --night-2: #232326;
+  --line-night: #38383d;
+  --on-night: #f4f3ee;
+  --on-night-soft: #b9b5ad;
+  --accent-night: #f0564a;
+  --bg: var(--paper);
+  --bg-2: var(--paper-2);
+  --fg: var(--ink);
+  --fg-soft: var(--ink-soft);
+  --fg-faint: var(--ink-faint);
+  --rule: var(--line);
+  --brand: var(--accent);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg: var(--night);
+    --bg-2: var(--night-2);
+    --fg: var(--on-night);
+    --fg-soft: var(--on-night-soft);
+    --fg-faint: var(--on-night-soft);
+    --rule: var(--line-night);
+    --brand: var(--accent-night);
+  }
+}

@@ -70,7 +70,7 @@
 #      0bf2255 (the portal's «4 unknown fields» warning is inside that set: not caught, see R4)
 #   R5 a file outside the allowed list: skills/<n>/SKILL.md and skills/<n>/references/*.md,
 #      .claude-plugin/{plugin,marketplace}.json, README.md, README.en.md, LICENSE,
-#      PRIVACY_POLICY*.md, TERMS*.md, SECURITY.md, SUPPORT.md, assets/icon.png (the validator's
+#      PRIVACY_POLICY*.md, TERMS*.md, SECURITY.md, SUPPORT.md, TRADEMARKS*.md, assets/icon.png (the validator's
 #      conventional icon path: with no icon file at all `validate --strict --profile directory`
 #      fails ICON_MISSING, measured 07.12.2026)
 #
@@ -442,7 +442,7 @@ else:  # release
             if extra: bad("R4", f".claude-plugin/plugin.json: key(s) outside the reference build's set: {', '.join(extra)}")
     allowed = [r"skills/[^/]+/SKILL\.md", r"skills/[^/]+/references/.+\.md", r"\.claude-plugin/(plugin|marketplace)\.json",
                r"README(\.en)?\.md", r"LICENSE", r"PRIVACY_POLICY[^/]*\.md", r"TERMS[^/]*\.md", r"SECURITY\.md", r"SUPPORT\.md",
-               r"assets/icon\.png"]
+               r"TRADEMARKS(\.ru)?\.md", r"assets/icon\.png"]
     # One line per top-level entry, not per file: a whole tools/ is one finding, not 190.
     stray = {}
     for f in ALL:

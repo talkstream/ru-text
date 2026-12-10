@@ -69,7 +69,8 @@ fresh_copy() {
   # LICENSE and the policy files joined with check-listing.sh (item 11 wants a LICENSE; the
   # release-tree builder copies the rest).
   for f in gemini-extension.json openclaw.plugin.json README.md README.en.md INSTALL.md INSTALL.en.md .claude/CLAUDE.md \
-           LICENSE SECURITY.md SUPPORT.md PRIVACY_POLICY.md PRIVACY_POLICY.ru.md TERMS.md TERMS.ru.md; do
+           LICENSE SECURITY.md SUPPORT.md PRIVACY_POLICY.md PRIVACY_POLICY.ru.md TERMS.md TERMS.ru.md \
+           TRADEMARKS.md TRADEMARKS.ru.md; do
     [ -f "$ROOT/$f" ] && cp "$ROOT/$f" "$d/$f" 2>/dev/null
   done
   cp -R "$ROOT/notion" "$d/notion" 2>/dev/null || true
@@ -80,7 +81,6 @@ fresh_copy() {
   # The images the manifests point at. check-assets.sh reads them, and a copy without them
   # reports every reference as missing — a failure about the fixture, not about the case.
   cp -R "$ROOT/assets" "$d/assets" 2>/dev/null || true
-  cp "$ROOT/logo-round.png" "$d/logo-round.png" 2>/dev/null || true
   # A repository, not just a directory: check-dogfood walks `git ls-files`, so a copy that
   # is not one fails inside every case for a reason no case is about.
   ( cd "$d" && git init -q . && git add -A ) >/dev/null 2>&1 || true
@@ -951,6 +951,18 @@ printf 'The catalogue holds 92 entries.\n' > "$d/CONTRIBUTING.md"
 ( cd "$d" && git add -A ) >/dev/null 2>&1
 expect_dogfood "an unregistered claim is caught" "no claim is registered" "$d"
 
+# The same digits as the tail of a decimal are not a claim: a contrast ratio «2.92:1» sits in
+# the published palette notes. Without this control the guard above could be widened to
+# anything and still stay red on its own case.
+d=$(fresh_copy)
+printf 'The contrast is 2.92:1 on the dark ground.\n' > "$d/CONTRIBUTING.md"
+( cd "$d" && git add -A ) >/dev/null 2>&1
+if out=$(cd "$d" && ./tools/check-dogfood.sh 2>&1); then
+  ok "a count's digits inside a decimal are not an unregistered claim"
+else
+  bad "check-dogfood read «2.92:1» as a claim about the catalogue"; printf '%s\n' "$out" | sed 's/^/        /'
+fi
+
 # The corpus itself moving, with every claim left at the old number.
 d=$(fresh_copy)
 python3 - "$d/skills/ru-text/references/info-style.md" <<'PY'
@@ -1796,7 +1808,7 @@ fi
 
 # 1. Not square. One pixel column is enough; the portal measures, it does not eyeball.
 d=$(fresh_copy)
-python3 - "$d/logo-round.png" <<'PY'
+python3 - "$d/assets/brand/icon-512.png" <<'PY'
 import struct, sys, zlib
 # Rewrite the IHDR width, and its CRC with it, without decoding the image: this keeps the
 # case about squareness rather than about whatever an encoder would change on a round-trip.
@@ -1809,15 +1821,33 @@ open(p, 'wb').write(bytes(b))
 PY
 expect_assets "an image that is one pixel off square is caught" "not square" "$d"
 
+# 1b. The icon by convention is in no manifest, so it gets its own cases: not square, and not
+# the same bytes as the brand icon it is meant to copy.
+d=$(fresh_copy)
+python3 - "$d/assets/icon.png" <<'PY'
+import sys
+from PIL import Image
+Image.new('RGB', (100, 200), (24, 24, 27)).save(sys.argv[1])
+PY
+expect_assets "assets/icon.png that is not square is caught, and named" "not square (100x200): assets/icon.png" "$d"
+
+d=$(fresh_copy)
+python3 -I -c '
+import sys
+sys.stdout.buffer.write(open(sys.argv[1], "rb").read() + b"\0")' "$d/assets/icon.png" > "$d/t" && mv "$d/t" "$d/assets/icon.png"
+expect_assets "assets/icon.png that drifted from the brand icon is caught" "differs from assets/brand/icon-512.png" "$d"
+
 # 2. A reference to a file that is not there. This is the silent one: awesome-codex-plugins
 # fetches the icon, fails, and publishes the listing without it \u2014 no error anywhere.
 d=$(fresh_copy)
-mv "$d/assets/icon.png" "$d/assets/icon-renamed.png"
+mv "$d/assets/brand/icon-512.png" "$d/assets/brand/icon-renamed.png"
 expect_assets "a manifest pointing at a file that is not there is caught" "missing file" "$d"
 
 # 3. Over the 50 KB icon ceiling that awesome-codex-plugins enforces in its own CI.
 d=$(fresh_copy)
-cp "$d/logo-round.png" "$d/assets/icon.png"
+python3 -I -c '
+import sys
+sys.stdout.buffer.write(open(sys.argv[1], "rb").read() + b"\0" * 60000)' "$d/assets/brand/icon-512.png" > "$d/t" && mv "$d/t" "$d/assets/brand/icon-512.png"
 expect_assets "an icon over the 50 KB ceiling is caught" "icon over" "$d"
 
 # The base a relative path resolves from differs by vendor, and the first version of the
@@ -1825,7 +1855,7 @@ expect_assets "an icon over the 50 KB ceiling is caught" "icon over" "$d"
 # own bundle resolved them fine. This pins that the Cursor manifest's `../` form is still
 # understood: break the file it reaches, and the checker must say so.
 d=$(fresh_copy)
-python3 - "$d/logo-round.png" <<'PY'
+python3 - "$d/assets/brand/icon-512.png" <<'PY'
 import struct, sys, zlib
 p = sys.argv[1]
 b = bytearray(open(p, 'rb').read())
@@ -1938,7 +1968,7 @@ import io, sys
 p = sys.argv[1]
 s = io.open(p, encoding='utf-8').read()
 io.open(p, 'w', encoding='utf-8').write(
-    s.replace('width: 58px; height: 2px', 'width: 60px; height: 2px', 1))
+    s.replace('width: 64px; height: 2px', 'width: 60px; height: 2px', 1))
 PYEOF
   out=$(cd "$d" && ./tools/build-og.sh --check 2>&1) && st=0 || st=$?
   if [ "$st" -eq 0 ]; then
@@ -1950,15 +1980,45 @@ PYEOF
     printf '%s\n' "$out" | sed 's/^/        /'
   fi
 
+  # The mark is taken from its files, never drawn in the page: three guards, a red case each.
   d=$(fresh_copy)
-  mv "$d/assets/mark.png" "$d/assets/mark-hidden.png"
+  sed 's|znak-inversiya\.svg|znak-netu.svg|' "$d/assets/og/og.html" > "$d/t" && mv "$d/t" "$d/assets/og/og.html"
   out=$(cd "$d" && ./tools/build-og.sh 2>&1) && st=0 || st=$?
   if [ "$st" -eq 0 ]; then
-    bad "build-og rendered a card with its mark missing"
-  elif printf '%s' "$out" | grep -q 'assets/mark.png'; then
-    ok "a missing input is named, not silently drawn around"
+    bad "build-og rendered a card whose mark file is not there"
+  elif printf '%s' "$out" | grep -q 'znak-netu.svg'; then
+    ok "a missing mark file is named, not silently drawn around"
   else
-    bad "build-og failed on a missing mark, but did not name the file"
+    bad "build-og failed on a missing mark file, but did not name it"
+  fi
+
+  d=$(fresh_copy)
+  python3 - "$d/assets/og/og.html" <<'PYEOF'
+import sys
+p = sys.argv[1]
+s = open(p, encoding='utf-8').read()
+# anchor on the mark's own rule: «margin-top: 24px;» (the rule line) also contains «top: 24px;»
+assert 'position: relative; top: 24px;' in s
+open(p, 'w', encoding='utf-8').write(s.replace('position: relative; top: 24px;', 'position: relative; top: 24px; visibility: hidden;', 1))
+PYEOF
+  out=$(cd "$d" && ./tools/build-og.sh 2>&1) && st=0 || st=$?
+  if [ "$st" -eq 0 ]; then
+    bad "build-og rendered a card with its mark hidden"
+  elif printf '%s' "$out" | grep -q 'the mark is not on the'; then
+    ok "a hidden mark is caught on the pixels"
+  else
+    bad "build-og failed on a hidden mark, but not on the pixel check"
+  fi
+
+  d=$(fresh_copy)
+  sed 's|</body>|<svg><path d="M0 0H1V1H0Z"/></svg></body>|' "$d/assets/og/og.html" > "$d/t" && mv "$d/t" "$d/assets/og/og.html"
+  out=$(cd "$d" && ./tools/build-og.sh 2>&1) && st=0 || st=$?
+  if [ "$st" -eq 0 ]; then
+    bad "build-og accepted a drawn path in the source"
+  elif printf '%s' "$out" | grep -q 'draws a path'; then
+    ok "a mark redrawn in the source is refused"
+  else
+    bad "build-og failed on a drawn path, but not for that reason"
   fi
 fi
 
@@ -2310,12 +2370,12 @@ listing_case "extensions that are not an object are refused (item 7)" FAIL "$d" 
 # item 8: a PNG whose header says 100 x 200
 d=$(fresh_copy); python3 -I -c '
 import struct, sys
-sys.stdout.buffer.write(b"\x89PNG\r\n\x1a\n" + struct.pack(">I4sII", 13, b"IHDR", 100, 200) + b"\x08\x06\x00\x00\x00" + b"\0" * 4)' > "$d/assets/icon.png"
+sys.stdout.buffer.write(b"\x89PNG\r\n\x1a\n" + struct.pack(">I4sII", 13, b"IHDR", 100, 200) + b"\x08\x06\x00\x00\x00" + b"\0" * 4)' > "$d/assets/brand/icon-512.png"
 listing_case "a non-square icon is refused (item 8)" FAIL "$d" "not square (100x200)"
-d=$(fresh_copy); mv "$d/assets/icon.png" "$d/icon-moved.png"
+d=$(fresh_copy); mv "$d/assets/brand/icon-512.png" "$d/icon-moved.png"
 listing_case "an icon the manifest names but the tree lacks is refused (item 8)" FAIL "$d" "image not found"
 # item 9
-d=$(fresh_copy); sed 's|"logo": "logo-round.png"|"logo": "../logo-round.png"|' "$d/.cursor-plugin/plugin.json" > "$d/t" && mv "$d/t" "$d/.cursor-plugin/plugin.json"
+d=$(fresh_copy); sed 's|"logo": "assets/brand/icon-512.png"|"logo": "../assets/brand/icon-512.png"|' "$d/.cursor-plugin/plugin.json" > "$d/t" && mv "$d/t" "$d/.cursor-plugin/plugin.json"
 listing_case "a manifest path with .. is refused (item 9)" FAIL "$d" "item 9 —"
 # item 10
 d=$(fresh_copy); mkdir "$d/many"; i=0; while [ "$i" -lt 520 ]; do : > "$d/many/f$i.txt"; i=$((i + 1)); done
@@ -2533,6 +2593,15 @@ elif grep -qF 'found 0 times' "$TMPROOT/anchor.err"; then
   ok "the builder stops loudly when an anchor is missing"
 else
   bad "the builder failed, but not on the missing anchor"; sed 's/^/        /' "$TMPROOT/anchor.err"
+fi
+# the mark travels with its notice: assets/icon.png is shipped, so a tree without TRADEMARKS.md is not built
+d=$(fresh_copy); mv "$d/TRADEMARKS.md" "$d/TRADEMARKS-moved.txt"; commit_copy "$d"
+if "$d/tools/build-release-tree.sh" "$TMPROOT/notice-out" >/dev/null 2>"$TMPROOT/notice.err"; then
+  bad "the builder shipped the mark without its notice — a guard that cannot fail"
+elif grep -qF 'TRADEMARKS.md is not a tracked file' "$TMPROOT/notice.err"; then
+  ok "the builder refuses a tree that carries the mark without TRADEMARKS.md"
+else
+  bad "the builder failed on a missing notice, but not by the guard"; sed 's/^/        /' "$TMPROOT/notice.err"
 fi
 # a shipped skill that claims a tool denial the directory tree does not carry is refused by the builder
 d=$(fresh_copy); printf '\nIn this command `Bash` is disallowed.\n' >> "$d/skills/ru-check/SKILL.md"; commit_copy "$d"
