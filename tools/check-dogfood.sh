@@ -460,7 +460,7 @@ EN = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'n
 # ten. The word forms above are kept because English prose spells it out and because a stale
 # claim may still arrive spelled — the sweep must recognise both to catch it.
 CLAIMS = [
-    ('README.md',    '{N} признаков машинного текста (нейрослоп)'),
+    ('README.md',    'находит {N} признаков ИИ-текста'),
     ('README.md',    'Всего таких признаков {N}'),
     ('README.md',    '{N} признаков машинного текста с'),
     ('README.en.md', '{EN} tells of machine-written text'),
@@ -617,6 +617,10 @@ EXEMPT = [
      'inside a verbatim quotation of the author — rewriting it would falsify the quote'),
     ('skills/ru-text/references/info-style.md', 'Три признака слабого текста',
      'corpus content: §C counts weaknesses of a text, not tells of a machine'),
+    ('README.md', 'хотя бы один признак ИИ-текста',
+     'the threshold of the fast pass, «at least one»: a trigger, not a count of the corpus'),
+    ('README.en.md', 'even one tell of AI-written text',
+     'the threshold of the fast pass, «even one»: a trigger, not a count of the corpus'),
 ]
 
 registered = {}

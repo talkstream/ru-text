@@ -6,8 +6,7 @@
 
 ## What ru-text is
 
-ru-text is a Russian text quality reference for AI agents. It consists of Markdown files
-that your agent reads: three skills and their reference files. There is no server, no account,
+ru-text is a Russian proofreading skill for AI agents: Markdown files with instructions and reference files. Your agent reads three skills and their reference files. There is no server, no account,
 and no fee.
 
 ## Licence
@@ -35,8 +34,7 @@ your document are reproduced as they are.
 
 ## Intellectual property
 
-The rules in this repository are independently formulated. Sources that shaped modern
-Russian text standards are credited in
+The ru-text rules are independently formulated. The sources the rules rest on are credited in
 [`references/sources.md`](skills/ru-text/references/sources.md); crediting a source is not
 a claim that its author endorses this work. Facts and methods are not subject to copyright
 (Article 1259(5) of the Civil Code of the Russian Federation; 17 U.S.C. §102(b)).

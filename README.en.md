@@ -31,9 +31,9 @@ Figures in this block are as of 9 December 2026.
 
 Your AI agent is already putting your thoughts into Russian, and it shows: straight quotes where the language wants guillemets, a hyphen where it wants an em dash, "в целях повышения эффективности" ("with a view to increasing the efficiency of"), "Отличный вопрос!" ("Great question!"). The thought is yours; the voice is a machine's.
 
-ru-text is a Russian proofreading skill for AI agents. It works inside the agent and, when you ask, cleans this up: typography, bureaucratic register, and seventeen tells of machine-written text (neuroslop). For every edit it gives you the fragment and the rule behind it.
+ru-text is a Russian proofreading skill for AI agents. It works inside the agent and, when you ask, fixes typography and bureaucratic register, and finds seventeen tells of machine-written text. For every edit it gives you the fragment and the rule behind it.
 
-Your words, your style and your tone it does not touch: those are not errors. And it will not rewrite your file until you ask it to.
+Your style and tone it does not touch: living speech is not an error. Bureaucratese and stock phrases it does replace, and for every replacement it names the rule. And it will not rewrite your file until you ask it to.
 
 ## Install
 
@@ -43,7 +43,7 @@ Hand this sentence to your AI agent:
 
 *In English: install the ru-text skill globally and invoke it when the work is about the quality of Russian text — proofreading, typography, neuroslop cleanup, editing, UX copy, business correspondence — or when ru-text is named directly.* Hand your agent the Russian, not the translation.
 
-That is usually enough: the agent knows where its platform keeps skills better than a year-old instruction does. It works in Claude Code, Codex and ChatGPT, Cursor, GitHub Copilot, Gemini CLI, Google Antigravity, Windsurf, Continue.dev, Cline, JetBrains Junie, OpenClaw and Notion.
+That is usually enough: the agent knows where its platform keeps skills better than a year-old instruction does. It works in Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, Google Antigravity, Windsurf, Continue.dev, Cline, JetBrains Junie and OpenClaw.
 
 If you would rather run a command, two installers do it: `npx skills add talkstream/ru-text` puts all three skills into the project, and `npx skillsbd add talkstream/ru-text/ru-text` installs one into a directory of its own. Details and flags are in [INSTALL.en.md](INSTALL.en.md#one-command).
 
@@ -53,7 +53,7 @@ In ChatGPT you do not need that sentence — there is a card in the plugin direc
 
 Open it and press the plus button. The skill then works in ChatGPT — in the browser, in the desktop app and on the phone. Codex runs it inside that same desktop app; in Codex CLI it is the sentence above that installs it.
 
-The agent picks skills up when a session starts, so start a new one. Then try it on real text: give the agent a paragraph and ask it to "вычитай" ("proofread this"). What comes back is a corrected version and a list of edits. No list — the skill did not load; see [INSTALL.en.md](INSTALL.en.md).
+The agent picks skills up when a session starts, so start a new one. Then try it on real text: give the agent a paragraph and ask it to "вычитай" ("proofread this"). What comes back is a corrected version and a list of edits. No list — the agent did not load the skill; see [INSTALL.en.md](INSTALL.en.md).
 
 ## What a day with it looks like
 
@@ -147,7 +147,7 @@ ru-text does not run the whole corpus over every paragraph — that would be was
 
 When the skill is called, one file is in context (4 kilobytes): the typography table and the most frequent stop-words. The references sit beside it and load only when needed. Say "полная вычитка" or "прогони ru-text" ("full proofread", "run ru-text") and the skill reads the whole corpus.
 
-If your instructions ask the agent to check its own text (a line in CLAUDE.md, say), a fast pass runs: typography and stop-words — the things a single line decides. If five findings accumulate, or a tell of machine writing shows up, the pass expands into a full proofread on its own. The tells themselves it does not judge: each carries a carve-out naming where the device is legitimate, and the carve-outs live only in the full reference. And the fast pass never calls itself a full proofread.
+If your instructions ask the agent to check its own text (a line in CLAUDE.md, say), a fast pass runs: typography and stop-words — the things a single line decides. Five findings, or even one tell of AI-written text, and the pass turns into a full proofread: whether a device is legitimate is decided by the carve-outs, and those exist only in the full reference. And the fast pass never calls itself a full proofread.
 
 ## The corpus
 
@@ -190,7 +190,7 @@ The full list is in the [CHANGELOG](CHANGELOG.md).
 
 A one-shot install has no update mechanism: the agent installed the skill and forgot about it. There is one signal — the repository's releases: Watch → Custom → Releases. When a release notification arrives, ask your agent to update the skill. Re-running the copy command from the install is no use: it does not update but places the new version inside the old one. The commands for each platform are in [INSTALL.en.md](INSTALL.en.md#updating).
 
-In the Claude Code community marketplace, ru-text trails the current version by months. `claude plugins list` will show the version installed; if it is old, install the skill by copying: three commands in [INSTALL.en.md](INSTALL.en.md#the-shared-directory).
+In the Claude Code community marketplace, ru-text trails the current version by months. `claude plugin list` will show the version installed; if it is old, install the skill by copying: three commands in [INSTALL.en.md](INSTALL.en.md#the-shared-directory).
 
 ## Sources and credits
 

@@ -1020,7 +1020,7 @@ expect_dogfood "a stale count left inside a claimant README is caught" "no claim
 # Every claim row, one at a time. Mutating all six at once proves nothing: a checker holding
 # one row would still fail. A reviewer showed the list could be cut from six rows to two and
 # the fixtures stayed green — four of the six sites were pinned by nothing.
-for claim in '17 признаков машинного текста (нейрослоп)|17 признаков письма машины (нейрослоп)' \
+for claim in 'находит 17 признаков ИИ-текста|находит 17 признаков письма машины' \
              'Всего таких признаков 17|Всего таких признаков ровно столько' \
              '17 признаков машинного текста с|17 признаков письма машины с' \
              'seventeen tells of machine-written text|seventeen marks of machine-written text' \

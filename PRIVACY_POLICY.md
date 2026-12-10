@@ -6,7 +6,7 @@
 
 ## In short
 
-ru-text is a set of instructions and reference files for AI agents. It has no server, no account
+ru-text is a Russian proofreading skill for AI agents: Markdown files with instructions and reference files. It has no server, no account
 and no analytics, and its publisher receives none of your data. The text you give the agent is read by
 the AI product you use the skill in, and that product's own privacy policy applies to it.
 
@@ -27,7 +27,7 @@ as code, opens a network connection or stores data.
   under their terms and privacy policies.
 - **How long it is kept.** ru-text keeps nothing. How long a conversation is kept is decided by
   your AI product and your settings in it.
-- **Files.** `ru-check` and `ru-score` are instructed never to write files; in Claude Code (the full build) the file-writing tools are also removed from them, see [docs/read-only-enforcement.md](docs/read-only-enforcement.md). `ru-text` returns the corrected text and
+- **Files.** `ru-check` and `ru-score` are instructed never to write files; in Claude Code (except the build for the Claude directory) the file-writing tools are also removed from them, see [docs/read-only-enforcement.md](docs/read-only-enforcement.md). `ru-text` returns the corrected text and
   changes a file only when you ask it to.
 
 ## What ru-text does not do

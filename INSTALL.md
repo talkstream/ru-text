@@ -113,7 +113,7 @@ SSH-сессии), VS Code и JetBrains.
 
 Маркетплейс ru-text отдаёт текущую версию из репозитория. В общем каталоге Anthropic плагин тоже есть
 (`/plugin marketplace add anthropics/claude-plugins-community`, затем `/plugin install ru-text@claude-community`),
-но каталог закрепляет версию и отстаёт: 9 декабря 2026 года он отдавал 2.0.1 от 1 августа.
+но каталог закрепляет версию и отстаёт: 9 декабря 2026 года он отдавал 2.0.1 (снимок от 1 августа).
 
 **Модель.** Полная вычитка `/ru-text:ru-check` в Claude Code работает на последней версии
 Sonnet (сейчас это 5.5) с `effort` на уровне `medium`: так записано в `SKILL.md` команды
@@ -237,7 +237,7 @@ npx skillsbd add talkstream/ru-text/ru-text
 
 **Пин в общем каталоге Anthropic отстаёт от релиза, и надолго.** Каталог закрепляет плагин на
 конкретном коммите, а автоматическое обновление закрепления сейчас выключено: 9 декабря 2026 года
-каталог отдавал 2.0.1 от 1 августа. Что стоит у вас, покажет `claude plugins list`. Нужна свежая
+каталог отдавал 2.0.1 (снимок от 1 августа). Что стоит у вас, покажет `claude plugin list`. Нужна свежая
 версия — ставьте из маркетплейса ru-text (выше) или копированием.
 
 **`npx skills add talkstream/ru-text` ставит три навыка**, а не один: `ru-text`, `ru-check` и
@@ -284,11 +284,11 @@ find ~ -name SKILL.md -path '*ru-text*' -not -path '*/node_modules/*' 2>/dev/nul
 ```bash
 npx skills add talkstream/ru-text -y        # skills CLI, проектная область; ставит три навыка
 npx skills add talkstream/ru-text -y -g     # он же, пользовательская
-codex plugin marketplace upgrade
-gemini extensions update ru-text
-openclaw skills update @talkstream/ru-text
-claude plugins marketplace update ru-text
-claude plugins update ru-text@ru-text     # затем перезапустите Claude Code
+codex plugin marketplace upgrade            # Codex CLI
+gemini extensions update ru-text            # Gemini CLI
+openclaw skills update @talkstream/ru-text  # OpenClaw
+claude plugin marketplace update ru-text    # Claude Code, маркетплейс
+claude plugin update ru-text@ru-text       # Claude Code, плагин; затем перезапустите Claude Code
 ```
 
 Обновление идёт в ту же область, что и установка: если ставили с `-g`, обновляйте тоже с

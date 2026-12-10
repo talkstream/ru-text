@@ -114,7 +114,7 @@ and SSH sessions), VS Code and JetBrains.
 The ru-text marketplace serves the current version from the repository. The plugin is in Anthropic's
 community catalogue too (`/plugin marketplace add anthropics/claude-plugins-community`, then
 `/plugin install ru-text@claude-community`), but the catalogue pins a version and lags: on 9 December
-2026 it served 2.0.1 of 1 August.
+2026 it served 2.0.1 (a snapshot of 1 August).
 
 **Model.** In Claude Code the full check `/ru-text:ru-check` runs on the latest Sonnet
 (currently 5.5) at `effort` level `medium`: the command's `SKILL.md` says so (the `model` and
@@ -235,7 +235,7 @@ and it is installed at session start. WSL sessions have no plugins at all.
 
 **The Anthropic community-catalogue pin trails the release, by months.** The catalogue pins the
 plugin to a specific commit, and the automatic re-pinning is switched off at present: on 9 December
-2026 it served 2.0.1 of 1 August. `claude plugins list` shows what you have. If you need the current
+2026 it served 2.0.1 (a snapshot of 1 August). `claude plugin list` shows what you have. If you need the current
 version, install from the ru-text marketplace above or by copying.
 
 **`npx skills add talkstream/ru-text` installs three skills**, not one: `ru-text`, `ru-check`
@@ -283,11 +283,11 @@ find ~ -name SKILL.md -path '*ru-text*' -not -path '*/node_modules/*' 2>/dev/nul
 ```bash
 npx skills add talkstream/ru-text -y        # skills CLI, project scope; installs three skills
 npx skills add talkstream/ru-text -y -g     # the same, user scope
-codex plugin marketplace upgrade
-gemini extensions update ru-text
-openclaw skills update @talkstream/ru-text
-claude plugins marketplace update ru-text
-claude plugins update ru-text@ru-text     # then restart Claude Code
+codex plugin marketplace upgrade            # Codex CLI
+gemini extensions update ru-text            # Gemini CLI
+openclaw skills update @talkstream/ru-text  # OpenClaw
+claude plugin marketplace update ru-text    # Claude Code, marketplace
+claude plugin update ru-text@ru-text       # Claude Code, plugin; then restart Claude Code
 ```
 
 The update goes to the same scope as the install: if you installed with `-g`, update with `-g`
