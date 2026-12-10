@@ -43,7 +43,7 @@ Hand this sentence to your AI agent:
 
 *In English: install the ru-text skill globally and invoke it when the work is about the quality of Russian text — proofreading, typography, neuroslop cleanup, editing, UX copy, business correspondence — or when ru-text is named directly.* Hand your agent the Russian, not the translation.
 
-That is usually enough: the agent knows where its platform keeps skills better than a year-old instruction does. It works in Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, Google Antigravity, Windsurf, Continue.dev, Cline, JetBrains Junie and OpenClaw.
+That is usually enough: the agent knows where its platform keeps skills better than a year-old instruction does. It works in Claude Code, Codex, Cursor, GitHub Copilot, Google Antigravity, Windsurf, Continue.dev, Cline and JetBrains Junie. Gemini CLI and OpenClaw install the skill with their own command, given in [INSTALL.en.md](INSTALL.en.md#gemini-cli).
 
 If you would rather run a command, two installers do it: `npx skills add talkstream/ru-text` puts all three skills into the project, and `npx skillsbd add talkstream/ru-text/ru-text` installs one into a directory of its own. Details and flags are in [INSTALL.en.md](INSTALL.en.md#one-command).
 
