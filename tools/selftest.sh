@@ -1824,11 +1824,12 @@ expect_assets "an image that is one pixel off square is caught" "not square" "$d
 # 1b. The icon by convention is in no manifest, so it gets its own cases: not square, and not
 # the same bytes as the brand icon it is meant to copy.
 d=$(fresh_copy)
-python3 - "$d/assets/icon.png" <<'PY'
-import sys
-from PIL import Image
-Image.new('RGB', (100, 200), (24, 24, 27)).save(sys.argv[1])
-PY
+# Standard library only: the CI runner's python3 has no Pillow, and a case that imports it
+# leaves the icon untouched there and reddens for the wrong reason. check-assets reads the
+# size from IHDR, so a header-only PNG is enough.
+python3 -I -c '
+import struct, sys
+sys.stdout.buffer.write(b"\x89PNG\r\n\x1a\n" + struct.pack(">I4sII", 13, b"IHDR", 100, 200) + b"\x08\x02\x00\x00\x00" + b"\0" * 4)' > "$d/assets/icon.png"
 expect_assets "assets/icon.png that is not square is caught, and named" "not square (100x200): assets/icon.png" "$d"
 
 d=$(fresh_copy)
