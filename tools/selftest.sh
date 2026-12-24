@@ -2204,8 +2204,8 @@ install_case "an untouched copy passes check-install" PASS "$d"
 d=$(fresh_copy); sed 's|^\(Cline	user	\)~/.cline/skills	|\1~/.cline/skillz	|' "$d/tools/install-paths.tsv" > "$d/t" && mv "$d/t" "$d/tools/install-paths.tsv"
 install_case "a path changed in the TSV and not in the tables is refused" FAIL "$d" 'Cline: `~/.cline/skillz/` is in install-paths.tsv and on no table row of Cline'
 d=$(fresh_copy); sed 's#^| Cline | `~/.cline/skills/` |#| Cline | `~/.clin/skills/` |#' "$d/INSTALL.en.md" > "$d/t" && mv "$d/t" "$d/INSTALL.en.md"
-install_case "a path changed in one language only is refused, in that file" FAIL "$d" 'INSTALL.en.md:90: Cline: `~/.clin/skills/` is not a path of Cline'
-d=$(fresh_copy); sed 's#^| Google Antigravity | нет | да |#| Google Antigravity | да | да |#' "$d/INSTALL.md" > "$d/t" && mv "$d/t" "$d/INSTALL.md"
+install_case "a path changed in one language only is refused, in that file" FAIL "$d" 'INSTALL.en.md:92: Cline: `~/.clin/skills/` is not a path of Cline'
+d=$(fresh_copy); grep -v '^Google Antigravity	user	~/\.agents/skills	' "$d/tools/install-paths.tsv" > "$d/t" && mv "$d/t" "$d/tools/install-paths.tsv"
 install_case "a yes in the common table that the TSV does not back is refused" FAIL "$d" 'Google Antigravity: the table says it reads `~/.agents/skills/`'
 d=$(fresh_copy); sed 's#^| Codex CLI | да | да |#| Codex CLI | нет | да |#' "$d/INSTALL.md" > "$d/t" && mv "$d/t" "$d/INSTALL.md"
 install_case "a no in the common table that the TSV contradicts is refused" FAIL "$d" 'Codex CLI: the table says it does not read `~/.agents/skills/`'
@@ -2214,19 +2214,19 @@ install_case "a platform dropped from the common table is refused" FAIL "$d" 'Cu
 d=$(fresh_copy); printf 'Zed\tuser\t~/.zed/skills\thttps://example.invalid/skills\t2026-12-09\n' >> "$d/tools/install-paths.tsv"
 install_case "a platform added to the TSV and to no table is refused" FAIL "$d" 'Zed: `~/.zed/skills/` is in install-paths.tsv and on no table row of Zed'
 d=$(fresh_copy); after_line "$d/INSTALL.en.md" "$EN_LAST" '| Zed | `~/.zed/skills/` | user |'
-install_case "a row naming a platform the TSV does not know is refused" FAIL "$d" 'INSTALL.en.md:92: «Zed» names `~/.zed/skills/`'
+install_case "a row naming a platform the TSV does not know is refused" FAIL "$d" 'INSTALL.en.md:94: «Zed» names `~/.zed/skills/`'
 d=$(fresh_copy); after_line "$d/INSTALL.en.md" "$EN_LAST" '| Cursor2 | `~/.cursor/skills/` | user |'
 install_case "a label that only starts with a platform's name is not that platform" FAIL "$d" '«Cursor2» names `~/.cursor/skills/`'
-d=$(fresh_copy); after_line "$d/INSTALL.en.md" '| Google Antigravity | no | yes |' '| Clien | no | no |'
+d=$(fresh_copy); after_line "$d/INSTALL.en.md" '| Google Antigravity | yes | yes |' '| Clien | no | no |'
 install_case "a common-table row naming no platform is refused" FAIL "$d" 'INSTALL.en.md:28: the common table names «Clien»'
 d=$(fresh_copy); sed 's#^| Codex CLI | yes | yes |#| Codex CLI | maybe | yes |#' "$d/INSTALL.en.md" > "$d/t" && mv "$d/t" "$d/INSTALL.en.md"
 install_case "a common-table cell that is neither yes nor no is refused" FAIL "$d" 'Codex CLI: the `~/.agents/skills/` cell «maybe» is neither yes nor no'
-d=$(fresh_copy); sed 's#^| Google Antigravity | no | yes |#| Google Antigravity | nothing documented | yes |#' "$d/INSTALL.en.md" > "$d/t" && mv "$d/t" "$d/INSTALL.en.md"
+d=$(fresh_copy); sed 's#^| Google Antigravity | yes | yes |#| Google Antigravity | nothing documented | yes |#' "$d/INSTALL.en.md" > "$d/t" && mv "$d/t" "$d/INSTALL.en.md"
 install_case "a cell that only starts with «no» is not a no" FAIL "$d" 'Google Antigravity: the `~/.agents/skills/` cell «nothing documented» is neither yes nor no'
 d=$(fresh_copy); sed 's#yes, in a trusted project |#yes, in a trusted project; also `~/.junie/agent/skills/` |#' "$d/INSTALL.en.md" > "$d/t" && mv "$d/t" "$d/INSTALL.en.md"
 install_case "a path in a common-table row is held to its platform too" FAIL "$d" 'INSTALL.en.md:26: JetBrains Junie: `~/.junie/agent/skills/` is not a path of JetBrains Junie'
 d=$(fresh_copy); after_line "$d/INSTALL.en.md" "$EN_LAST" '| Codex CLI | `~/.agents/skills/`, `~/.codex/skills/` | user |'
-install_case "a row naming a common directory is still a row, not a header" FAIL "$d" 'INSTALL.en.md:92: Codex CLI: `~/.codex/skills/` is not a path of Codex CLI'
+install_case "a row naming a common directory is still a row, not a header" FAIL "$d" 'INSTALL.en.md:94: Codex CLI: `~/.codex/skills/` is not a path of Codex CLI'
 d=$(fresh_copy); after_line "$d/INSTALL.en.md" "$EN_LAST" '| Codex CLI | `~/.codex/skills` | user |'
 install_case "a path written without its trailing slash is still a path" FAIL "$d" 'Codex CLI: `~/.codex/skills` is not a path of Codex CLI'
 d=$(fresh_copy); sed 's#^| Platform | Reads `~/.agents/skills/` | Reads `.agents/skills/` |#| Platform | Reads `~/.agents/skills/` | Reads the project directory |#' "$d/INSTALL.en.md" > "$d/t" && mv "$d/t" "$d/INSTALL.en.md"
@@ -2237,7 +2237,7 @@ d=$(fresh_copy); mv "$d/INSTALL.en.md" "$d/gone.md"
 install_case "a missing INSTALL file is refused" FAIL "$d" 'INSTALL.en.md is missing'
 d=$(fresh_copy); sed "s#^| Windsurf (now Devin Desktop) | yes | yes |#| Windsurf$(printf '\302\240')(now Devin Desktop) | yes | yes |#" "$d/INSTALL.en.md" > "$d/t" && mv "$d/t" "$d/INSTALL.en.md"
 install_case "a no-break space between a platform's name and « (» is a space" PASS "$d"
-d=$(fresh_copy); after_line "$d/INSTALL.md" '| Google Antigravity | нет | да |' '| Claude Code | нет | нет |'
+d=$(fresh_copy); after_line "$d/INSTALL.md" '| Google Antigravity | да | да |' '| Claude Code | нет | нет |'
 install_case "a platform with its own installer may say no in the common table" PASS "$d"
 d=$(fresh_copy); sed 's#^\(| Continue.dev | .* | project\) |#\1; the CLI also reads `$CONTINUE_HOME/skills/` |#' "$d/INSTALL.en.md" > "$d/t" && mv "$d/t" "$d/INSTALL.en.md"
 install_case "a path-shaped qualifier no TSV row can hold is not a path" PASS "$d"

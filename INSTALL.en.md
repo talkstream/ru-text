@@ -14,7 +14,7 @@ last read. To check that a skill actually landed where it should:
 
 ## The shared directory
 
-Five platforms converged on one location: **`~/.agents/skills/`** for a user-level install and
+Six platforms converged on one location: **`~/.agents/skills/`** for a user-level install and
 **`.agents/skills/`** inside a project.
 
 | Platform | Reads `~/.agents/skills/` | Reads `.agents/skills/` |
@@ -24,7 +24,7 @@ Five platforms converged on one location: **`~/.agents/skills/`** for a user-lev
 | Windsurf (now Devin Desktop) | yes | yes |
 | GitHub Copilot | yes | yes |
 | JetBrains Junie (Junie CLI) | yes | yes, in a trusted project |
-| Google Antigravity | no | yes |
+| Google Antigravity | yes | yes |
 
 So one install covers most of the field:
 
@@ -47,14 +47,15 @@ Copy-Item -Recurse ru-text\skills\ru-text "$env:USERPROFILE\.agents\skills\ru-te
 ## One command
 
 Two public installers take the skill straight from this repository, with no cloning. Both read
-the `main` branch, so what they install is always current: they pin nothing, and there is
-nothing to update on their side.
+the `main` branch by default, so what they install is current.
 
 **skills** — the Vercel Labs catalogue. Installs all three skills at once:
 
 ```bash
 npx skills add talkstream/ru-text
 ```
+
+`skills` can pin a version: `npx skills add talkstream/ru-text#v2.12.0 -y` installs exactly that release.
 
 Without flags it asks which skills to install and into which agents; `-y --all` answers for
 you, and `-g` installs at user level instead of into the project. By default they land in
@@ -66,10 +67,11 @@ you, and `-g` installs at user level instead of into the project. By default the
 npx skillsbd add talkstream/ru-text/ru-text
 ```
 
-It goes to `.skills/ru-text/`. The corpus references come across in full either way.
+It goes to `.agents/skills/ru-text/` inside the project. The corpus references come across in full either way.
 
-Verified 12.08.2026 by a sandboxed run: both commands exited 0, and `skills` reported
-«Found 3 skills → Installed 3 skills».
+Verified 25.12.2026 by a run with empty settings: `npx skills add talkstream/ru-text -y` and the `skillsbd`
+command exited 0, and `skills` reported «Installed 3 skills». Without an interactive terminal (in a script, for example) `skills` needs `-y`: without
+it the command exits with code 1 and installs nothing.
 
 ## Exceptions
 
@@ -123,9 +125,27 @@ We ran both the install and the move on 24 December 2026 with Claude Code 2.1.35
 
 In a terminal the same commands read `claude plugin marketplace add talkstream/ru-text`, then
 `claude plugin install ru-text@ru-text`. In the Claude Desktop app, plugins install through the
-interface: the **+** button next to the prompt box → **Plugins** → **Add plugin**, where the
-`talkstream/ru-text` marketplace can be added as well. One install serves the CLI, the app (local
+interface: the **+** button next to the prompt box → **Add plugins**; if there is no such item, **Plugins** →
+**Browse plugins**. Add the `talkstream/ru-text` marketplace with the terminal command first: the app reads the
+same settings. One install serves the CLI, the app (local
 and SSH sessions), VS Code and JetBrains.
+
+**Pin a version.** Add the release number to the address, and no newer versions will arrive:
+
+```bash
+claude plugin marketplace add talkstream/ru-text#v2.12.0
+claude plugin install ru-text@ru-text
+```
+
+**Share with your team.** Run these in the project folder and commit `.claude/settings.json` to git:
+
+```bash
+claude plugin marketplace add talkstream/ru-text --scope project
+claude plugin install ru-text@ru-text --scope project
+```
+
+The plugin is enabled for everyone, but each person has to download it: your colleagues run the second command
+once on their own machine.
 
 **Model.** In Claude Code the full check `/ru-text:ru-check` runs on the latest Sonnet
 at `effort` level `medium`: the command's `SKILL.md` says so (the `model` and
@@ -144,8 +164,18 @@ open it and press the plus button. What follows is about Codex CLI.
 Add the marketplace first, then install. Both commands are non-interactive:
 
 ```bash
-codex plugin marketplace add hashgraph-online/awesome-codex-plugins
-codex plugin add ru-text@awesome-codex-plugins
+codex plugin marketplace add talkstream/ru-text
+codex plugin add ru-text@ru-text
+```
+
+ru-text is also in the community catalogue `hashgraph-online/awesome-codex-plugins`, but on 25 December 2026 it
+served version 2.10.10. The marketplace from this repository gives the latest one.
+
+To pin a version, add `--ref`:
+
+```bash
+codex plugin marketplace add talkstream/ru-text --ref v2.12.0
+codex plugin add ru-text@ru-text
 ```
 
 The plugin browser works too: `/plugins` in a session, find ru-text, install. Either way,
@@ -156,9 +186,6 @@ check is `$ru-text:ru-check`. Copied into `~/.agents/skills`: `$ru-text`. Since 
 model only the names and locations of skills, without descriptions
 ([documentation](https://learn.chatgpt.com/docs/build-skills)), so the word «вычитай» alone may not select
 it. ChatGPT does not need this.
-
-Codex ships with the `claude-plugins-official` marketplace already configured, which
-`codex plugin marketplace list` shows. ru-text is not in it.
 
 ### Google Antigravity and Gemini CLI
 
@@ -177,6 +204,9 @@ If yours works under a company licence or a paid API key, the command is unchang
 gemini extensions install https://github.com/talkstream/ru-text
 ```
 
+The command asks two questions: whether you trust the folder and whether you agree to the install. Where there is
+nobody to answer, add `--consent`.
+
 ### OpenClaw
 
 ```bash
@@ -190,7 +220,8 @@ unambiguous skills. Published on [ClawHub](https://clawhub.ai/talkstream/ru-text
 
 Two paths; details in [notion/README.md](notion/README.md).
 
-**The skill for Notion Agent.** Copy
+**The skill for Notion Agent.** Notion AI is part of the Business and Enterprise plans; on Free and Plus Notion
+gives a small number of trial responses. Copy
 [the template page](notion/ru-text-notion-skill.md) into Notion, open the page menu (three
 dots) → **Use with AI** → **Use as AI skill**. Then select text and pick «ru-text» from the
 menu, or type `/` in a Notion Agent chat and pick the skill.
@@ -208,7 +239,7 @@ and on the phone ([documentation](https://claude.com/docs/plugins/overview)). On
 owner decides whether members may add marketplaces of their own.
 
 **One skill as an archive.** The archive is already built: `ru-text-skill.zip` from the [latest
-release](https://github.com/talkstream/ru-text/releases/latest). On the same plugins page: **Add** → **Upload skill**, or **Upload plugin** if the menu has no such item; if your sidebar still shows **Customize**: **Customize** → **Skills** → **+** → **Create skill** →
+release](https://github.com/talkstream/ru-text/releases/latest). On the same plugins page: **Add** → **Upload plugin**; if your sidebar still shows **Customize**: **Customize** → **Skills** → **+** → **Create skill** →
 **Upload a skill**. Skills are available on every plan, Free included, but code execution has to be enabled
 ([help article](https://support.claude.com/en/articles/12512180-use-skills-in-claude)). The archive holds a
 single top-level folder, `ru-text/` — the shape both claude.ai and the API require — and 284 KB unpacked
@@ -245,9 +276,9 @@ A Russian-language skills catalogue:
 npx skillsbd add talkstream/ru-text/ru-text
 ```
 
-The command writes the skill to `<cwd>/.skills/ru-text`, which **no agent reads**, so move the
-directory afterwards to wherever your platform looks (see the tables above). The catalogue
-pins no version and always installs the current state of `main`.
+The command writes the skill to `<cwd>/.agents/skills/ru-text`, the shared directory from the table above, so
+there is nothing to move. The NeuralDeep
+catalogue pins no version and always installs the current state of `main`.
 
 ## What an agent cannot work out for itself
 
@@ -256,9 +287,10 @@ Four facts trial and error cannot discover, because they are negative.
 **ru-text is not in the Cursor marketplace.** `/add-plugin` exists and works, but the search
 finds nothing: we walked the whole catalogue and ru-text is not in it. Install by copying.
 
-**Claude Code cloud sessions do not inherit the plugin.** A user-scope install does not carry
-over. Declare the plugin under `enabledPlugins` in the repository's `.claude/settings.json`,
-and it is installed at session start. WSL sessions have no plugins at all.
+**Claude Code cloud sessions do not inherit the plugin.** A user-scope install does not carry over, and a cloud
+session on Anthropic's servers does not add the marketplaces listed in the repository's `.claude/settings.json`.
+Add ru-text to your [claude.ai account](https://claude.ai/customize/plugins) and start a new cloud session.
+WSL sessions of the Claude Desktop app have no plugins at all.
 
 **Anthropic's community catalogue trails and is closing.** `ru-text@claude-community` serves 2.0.1 and will
 not be updated. `claude plugin list` shows what you have; the move is described under
@@ -270,6 +302,18 @@ standalone skills. Without `-y` the command opens an interactive picker in an or
 terminal, so in a script it installs nothing. The install is project-scoped; add `-g` for a
 user-level one. It populates `.windsurf/skills`, `.junie/skills` and `.continue/skills` only
 when those directories already exist — it never creates them.
+
+## Check the install
+
+Start a new session and ask (in Russian, as the skill checks Russian text):
+
+```
+Вычитай с навыком ru-text: ждать 10-15 минут. Назови номер правила
+```
+
+The right answer: «10–15 минут», rule R21, a range of numbers. The rule number comes from the ru-text
+references, so it cannot appear without the skill. No number, or a different one, means the skill did not load:
+check which directory it went to.
 
 ## Updating
 

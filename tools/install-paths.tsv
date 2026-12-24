@@ -12,8 +12,8 @@
 # repository has to be the place the true path is written down.
 #
 # The headline the rows show: ~/.agents/skills is read by Codex, Cursor, Windsurf (now Devin
-# Desktop), GitHub Copilot AND JetBrains Junie. It is not a convention one vendor invented —
-# it is where five of them converged, and it is what the skills CLI writes to. Everything
+# Desktop), GitHub Copilot, Google Antigravity AND JetBrains Junie. It is not a convention one vendor invented —
+# it is where six of them converged, and it is what the skills CLI writes to. Everything
 # else is an exception.
 #
 # Re-read on 08.12.2026: cursor.com/docs/skills.md answers 308 with the Grok Build page
@@ -55,6 +55,7 @@ Windsurf	project	.agents/skills	https://docs.devin.ai/desktop/devin-local/custom
 Windsurf	project	.devin/skills	https://docs.devin.ai/desktop/devin-local/customizations.md	2026-12-08
 Windsurf	project	.windsurf/skills	https://docs.devin.ai/desktop/devin-local/customizations.md	2026-12-08
 Google Antigravity	user	~/.gemini/config/skills	https://antigravity.google/docs/skills	2026-12-08
+Google Antigravity	user	~/.agents/skills	https://antigravity.google/docs/skills	2026-12-25
 Google Antigravity	project	.agents/skills	https://antigravity.google/docs/skills	2026-12-08
 JetBrains Junie	user	~/.agents/skills	https://junie.jetbrains.com/docs/agent-skills.html	2026-12-08
 JetBrains Junie	user	~/.junie/skills	https://junie.jetbrains.com/docs/agent-skills.html	2026-12-08
