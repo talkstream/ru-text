@@ -60,6 +60,8 @@ Type: hard (objective). Rule source: [typography.md](typography.md).
 | 3–4 | Pervasive errors: straight quotes throughout, hyphens instead of dashes, three dots instead of ellipsis glyph |
 | 1–2 | No typographic formatting at all: plain ASCII characters |
 
+Only a space whose codepoint a tool has shown counts in this dimension. «Missing NBSP» in the 7–8 band means a missing U+00A0 established by codepoint; a space that could not be read is listed by `ru-score` under «Не проверено:» and does not lower T (the `ru-score` skill, step 3). The consequence is one-sided: on a text with real spacing violations that no tool can show, T cannot fall for them.
+
 ### Ч — Clarity (weight 0.25)
 
 Type: soft (expert). Rule sources: [info-style.md](info-style.md), [anti-patterns.md](anti-patterns.md). Primary signal from [addenda.md](addenda.md): AD-10 (declared sincerity — **Medium**: honesty predicated of the text itself. A label in a heading, or two instances in one text, lands this dimension in the 5–6 band or lower; a single instance in the body does not). Secondary signals (low weight): AD-3 (patronizing explanation), AD-5 (subject-predicate mismatch, with technical-context exception), AD-6 (manufactured antithesis), AD-7 (preemptive virtue qualifier), AD-8 (assistant-register meta-commentary), AD-11 (mandatory tricolon — a supporting signal here; its home is С, and a triple that praises the author's own delivery goes to AD-7, never to both — AD-11.5).
@@ -193,6 +195,8 @@ disagree.
 | Грамотность | X.X | [1–3 specific issues] |
 | Структура | X.X | [1–3 specific issues] |
 | Точность для читателя | X.X | [1–3 specific issues] |
+
+[«Не проверено: …» — one line, if any space could not be read]
 
 **Формула:** T×0.15 + Ч×0.25 + Г×0.20 + С×0.20 + Ц×0.20 = X.X
 [Non-compensatory cap note, if triggered]

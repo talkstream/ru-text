@@ -60,8 +60,8 @@ nothing else:
    `##`. Not the rest of the file.
 
 Then check the text: typography mechanically (straight quotes, a hyphen doing a dash's work,
-`...` for an ellipsis, a space between a number and `%`, an ordinary space after в, к, с, о, у, и, а, я — verify by codepoint, not
-by eye); catalog stop-words including inflected forms, judging every candidate line yourself
+`...` for an ellipsis, a space between a number and `%`, an ordinary space after в, к, с, о, у, и, а, я — only when a tool showed
+the codepoint, see «Spaces: only by codepoint» below); catalog stop-words including inflected forms, judging every candidate line yourself
 («данные» the noun is not «данный» the stop-word); index tells by eye.
 
 Triage may **report** only what a single line decides: typography and confirmed catalog hits.
@@ -89,6 +89,32 @@ exists to prevent. No search tool on this host → no triage: run the full check
      `100<NBSP>%`). Report it with the reason the rule gives: an ordinary
      space is a line break point and leaves `%` alone on the next line
    - Ellipsis, abbreviations, special characters
+
+   **Spaces: only by codepoint.** An ordinary space and U+00A0 look the same to you, and `Read`
+   returns characters, not codepoints. If the text is a file and the host has `Grep`, searches do
+   show them: `\x{00A0}` finds the non-breaking spaces, `\b[вксоуиаяВКСОУИАЯ]\x20` and `\x20—` find
+   the ordinary ones. Otherwise nothing here does. A space judged «by eye» is a guess, and on text
+   that already carries U+00A0 the guess reports it missing exactly where it stands. So a space
+   already in the source text (R16, R30, R36, R44 and any other rule that asks for a non-breaking
+   space) is a finding only when a tool has shown its codepoint — and then **one finding per rule**,
+   with the count and the fragments, never one per place. Otherwise it goes under «Не проверено:»,
+   **one line per rule** (R16 and R44 share one): the rule, how many places it concerns, and every
+   fragment on that same line, separated by « · »: «R30, пробел после однобуквенных слов — 3 места:
+   „в начале“ · „с клиентом“ · „и срок“». Never one line per place: on an article that is a hundred
+   lines. **Only spaces are folded this way.** Every other finding keeps its own row, however many
+   there are and whatever else is wrong with the text. Never say what the text «probably» contains.
+   What needs no codepoint stays a finding: straight quotes, a hyphen doing a dash's work, `...`,
+   digits glued to a unit, a space before `%` (R37).
+
+   **Never claim a non-breaking space you printed.** The model may output an ordinary space where it
+   meant U+00A0, so neither the corrected text nor a remark about it can promise one: no «вставлен
+   неразрывный пробел», no «на глаз не отличается». Where your own correction calls for one — for
+   example before a dash that replaces a hyphen, inside digit groups, after `№`, before a unit, in
+   «т.⍽д.» — write an ordinary space in the corrected text and put «⍽» (U+237D) in its place in the
+   list of changes only: «офисов⍽— в», «№⍽5», «1⍽500⍽000». Say once, under the list, that «⍽» marks
+   the places where the author sets U+00A0. No «⍽» in the list — no such remark. If anything went
+   under «Не проверено:», add there once that the corrected text may not preserve a U+00A0 the
+   source already had.
 
 2. **Anti-patterns** — read `anti-patterns.md`, then scan for:
    - Bureaucratic language and nominalization
@@ -121,8 +147,8 @@ exists to prevent. No search tool on this host → no triage: run the full check
    - Additive pseudo-pair (AD-16) — «не только X, но и Y» where Y adds nothing
    - Comma welded to a dash (AD-17) — a comma and an em dash side by side inside one sentence,
      both demanded by the same construction: «Отчёт, собранный за ночь, — на столе». Search by
-     codepoint: the gap between the marks is normally the NBSP R16/R44 require before a dash, so
-     a search written with an ordinary space finds nothing in correctly typeset text. Direct
+     both spaces: the gap between the marks is normally the NBSP R16/R44 require before a dash, so
+     a search written with an ordinary space only finds nothing in correctly typeset text. Direct
      speech («Сроки поедут», — предупредила Петрова) is two constructions meeting, and a comma
      closing homogeneous subordinate clauses before the main clause forms a single mark with the
      dash — different grounds, same outcome: never this rule
@@ -157,5 +183,9 @@ Returning the corrected text in the output rather than writing it keeps the comm
 
 Return:
 1. Corrected text
-2. List of changes grouped by category (typography / style / grammar / domain)
+2. List of changes grouped by category (typography / style / grammar / domain), one row per finding.
+   A charge against the whole document (AD-14, AD-15) is one row more: it never replaces the rows for
+   the defects inside it
 3. Severity per change: critical / high / medium / low
+4. «Не проверено:» — exactly these words, then one line per rule with the count and the fragments
+   (see «Spaces: only by codepoint»). Not findings and not counted among them; leave it out when empty

@@ -39,7 +39,7 @@ Use the full ru-text plugin with Notion pages through Claude Code and the offici
 
 ### Setup
 
-1. Install ru-text in Claude Code: `/plugin install ru-text@claude-community`
+1. Install ru-text in Claude Code: `/plugin marketplace add talkstream/ru-text`, then `/plugin install ru-text@ru-text`
 2. Connect the Notion MCP server ([setup guide](https://developers.notion.com/guides/mcp/get-started-with-mcp))
 3. Grant Claude Code access to the relevant Notion pages
 
@@ -105,7 +105,7 @@ Score the text quality of my Notion page "About us" using /ru-text:ru-score.
 
 ### Настройка
 
-1. Установите ru-text в Claude Code: `/plugin install ru-text@claude-community`
+1. Установите ru-text в Claude Code: `/plugin marketplace add talkstream/ru-text`, затем `/plugin install ru-text@ru-text`
 2. Подключите Notion MCP-сервер ([инструкция](https://developers.notion.com/guides/mcp/get-started-with-mcp))
 3. Предоставьте Claude Code доступ к нужным страницам Notion
 

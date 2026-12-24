@@ -95,9 +95,25 @@ Junie в общий каталог не смотрит вовсе — ему �
 ### Claude Code
 
 ```
-/plugin marketplace add anthropics/claude-plugins-community
-/plugin install ru-text@claude-community
+/plugin marketplace add talkstream/ru-text
+/plugin install ru-text@ru-text
 ```
+
+Маркетплейс — сам этот репозиторий, в нём всегда последняя версия. Ваша копия сама не обновится, пока вы
+не включите автообновление: `/plugin` → **Marketplaces** → ru-text. Команды для обновления вручную — в разделе
+[Обновление](#обновление).
+
+**Ставили раньше как `ru-text@claude-community`?** Там осталась версия 2.0.1, а сам каталог в Anthropic
+объявили устаревшим: «It will be archived and then deleted»
+([README каталога](https://github.com/anthropics/claude-plugins-community)). Переезд — три команды:
+
+```bash
+claude plugins uninstall ru-text@claude-community
+claude plugins marketplace add talkstream/ru-text
+claude plugins install ru-text@ru-text
+```
+
+Установку и переезд мы прогнали 24 декабря 2026 года на Claude Code 2.1.358.
 
 Это команды **терминального CLI**. В приложении Claude Desktop плагины ставятся через
 интерфейс: кнопка **+** рядом с полем ввода → **Plugins** → **Add plugin**; там же
@@ -105,17 +121,16 @@ Junie в общий каталог не смотрит вовсе — ему �
 SSH-сессии), VS Code и JetBrains.
 
 **Модель.** Полная вычитка `/ru-text:ru-check` в Claude Code работает на последней версии
-Sonnet (сейчас это 5.5) с `effort` на уровне `medium`: так записано в `SKILL.md` команды
+Sonnet с `effort` на уровне `medium`: так записано в `SKILL.md` команды
 (поля `model` и `effort`), поэтому выбирать модель вручную не нужно. Если Sonnet вам
 недоступен, переключитесь на последнюю версию Opus: `/model opus`.
 
 ### Codex и ChatGPT
 
-Плагины у них общие: «Plugins are available with ChatGPT Work on the web and with ChatGPT
-Work or Codex in the ChatGPT desktop app. Codex CLI also has a plugin browser»
+Плагины у них общие: «Plugins are available in ChatGPT on the web, desktop, and mobile, and in Codex in the
+ChatGPT desktop app. Codex CLI also has a plugin browser»
 ([learn.chatgpt.com/docs/plugins](https://learn.chatgpt.com/docs/plugins)). В вебе
-и в десктопном приложении ChatGPT плагины ставятся из интерфейса: переключатель **Work** →
-**Plugins**. Быстрее — по ссылке на
+и в десктопном приложении ChatGPT плагины ставятся из интерфейса, на вкладке **Plugins**. Быстрее — по ссылке на
 [карточку ru-text в каталоге ChatGPT](https://chatgpt.com/plugins/plugins_6a6b66a0142c81918659256b4a12adba):
 откройте её и нажмите «плюс». Ниже — про Codex CLI.
 
@@ -129,11 +144,27 @@ codex plugin add ru-text@awesome-codex-plugins
 Можно и через браузер плагинов: `/plugins` в сессии, найти ru-text, установить. В обоих
 случаях **начните новую сессию**: навыки плагина подхватываются при старте.
 
-Codex из коробки уже подключает маркетплейс `claude-plugins-official`, что видно по
-`codex plugin marketplace list`. ru-text там пока нет: он в community-каталоге Anthropic,
-а не в официальном.
+**В Codex CLI вызывайте навык по имени.** Поставили плагином — `$ru-text:ru-text вычитай этот текст`, полная
+проверка — `$ru-text:ru-check`. Скопировали навык в `~/.agents/skills` — `$ru-text`. С версии `0.176.0` Codex CLI
+показывает модели только имена и пути навыков, без описаний
+([документация](https://learn.chatgpt.com/docs/build-skills)), поэтому по одному слову «вычитай» модель
+может не выбрать навык. В ChatGPT называть навык по имени не нужно.
 
-### Gemini CLI
+Codex из коробки уже подключает маркетплейс `claude-plugins-official`, что видно по
+`codex plugin marketplace list`. ru-text в нём нет.
+
+### Google Antigravity и Gemini CLI
+
+```bash
+agy plugin install https://github.com/talkstream/ru-text
+```
+
+Antigravity CLI ставит плагин прямо из репозитория, все три навыка сразу; повтор той же команды обновляет
+установленную копию. Проверено 24 декабря 2026 года на версии 1.5.31.
+
+Gemini CLI с 18 июня 2026 года не обслуживает личные аккаунты: бесплатные, AI Pro и Ultra
+([объявление Google](https://developers.googleblog.com/en/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)).
+Если он работает у вас по лицензии компании или с платным ключом API, команда прежняя:
 
 ```bash
 gemini extensions install https://github.com/talkstream/ru-text
@@ -163,15 +194,18 @@ Claude Code, подключите [Notion MCP-сервер](https://developers.n
 
 ### claude.ai, приложение Claude и Claude API
 
-Здесь навык загружают архивом, и архив уже собран: `ru-text-skill.zip` из [последнего
-релиза](https://github.com/talkstream/ru-text/releases/latest). Внутри одна папка `ru-text/`
-на верхнем уровне — именно та форма, которой требуют обе поверхности, и 284 КБ в распакованном виде против их потолка в 30 МБ, который меряется тоже
-распакованным.
+**claude.ai и приложение: плагин целиком, без архива.** Откройте
+[страницу плагинов](https://claude.ai/customize/plugins), нажмите **Add** → **Add marketplace**, введите
+`talkstream/ru-text`, затем добавьте ru-text из списка. Плагин работает в веб-чате, в приложении на
+компьютере и на телефоне ([документация](https://claude.com/docs/plugins/overview)). В Team и Enterprise
+владелец решает, можно ли участникам добавлять свои маркетплейсы.
 
-**claude.ai и приложение.** Customize → Skills → «+ Create skill» → «Upload a skill»
-([claude.ai/customize/skills](https://claude.ai/customize/skills); [справка](https://support.claude.com/en/articles/12512180-use-skills-in-claude)). Нужен платный тариф
-(Pro, Max, Team или Enterprise) и включённое исполнение кода. Навык виден только вам:
-на команду он не раздаётся и администратором не управляется.
+**Один навык архивом.** Архив уже собран: `ru-text-skill.zip` из [последнего
+релиза](https://github.com/talkstream/ru-text/releases/latest). На той же странице плагинов: **Add** → **Upload skill**, а если такого пункта нет — **Upload plugin**; если в боковой панели ещё есть **Customize** — **Customize** → **Skills** → **+** → **Create skill** → **Upload a skill**. Навыки доступны на всех тарифах, включая
+бесплатный, но нужно включить исполнение кода
+([справка](https://support.claude.com/en/articles/12512180-use-skills-in-claude)). Внутри архива одна папка `ru-text/`
+на верхнем уровне — та форма, которой требуют и claude.ai, и API; в распакованном виде он занимает
+284 КБ при пределе в 30 МБ.
 
 **Claude API.** Тот же архив уходит в `POST /v1/skills` с бета-заголовком
 `skills-2025-10-02`, дальше навык подключается к запросу через `container.skills` вместе
@@ -179,14 +213,11 @@ Claude Code, подключите [Notion MCP-сервер](https://developers.n
 ([документация](https://platform.claude.com/docs/en/build-with-claude/skills-guide)). Хранилище приватно для рабочего пространства: публичного
 каталога у него нет.
 
-⚠ Форму архива мы сверили с документацией, но живой загрузки ни в claude.ai, ни в API
-не делали: требование «одна папка на верхнем уровне» взято из их текста, а не из нашего
-опыта.
+⚠ Оба пути в claude.ai и форму архива мы сверили с документацией, но сами там ещё ничего не
+устанавливали и через API не загружали.
 
-⚠ Загружается только основной навык `ru-text`. `ru-check` и `ru-score` туда не проходят
-и не нужны: их слэш-вызов, форк контекста и запрет инструментов — механика Claude Code,
-которой в этих поверхностях нет. Фронтматтер там принимает ровно шесть полей, и у двух
-команд есть поля вне этого списка.
+⚠ Архивом загружается только основной навык `ru-text`: фронтматтер там принимает ровно шесть полей, а у
+`ru-check` и `ru-score` есть другие. Нужны и они — ставьте плагин целиком: в чате навыки выбирают через `/`.
 
 ### Managed Agents
 
@@ -224,11 +255,9 @@ npx skillsbd add talkstream/ru-text/ru-text
 не переносится. Объявите плагин в поле `enabledPlugins` файла `.claude/settings.json` в
 репозитории — тогда он ставится при старте сессии. В WSL-сессиях плагины недоступны вовсе.
 
-**Пин в community-маркетплейсе Anthropic отстаёт от релиза, и надолго.** Маркетплейс
-закрепляет плагин на конкретном коммите, а не следит за релизами. Закрепление двигает ночной
-сводный прогон, обновляющий до 30 плагинов за раз при более чем 2 тыс. записей в каталоге, и
-обход алфавитный. Что стоит у вас, покажет `claude plugins list`. Нужна свежая версия
-сразу — ставьте копированием или из исходников.
+**Каталог сообщества Anthropic отстаёт и закрывается.** В `ru-text@claude-community` лежит версия 2.0.1, и
+обновлений там не будет. Что стоит у вас, покажет `claude plugins list`; переезд — в разделе
+[Claude Code](#claude-code).
 
 **`npx skills add talkstream/ru-text` ставит три навыка**, а не один: `ru-text`, `ru-check` и
 `ru-score`. В Claude Code последние два — слэш-команды, на остальных площадках отдельные
@@ -242,8 +271,8 @@ npx skillsbd add talkstream/ru-text/ru-text
 У разовой установки нет механизма обновления: агент поставил навык и забыл о нём. Раз в
 несколько месяцев стоит вернуться.
 
-Три новых канала обновляются иначе, и это стоит знать заранее. В claude.ai обновление —
-повторная загрузка архива поверх старого. В Claude API — новая версия через тот же
+Три новых канала обновляются иначе, и это стоит знать заранее. В claude.ai плагин из маркетплейса обновляется кнопкой **Check for updates** или сам, если включить
+**Sync automatically**, а загруженный архивом навык — повторной загрузкой архива. В Claude API — новая версия через тот же
 Skills API: версия там не дельта, а полный снимок. У Managed Agents, которым смонтирован
 репозиторий, обновление происходит само, но только при старте сессии: коммиты, пришедшие
 в середине, эта сессия не увидит.
@@ -277,8 +306,9 @@ npx skills add talkstream/ru-text -y -g     # он же, пользовател�
 codex plugin marketplace upgrade
 gemini extensions update ru-text
 openclaw skills update @talkstream/ru-text
-claude plugins marketplace update claude-community
-claude plugins update ru-text@claude-community
+claude plugins marketplace update ru-text
+claude plugins update ru-text@ru-text
+agy plugin install https://github.com/talkstream/ru-text
 ```
 
 Обновление идёт в ту же область, что и установка: если ставили с `-g`, обновляйте тоже с
