@@ -56,7 +56,7 @@ things and nothing else:
 1. The ru-text `SKILL.md` — its inline typography table and top stop-words. Skip if it is
    already in context.
 2. The «Neuroslop index» section of `addenda.md`: from the `## Neuroslop index` heading to
-   the next `##`. Not the rest of the file — the rest is ten times the size.
+   the next `##`. Not the four files `addenda.md` points to — they are ten times the size.
 3. Section «B. Каталог стоп-слов» of `info-style.md`: from its `## B.` heading to the next
    `##`. Not the rest of the file.
 
@@ -67,7 +67,7 @@ the codepoint, see «Spaces: only by codepoint» below); catalog stop-words incl
 
 Triage may **report** only what a single line decides: typography and confirmed catalog hits.
 **A neuroslop tell is never a triage finding.** Every AD rule carries carve-outs that live
-only in the full file, and «не X, а Y» with a real antecedent is ordinary prose — flagging it
+only in the rule's own file, and «не X, а Y» with a real antecedent is ordinary prose — flagging it
 from an index alone is the false positive this command would lose the most trust for. A tell
 seen in triage is an escalation trigger and nothing else.
 
@@ -90,6 +90,12 @@ exists to prevent. No search tool on this host → no triage: run the full check
      `100<NBSP>%`). Report it with the reason the rule gives: an ordinary
      space is a line break point and leaves `%` alone on the next line
    - Ellipsis, abbreviations, special characters
+
+   Typography has three modes: full, without non-breaking spaces, untouched. Full is the default; the
+   user's word or a line in the project's instructions picks another. Without non-breaking spaces — an
+   ordinary space is right wherever a rule asks for a non-breaking one: no finding, no «⍽», no line
+   under «Не проверено:». Every other typography finding stays, a missing space («5кг») included.
+   Untouched — skip this step and say so in one line.
 
    **Spaces: only by codepoint.** An ordinary space and U+00A0 look the same to you, and `Read`
    returns characters, not codepoints. If the text is a file and the host has `Grep`, searches do
@@ -128,12 +134,27 @@ exists to prevent. No search tool on this host → no triage: run the full check
    - Specificity and facts
    - Structure and clarity
 
-4. **Domain-specific** — load if text type is identifiable:
+4. **Grammar and punctuation** — read `editorial-punctuation.md` and `editorial-grammar.md` on every
+   full check, whatever the text is: a check that skipped them is not the full one. Then go through
+   the text for:
+   - spelling: no file lists it, and a misspelt word is a finding all the same
+   - commas: introductory words, clauses and stacked conjunctions, participial and gerund phrases,
+     homogeneous members; the colon and the dash between parts
+   - agreement (§D), government (§I), the doer of a gerund (§J), homophones (§K), capital letters
+     (§C), pleonasms (§E), parallel lists (§F)
+   - **numerals, one by one**: stop at every number, in words or in digits, and put it to §G.1
+     (narrative prose only) with its approximation exception, then to §G.2, §G.5 and §D.2. Digits
+     stay with a unit, `%` or a currency sign (2 с, 5 кг), in dates, versions, step numbers, tables
+     and interface strings. «Пришли триста клиентов» is a finding (300); «примерно сорок минут» is
+     not, and neither is «Триста клиентов пришли»: a sentence opens with words
+
+5. **Domain-specific** — load if text type is identifiable:
    - UI/interface text → `ux-writing.md`
    - Email/business → `business-writing.md`
-   - Needs grammar review → `editorial-punctuation.md` + `editorial-grammar.md`
 
-5. **Experience-based / neuroslop** — read `addenda.md`, then scan for the AI-generated-prose tells:
+6. **Experience-based / neuroslop** — read `addenda.md`: it is an index, and it names the file
+   that holds each rule. Go through the text against every row, then open **every file that has a
+   candidate**, a doubtful one included, and decide there. The tells:
    - Manufactured antithesis (AD-6) — «не X, а Y» / «не просто X, а Y» with no antecedent
    - Preemptive virtue qualifier (AD-7) — «без воды», «чётко, по делу»
    - Assistant-register meta-commentary (AD-8) — «Отличный вопрос!», «Надеюсь, это помогло»
@@ -164,7 +185,7 @@ exists to prevent. No search tool on this host → no triage: run the full check
    The list above is a prompt for the eye, not the rule set. Two of these — AD-14 and AD-15
    — are charged to the **document**, so ask them of the piece as a whole and not of any
    one sentence. Every rule has carve-outs that decide as many cases as the triggers do;
-   they are in `addenda.md`, and a finding raised without checking them is the false
+   they are in the rule's own file, and a finding raised without opening it is the false
    positive this command costs the most trust for.
 
 ## Output format
@@ -183,9 +204,14 @@ Where the mechanism ends, the contract does not: the rule is that this command r
 
 Returning the corrected text in the output rather than writing it keeps the command deterministic and free of side effects. Silently inserting NBSP into a source file is doubly harmful: a target that strips NBSP on import (e.g. Notion) shows the reader no change, and the same insertion breaks later exact-string tooling (grep/replace) on that file.
 
+Before returning, compare the corrected text with the source: every number, name, date, quotation,
+negation and degree of certainty («возможно», «не менее», «почти») is the same, unless a finding in
+the list changes it by its rule. Nothing is new either: no number, name or source the author did not
+give. Whatever else moved goes back.
+
 Return:
 1. Corrected text
-2. List of changes grouped by category (typography / style / grammar / domain), one row per finding.
+2. List of changes grouped by category (typography / style / grammar / domain), one row per finding: the quoted fragment, its replacement and the rule — for a misspelling the rule is «орфография».
    A charge against the whole document (AD-14, AD-15) is one row more: it never replaces the rows for
    the defects inside it
 3. Severity per change: critical / high / medium / low

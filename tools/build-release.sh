@@ -105,8 +105,8 @@ verify "$STAGE/ru-text-skill.zip" "ru-text"
 # path bug in the copy loop. But both sides read `git ls-files`, so a file dropped from the
 # INDEX moves both numbers together and the equality stays true — which is exactly what a
 # selftest case proved. The floor is the answer: the paid-MCP contract fixes references/ at
-# ten files (tools/frozen.sha256, files=10), and an asset with fewer is not this product.
-MIN_REFS=10
+# fourteen files (tools/frozen.sha256, files=14), and an asset with fewer is not this product.
+MIN_REFS=14
 want_refs=$(git ls-files skills/ru-text/references | wc -l | tr -d ' ')
 got_refs=$(find "$STAGE/all/ru-text/references" -name '*.md' | wc -l | tr -d ' ')
 [ "$want_refs" = "$got_refs" ] || fail "references/: $got_refs in the asset, $want_refs tracked"

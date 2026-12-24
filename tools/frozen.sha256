@@ -9,7 +9,7 @@
 # --print is the only supported regenerator: a hand-rolled one ate trailing newlines and
 # produced a hash that disagreed with the checker on identical bytes.
 #
-files=10
+files=14
 section_b_sha256=8492b363d79a30422a67ac5d520a52fe530acc5e7f1b888aac45f4e0be5473d3
 table_headers=8
 catalog_entries=92

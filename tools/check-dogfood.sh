@@ -433,9 +433,10 @@ PYN
 
 tells_report() { # $1 = verify | print
   python3 - "$1" <<'PYT'
-import bisect, io, re, subprocess, sys
+import bisect, glob, io, re, subprocess, sys
 
-ADDENDA = 'skills/ru-text/references/addenda.md'
+# The index and the four files of rules it points to (split in 3.0).
+ADDENDA = 'skills/ru-text/references/addenda*.md'
 EXCLUDES = 'Not a neuroslop tell'
 MODE = sys.argv[1]
 
@@ -495,10 +496,10 @@ def die(msg, detail=()):
         sys.stdout.write('        %s\n' % line)
     sys.exit(1)
 
-try:
-    text = io.open(ADDENDA, encoding='utf-8').read()
-except OSError:
+sources = sorted(glob.glob(ADDENDA))
+if not sources:
     die('%s is missing — the tell count cannot be read' % ADDENDA)
+text = '\n'.join(io.open(p, encoding='utf-8').read() for p in sources)
 
 # `\b` after the number, not a literal dot: `## AD-19 Uppercase` with the dot forgotten
 # used to be silently uncounted, which is a wrong PASS produced by a typo.
@@ -846,6 +847,57 @@ print("  ok    the three example requests agree in README.md, README.en.md, defa
 PYX
 }
 if examples_agree; then :; else fail=$((fail + 1)); fi
+
+# ── the addenda index and the size of a reference file ────────────────────────
+# Codex and Antigravity read a file up to 10,000 tokens or 800 lines and cut the rest in silence, so
+# a rule past the cut does not exist for them. Bytes stand in for tokens: over these files the o200k
+# tokenizer gave at most 0.244 tokens per byte (typography.md, 25.12.2026), so 40,000 bytes stay under.
+# The index names the file of every AD rule; a rule in another file, in two or in none is a rule the
+# check is sent past.
+references_fit() {
+  python3 - <<'PYZ'
+import glob, os, re, sys
+D = 'skills/ru-text/references/'
+bad = []
+for p in sorted(glob.glob(D + '*.md')):
+    raw = open(p, 'rb').read()
+    if len(raw) > 40000 or raw.count(b'\n') > 800:
+        bad.append('%s: %d bytes, %d lines — the limit is 40000 and 800' % (os.path.basename(p), len(raw), raw.count(b'\n')))
+index = open(D + 'addenda.md', encoding='utf-8').read()
+said = {}
+for rules, name in re.findall(r'(?m)^\| ((?:AD-\d+(?:, )?)+) \| `(addenda-[a-z]+\.md)` \|$', index):
+    for ad in rules.split(', '):
+        said.setdefault(ad, []).append(name)
+real = {}
+for p in sorted(glob.glob(D + 'addenda*.md')):
+    for ad in re.findall(r'(?m)^## (AD-\d+)\b', open(p, encoding='utf-8').read()):
+        real.setdefault(ad, []).append(os.path.basename(p))
+for ad in sorted(set(said) | set(real), key=lambda x: int(x[3:])):
+    if said.get(ad) != real.get(ad) or len(real.get(ad, [])) != 1:
+        bad.append('%s: the index sends to %s, the rule is in %s' % (ad, said.get(ad, 'nowhere'), real.get(ad, 'no file')))
+# A rule with a file but no sign is a rule the reader is never sent to; a heading with no body is a rule
+# in name only; a sign row that names a rule in brackets of another file would send past it.
+signs = set()
+for line in index.split('\n'):
+    cells = [c.strip() for c in line.strip().strip('|').split('|')]
+    if line.startswith('|') and len(cells) == 2 and not re.search(r'`addenda-', line):
+        signs.update(c for c in cells if re.fullmatch(r'AD-\d+', c))
+for ad in sorted(set(real) - signs, key=lambda x: int(x[3:])):
+    bad.append('%s: no sign of it in the tables of the index' % ad)
+for p in sorted(glob.glob(D + 'addenda-*.md')):
+    for part in re.split(r'(?m)^(?=## )', open(p, encoding='utf-8').read())[1:]:
+        ad = re.match(r'## (AD-\d+)\b', part)
+        if ad and ('**Problem:**' not in part or len(re.findall(r'(?m)^%s\.\d+' % re.escape(ad.group(1)), part)) == 0):
+            bad.append('%s: %s holds its heading and not its rules' % (ad.group(1), os.path.basename(p)))
+if bad or not real:
+    print('  FAIL  the reference files:')
+    for b in bad or ['no AD rule found']:
+        print('        ' + b)
+    sys.exit(1)
+print('  ok    every reference file fits 40000 bytes and 800 lines; the index leads to all %d AD rules' % len(real))
+PYZ
+}
+if references_fit; then :; else fail=$((fail + 1)); fi
 
 [ "$fail" -eq 0 ] && { echo "check-dogfood: PASS"; exit 0; }
 echo "check-dogfood: FAIL — $fail check(s)"

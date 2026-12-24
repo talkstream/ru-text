@@ -57,7 +57,8 @@ REF="$ROOT/skills/ru-text/references"
 INFO="$REF/info-style.md"
 GRAMMAR="$REF/editorial-grammar.md"
 ANTI="$REF/anti-patterns.md"
-ADDENDA="$REF/addenda.md"
+# Since 3.0 addenda.md is an index and the AD rules live in the addenda-*.md files beside it.
+addenda_all() { cat "$REF"/addenda.md "$REF"/addenda-*.md; }
 EXPECT="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)/frozen.sha256"
 
 fail=0
@@ -143,7 +144,7 @@ parse_passives() {
   passive_window | awk '!/^Passive\|Active$/'
 }
 
-# The trigger-phrase blocks of addenda.md: every PLURAL `**Trigger constructions:**` header, the
+# The trigger-phrase blocks of the AD rules (addenda*.md): every PLURAL `**Trigger constructions:**` header, the
 # `## AD-N.` heading it sits under, and the run of `- ` items right after it. The heading travels
 # with the block, so a block moved to another rule changes the checksum even when not one of its
 # bytes did. The SINGULAR header carries codepoint triggers and prose the service does not read,
@@ -154,15 +155,19 @@ parse_passives() {
 # A top-level heading that is not an AD rule ends the rule, exactly as the service reads it: a block
 # placed after, say, `## Sources` belongs to no rule and is not read there — so it is not in this
 # window either, and the counts below move the moment a heading lands between a rule and its block.
+#
+# Printed in the order of the rule numbers, not of the files: which file a rule lives in is not part
+# of the contract, and moving a rule must not move the checksum.
 section_triggers() {
-  awk '
+  addenda_all | awk '
     /^## / { head = "" }
-    /^## AD-[0-9]+\./ { head = $0 }
-    /^\*\*Trigger constructions:\*\*/ && head != "" { print head; print; inb = 1; items = 0; next }
+    /^## AD-[0-9]+\./ { head = $0; num = substr($2, 4) + 0; if (num > top) top = num }
+    /^\*\*Trigger constructions:\*\*/ && head != "" { out[num] = out[num] head "\n" $0 "\n"; inb = 1; items = 0; next }
     inb && /^$/ && !items { next }
-    inb && /^- / { print; items = 1; next }
+    inb && /^- / { out[num] = out[num] $0 "\n"; items = 1; next }
     inb { inb = 0 }
-  ' "$ADDENDA"
+    END { for (n = 1; n <= top; n++) printf "%s", out[n] }
+  '
 }
 
 # The list items of those blocks — the lines the service reads its phrases from.
@@ -216,7 +221,7 @@ if [ "$PRINT" -eq 1 ]; then
     [ "$ve" -eq 0 ] && echo "  the passive table parses to zero entries" >&2
     [ -z "$vp" ] && echo "  the probe row (Было принято решение|…) is not in the passive table" >&2
     [ -z "$st" ] && echo "  the trigger blocks produced no checksum" >&2
-    [ "$ti" -eq 0 ] && echo "  the trigger blocks of addenda.md hold zero items" >&2
+    [ "$ti" -eq 0 ] && echo "  the trigger blocks of the AD rules hold zero items" >&2
     [ -z "$tp" ] && echo "  the probe item («Отличный вопрос!» …) is not in the trigger blocks" >&2
     exit 1
   fi
@@ -235,7 +240,7 @@ if [ "$PRINT" -eq 1 ]; then
   printf 'passive_probe_row=%s\n' "$vp"
   printf 'section_triggers_sha256=%s\n' "$st"
   printf 'trigger_blocks=%s\n' "$(section_triggers | grep -c '^\*\*Trigger constructions:\*\*' | tr -d ' ')"
-  printf 'trigger_blocks_any=%s\n' "$(grep -c '^\*\*Trigger construction' "$ADDENDA" | tr -d ' ')"
+  printf 'trigger_blocks_any=%s\n' "$(addenda_all | grep -c '^\*\*Trigger construction' | tr -d ' ')"
   printf 'trigger_items=%s\n' "$ti"
   printf 'trigger_probe_item=%s\n' "$tp"
   exit 0
@@ -399,12 +404,12 @@ fi
 # count is taken from the window, so a block cut off from its rule by a stray heading moves it too.
 if want=$(expect trigger_blocks); then
   have=$(section_triggers | grep -c '^\*\*Trigger constructions:\*\*' | tr -d ' ')
-  if [ "$have" = "$want" ]; then ok "$have plural trigger blocks in addenda.md"; else bad "$have plural trigger blocks in addenda.md, expected $want"; fi
+  if [ "$have" = "$want" ]; then ok "$have plural trigger blocks in the AD rules"; else bad "$have plural trigger blocks in the AD rules, expected $want"; fi
 else
   fail=1
 fi
 if want=$(expect trigger_blocks_any); then
-  have=$(grep -c '^\*\*Trigger construction' "$ADDENDA" | tr -d ' ')
+  have=$(addenda_all | grep -c '^\*\*Trigger construction' | tr -d ' ')
   if [ "$have" = "$want" ]; then ok "$have trigger blocks of either number"; else bad "$have trigger blocks of either number, expected $want"; fi
 else
   fail=1

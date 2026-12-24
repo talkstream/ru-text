@@ -120,7 +120,7 @@ fi
 # ── 1. file count ─────────────────────────────────────────────────────────────
 d=$(fresh_copy)
 rm "$d/skills/ru-text/references/sources.md"
-expect_fail "a deleted reference file is caught" "references/ holds 9 .md files" "$d"
+expect_fail "a deleted reference file is caught" "references/ holds 13 .md files" "$d"
 
 # ── 2. §B byte identity ───────────────────────────────────────────────────────
 # A replacement reworded inside the frozen section. The paid MCP serves this string
@@ -229,43 +229,43 @@ else
   ok "--print refuses a passive table without its probe row"
 fi
 
-# ── 6d. the AD trigger blocks of addenda.md ───────────────────────────────────
-A=skills/ru-text/references/addenda.md
+# ── 6d. the AD trigger blocks (addenda-*.md) ───────────────────────────────────
+AR=skills/ru-text/references
 d=$(fresh_copy)
-perl -i -pe 's{^- «различные факторы» / «ряд факторов»}{- «различные факторы» / «ряд причин»}' "$d/$A"
+perl -i -pe 's{^- «различные факторы» / «ряд факторов»}{- «различные факторы» / «ряд причин»}' "$d/$AR/addenda-substance.md"
 expect_fail "a byte changed inside a trigger block is caught" "AD trigger blocks changed" "$d"
 
 # The heading travels with the block: renumbering a rule changes nothing inside its list, and
 # only the checksum over heading + block sees it.
 d=$(fresh_copy)
-perl -i -pe 's{^## AD-12\. }{## AD-19. }' "$d/$A"
+perl -i -pe 's{^## AD-12\. }{## AD-19. }' "$d/$AR/addenda-substance.md"
 expect_fail "a trigger block moved to another rule number is caught" "AD trigger blocks changed" "$d"
 
 d=$(fresh_copy)
-grep -v '^- «исследования показывают»' "$d/$A" > "$d/t" && mv "$d/t" "$d/$A"
+grep -v '^- «исследования показывают»' "$d/$AR/addenda-substance.md" > "$d/t" && mv "$d/t" "$d/$AR/addenda-substance.md"
 expect_fail "a deleted trigger item is caught" "61 items in the trigger blocks" "$d"
 
 # A singular header turned plural drags its prose quotes into the window — only the plural
 # count moves, the total stays 14.
 d=$(fresh_copy)
-perl -i -pe 's{^\*\*Trigger construction:\*\* `U\+002C`}{**Trigger constructions:** `U+002C`}' "$d/$A"
+perl -i -pe 's{^\*\*Trigger construction:\*\* `U\+002C`}{**Trigger constructions:** `U+002C`}' "$d/$AR/addenda-marks.md"
 expect_fail "a singular trigger header turned plural is caught" "13 plural trigger blocks" "$d"
 
 # The block is found by the heading of its rule (AD-4, AD-13), not by a line number: an
 # insertion above it must not break the test.
 # A new singular block — codepoint triggers the service does not read — moves only the total.
 d=$(fresh_copy)
-perl -i -pe 'if (/^## /) { $h = $_ } s{^(\*\*Trigger constructions:\*\*)$}{**Trigger construction:** a new codepoint trigger.\n\n$1} if $h =~ /^## AD-4\./' "$d/$A"
+perl -i -pe 'if (/^## /) { $h = $_ } s{^(\*\*Trigger constructions:\*\*)$}{**Trigger construction:** a new codepoint trigger.\n\n$1} if $h =~ /^## AD-4\./' "$d/$AR/addenda-constructions.md"
 expect_fail "a new singular trigger block is caught" "15 trigger blocks of either number" "$d"
 
 # A top-level heading dropped between a rule and its block cuts the block off: the service no
 # longer reads it, and neither does the window — checksum, block count and items all move.
 d=$(fresh_copy)
-perl -i -pe 'if (/^## /) { $h = $_ } s{^(\*\*Trigger constructions:\*\*)$}{## Sources\n\n$1} if $h =~ /^## AD-13\./' "$d/$A"
+perl -i -pe 'if (/^## /) { $h = $_ } s{^(\*\*Trigger constructions:\*\*)$}{## Sources\n\n$1} if $h =~ /^## AD-13\./' "$d/$AR/addenda-substance.md"
 expect_fail "a trigger block cut off from its rule by a heading is caught" "11 plural trigger blocks" "$d"
 
 d=$(fresh_copy)
-perl -i -pe 's{^- «Отличный вопрос!» / }{- «Отличный вопрос» / }' "$d/$A"
+perl -i -pe 's{^- «Отличный вопрос!» / }{- «Отличный вопрос» / }' "$d/$AR/addenda-voice.md"
 expect_fail "a reworded trigger probe item is caught" "trigger probe item is" "$d"
 
 d=$(fresh_copy)
@@ -273,7 +273,7 @@ grep -v '^trigger_items=' "$d/tools/frozen.sha256" > "$d/t" && mv "$d/t" "$d/too
 expect_fail "a missing trigger baseline key is caught" "trigger_items is not recorded" "$d"
 
 d=$(fresh_copy)
-grep -v '^- «Отличный вопрос!»' "$d/$A" > "$d/t" && mv "$d/t" "$d/$A"
+grep -v '^- «Отличный вопрос!»' "$d/$AR/addenda-voice.md" > "$d/t" && mv "$d/t" "$d/$AR/addenda-voice.md"
 if "$d/tools/check-frozen.sh" --print "$d" >/dev/null 2>&1; then
   bad "--print emitted a baseline from trigger blocks that lost their probe item"
 else
@@ -713,14 +713,14 @@ python3 - "$d/skills/ru-text/SKILL.md" <<'PY'
 import io, sys
 p = sys.argv[1]
 s = io.open(p, encoding='utf-8').read()
-old = '  Russian text quality, when the user asks. Triggers: '
+old = '  Russian text quality on request. Triggers: '
 # An anchor that no longer matches turns the corruption into a no-op, and the case then fails
 # with a misleading «PASSED on corrupted input» — it did, when 3.0 reworded the description.
 # Refuse instead, naming the anchor.
 assert s.count(old) == 1, 'fixture anchor not found: ' + old
 s = s.replace(old,
               '  Russian text quality for typography, info-style, editorial, UX writing and\n'
-              '  business correspondence, plus AI-text cleanup, when the user asks. Triggers: ')
+              '  business correspondence, plus AI-text cleanup, on request. Triggers: ')
 io.open(p, 'w', encoding='utf-8').write(s)
 PY
 expect_version "Russian phrases pushed past the head are caught" "past character" "$d"
@@ -731,7 +731,7 @@ python3 - "$d/skills/ru-text/SKILL.md" <<'PY'
 import io, sys
 p = sys.argv[1]
 s = io.open(p, encoding='utf-8').read()
-old = 'причеши, ru-text.'
+old = 'скилл ru-text.'
 assert s.count(old) == 1, 'fixture anchor not found: ' + old
 s = s.replace(old, old + ' ' + ('padding words to overflow the budget ' * 3))
 io.open(p, 'w', encoding='utf-8').write(s)
@@ -981,7 +981,7 @@ expect_dogfood "the corpus growing past its claims is caught" "and these do not"
 # contradiction. Three mutations: the corpus moving, one claim left behind, and a statement
 # nobody registered.
 d=$(fresh_copy)
-python3 - "$d/skills/ru-text/references/addenda.md" <<'PYEOF'
+python3 - "$d/skills/ru-text/references/addenda-marks.md" <<'PYEOF'
 import io, sys
 p = sys.argv[1]
 s = io.open(p, encoding='utf-8').read()
@@ -1240,6 +1240,35 @@ expect_dogfood "an unregistered count in a top-level file outside the skip list 
 d=$(fresh_copy)
 printf '\n# seventeen tells are described here\n' >> "$d/skills/ru-text/agents/openai.yaml"
 expect_dogfood "an unregistered count in a YAML file is caught" "no claim is registered" "$d"
+
+# The index and the size of a reference file (3.0).
+d=$(fresh_copy)
+perl -i -pe 's{^\| AD-7, AD-8, }{| AD-8, }' "$d/skills/ru-text/references/addenda.md"
+expect_dogfood "a rule the index does not lead to is caught" "AD-7: the index sends to nowhere" "$d"
+
+d=$(fresh_copy)
+perl -i -pe 's{^\| AD-7, AD-8, }{| AD-7, AD-12, AD-8, }' "$d/skills/ru-text/references/addenda.md"
+expect_dogfood "a rule the index leads to twice is caught" "AD-12: the index sends to" "$d"
+
+d=$(fresh_copy)
+grep -v '| AD-3 |$' "$d/skills/ru-text/references/addenda.md" > "$d/t" && mv "$d/t" "$d/skills/ru-text/references/addenda.md"
+expect_dogfood "a rule with no sign in the index is caught" "AD-3: no sign of it" "$d"
+
+d=$(fresh_copy)
+grep -v 'AD-13 |' "$d/skills/ru-text/references/addenda.md" | grep -v '^| AD-13 |' > "$d/t" && mv "$d/t" "$d/skills/ru-text/references/addenda.md"
+expect_dogfood "a rule that lost both its signs is caught" "AD-13: no sign of it" "$d"
+
+d=$(fresh_copy)
+awk '/^## AD-3\./ { print; skip = 1; next } /^## / { skip = 0 } !skip { print }' "$d/skills/ru-text/references/addenda-substance.md" > "$d/t" && mv "$d/t" "$d/skills/ru-text/references/addenda-substance.md"
+expect_dogfood "a rule reduced to its heading is caught" "AD-3: addenda-substance.md holds its heading" "$d"
+
+d=$(fresh_copy)
+awk 'BEGIN { for (i = 0; i < 801; i++) print "" }' >> "$d/skills/ru-text/references/anti-patterns.md"
+expect_dogfood "a reference file past 800 lines is caught" "the limit is 40000 and 800" "$d"
+
+d=$(fresh_copy)
+awk 'BEGIN { for (i = 0; i < 700; i++) print "Строка, которая нужна только для объёма файла в этом случае." }' >> "$d/skills/ru-text/references/anti-patterns.md"
+expect_dogfood "a reference file past 40000 bytes is caught" "the limit is 40000 and 800" "$d"
 
 # Past twenty the checker refuses instead of demanding «двадцать один признаков», which is
 # ungrammatical — in the repository whose subject is grammar.

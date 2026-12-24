@@ -159,7 +159,7 @@ tools/extract-atoms.sh skills/ru-text | wc -l
 
 I used to type that number in by hand. It drifted apart across nine files, and in the note recording the fix I got even the number of files wrong. Now a script prints it.
 
-The corpus sits in 10 reference files, and they load on demand. Open any of them and count the rules yourself.
+The corpus sits in 14 reference files, and they load on demand. Open any of them and count the rules yourself.
 
 - [`typography.md`](skills/ru-text/references/typography.md) — quotes, dashes, non-breaking spaces, digit grouping, abbreviations
 - [`info-style.md`](skills/ru-text/references/info-style.md) — the catalogue of 92 stop-words, text structure, facts instead of judgements

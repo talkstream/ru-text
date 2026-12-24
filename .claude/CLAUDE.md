@@ -25,7 +25,7 @@ openclaw.plugin.json            → OpenClaw native plugin manifest
 gemini-extension.json           → Gemini CLI extension metadata
 (No new manifests needed — GitHub Copilot, Windsurf, Cline, JetBrains Junie, and Continue.dev read standard SKILL.md natively)
 skills/ru-text/SKILL.md         → typography + routing table, invoked when the user asks (since 3.0; ≤650 words, gated, cross-platform)
-skills/ru-text/references/      → 8 domain files + addenda + sources (loaded on demand)
+skills/ru-text/references/      → 8 domain files + addenda.md (the index of AD rules) + 4 addenda-*.md (the rules) + sources (loaded on demand)
 skills/ru-text/agents/openai.yaml → Codex skill metadata (Claude ignores)
 skills/ru-text/agents/gemini.yaml → Gemini skill metadata (Claude ignores)
 skills/ru-check/SKILL.md        → /ru-text:ru-check full-corpus check on explicit words («прогони ru-text», «полная вычитка»; fork context, read-only; moved from commands/ in a2d26d1)
@@ -140,7 +140,7 @@ outcomes do not.
 skill and without it» comparison and the full run of the open golden set, failures included (plan 2.12 → 3.0 → 3.1, step 3.8).
 
 ### Content
-- New rules from experience → `addenda.md` (AD-1, AD-2, …), NOT domain files
+- New rules from experience → the `addenda-*.md` file that fits (AD-1, AD-2, …), NOT domain files, plus a row in the index `addenda.md`; a reference file stays under 40,000 bytes and 800 lines (`tools/check-dogfood.sh`)
 - Reference files >100 lines must have Table of Contents
 - SKILL.md description: 250 chars is OUR style budget (`tools/check-version.sh`), not a platform limit — Claude Code truncates the listing at 1,536, upload/API/standard allow 1,024 (09.10.2026; `~/.claude/runbooks/plugin-marketplaces.md` §3.3, §7)
 - Plugin must follow its own typography rules (dogfooding)

@@ -10,7 +10,7 @@ Found a wrong rule, a missing pattern, or a plugin bug? [Open an issue](https://
 
 ### Suggest rules
 
-New rules go to `skills/ru-text/references/addenda.md` (AD-1, AD-2, ...), not to domain reference files. Include:
+New rules go to one of the `skills/ru-text/references/addenda-*.md` files (AD-1, AD-2, ...), not to domain reference files; the index `addenda.md` says which rules live where. Include:
 - The rule itself (wrong/correct pair)
 - Which domain it belongs to
 - A published source if applicable
