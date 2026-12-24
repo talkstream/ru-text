@@ -464,6 +464,8 @@ J.1.4 (carve-out — the forms that became prepositions), and only where they re
 «Судя по отчёту», «исходя из данных», «несмотря на возражения», «начиная с понедельника»,
 «включая расходы» — the test is whether the word can be dropped without loss: «приступить
 начиная с понедельника» → «приступить с понедельника», so «начиная» is a preposition here.
+Droppable is a test of the part of speech here, not a charge: «начиная с» marks a start that goes on,
+and it is not a pleonasm of §E.
 Where the verbal meaning is alive it is a gerund again and J.1.1 applies: «Включая новые
 расходы в смету, бухгалтер пересчитал бюджет» — somebody is doing the including.
 
@@ -498,6 +500,13 @@ are correct somewhere, which is why a spellchecker passes them and a reader trip
 
 K.2. Correct rows are listed alongside wrong ones on purpose. A checker that has only seen
 the error learns to flag the pair on sight.
+
+K.3 (carve-out — the text does not decide). «Так же» is «таким же образом» or «столь же» («сервис так же
+важен»), and it is always two words before «как» in a comparison; «также» is «и», «тоже», «кроме того».
+That «таким же образом» can be put in proves nothing: it fits almost any verb. Ask what the text compares.
+A manner or a degree is named nearby → «так же». One more actor, item or fact is added and nothing is
+compared → «также», and «так же» there is a finding: «Мы продаём окна. Мы так же делаем ремонт». Only where
+the text shows neither does the author's spelling stand, and it is not a finding.
 
 ## Sources
 See [sources.md](sources.md)

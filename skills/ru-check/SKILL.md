@@ -57,8 +57,8 @@ things and nothing else:
    already in context.
 2. The «Neuroslop index» section of `addenda.md`: from the `## Neuroslop index` heading to
    the next `##`. Not the four files `addenda.md` points to — they are ten times the size.
-3. Section «B. Каталог стоп-слов» of `info-style.md`: from its `## B.` heading to the next
-   `##`. Not the rest of the file.
+3. Section «B. Каталог стоп-слов» of `info-style.md`: from its `## B.` heading to
+   `## C.`, so that B.2 comes with it. Not the rest of the file.
 
 Then check the text: typography mechanically (straight quotes, a hyphen doing a dash's work,
 `...` for an ellipsis, a space between a number and `%`, an ordinary space after в, к, с, о, у, и, а, я — only when a tool showed
@@ -125,13 +125,18 @@ exists to prevent. No search tool on this host → no triage: run the full check
 
 2. **Anti-patterns** — read `anti-patterns.md`, then hold every sentence against each of its tables:
    bureaucratic language and nominalization, vague adjectives, passive voice, sentence bloat, false
-   intensifiers, tautology and pleonasm, the overly formal
+   intensifiers, tautology and pleonasm, anglicisms by their third column, the archaic, the overly formal
 
 3. **Writing quality** — read `info-style.md`, then go through the text twice:
-   - by sentence: every entry of the §B catalogue in any form of the word, with the carve-out of §B.2;
-     every evaluation, promise or price word with no fact or number behind it (§E)
+   - by sentence: every entry of the §B catalogue, with the carve-outs B.1 and B.2. Where the entry gives
+     a word, put it in and reread: it is not a finding only when the sentence breaks or says something
+     else, and a shade lost with the officialese is not «something else». Where the entry gives an
+     instruction («указать», «описать», «уточнить»), the word is a finding when the text does not already
+     answer it, and the replacement column says what the author has to supply
+   - by claim, in a published or business text: every evaluation or price word with no fact or number
+     behind it (§A.4, §E.13). In live speech (§F, the marks B.2 asks for) none of these
    - by part: does the lead say the main thing, does each paragraph give the reader a fact or an
-     action (§A), does each heading state its point, does the conclusion add anything (§D)
+     action (§A), does each heading state its point, does the conclusion add anything (§A.2, §A.5)
 
 4. **Grammar and punctuation** — read `editorial-punctuation.md` and `editorial-grammar.md` on every
    full check, whatever the text is: a check that skipped them is not the full one. Then go through
@@ -189,8 +194,8 @@ exists to prevent. No search tool on this host → no triage: run the full check
    they are in the rule's own file, and a finding raised without opening it is the false
    positive this command costs the most trust for.
 
-The steps do not compete. A finding of one step stands whatever the others found, and a charge against
-the whole document takes nothing away: with AD-14 or AD-15 on the list, go through steps 2 and 3 once
+The steps do not compete. A finding of one step stands whatever the others found, except
+where a rule's own single-count clause gives the fragment to another rule; and a charge against the whole document takes nothing away: with AD-14 or AD-15 on the list, go through steps 2 and 3 once
 more and give what they find its own rows.
 
 ## Output format
@@ -217,6 +222,10 @@ give. Whatever else moved goes back.
 Return:
 1. Corrected text
 2. List of changes grouped by category (typography / style / grammar / domain), one row per finding: the quoted fragment, its replacement and the rule — for a misspelling the rule is «орфография».
+   Neighbours are not folded together: a sentence with three defects is three rows, and two different
+   defects in one phrase are two. One defect named by two rules or two files is one row: where a rule
+   says «charge once» or «never both» (the AD rules, `editorial-grammar.md` §H.2), it decides which rule
+   takes it
    A charge against the whole document (AD-14, AD-15) is one row more: it never replaces the rows for
    the defects inside it
 3. Severity per change: critical / high / medium / low
