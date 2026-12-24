@@ -105,29 +105,39 @@ Inside a Claude Code session, one command at a time:
 /plugin install ru-text@ru-text
 ```
 
+The marketplace is this very repository, so it always holds the latest version. Your copy does not update by
+itself until you turn auto-update on: `/plugin` → **Marketplaces** → ru-text. The manual commands are under
+[Updating](#updating).
+
+**Installed it earlier as `ru-text@claude-community`?** That catalogue still serves 2.0.1, and Anthropic has
+declared it deprecated: "It will be archived and then deleted"
+([its README](https://github.com/anthropics/claude-plugins-community)). Three commands move you over:
+
+```bash
+claude plugin uninstall ru-text@claude-community
+claude plugin marketplace add talkstream/ru-text
+claude plugin install ru-text@ru-text
+```
+
+We ran both the install and the move on 24 December 2026 with Claude Code 2.1.358.
+
 In a terminal the same commands read `claude plugin marketplace add talkstream/ru-text`, then
 `claude plugin install ru-text@ru-text`. In the Claude Desktop app, plugins install through the
 interface: the **+** button next to the prompt box → **Plugins** → **Add plugin**, where the
 `talkstream/ru-text` marketplace can be added as well. One install serves the CLI, the app (local
 and SSH sessions), VS Code and JetBrains.
 
-The ru-text marketplace serves the current version from the repository. The plugin is in Anthropic's
-community catalogue too (`/plugin marketplace add anthropics/claude-plugins-community`, then
-`/plugin install ru-text@claude-community`), but the catalogue pins a version and lags: on 9 December
-2026 it served 2.0.1 (a snapshot of 1 August).
-
 **Model.** In Claude Code the full check `/ru-text:ru-check` runs on the latest Sonnet
-(currently 5.5) at `effort` level `medium`: the command's `SKILL.md` says so (the `model` and
+at `effort` level `medium`: the command's `SKILL.md` says so (the `model` and
 `effort` fields), so there is no model to pick by hand. If Sonnet is not available to you,
 switch to the latest Opus: `/model opus`.
 
 ### Codex and ChatGPT
 
-They share plugins: "Plugins are available with ChatGPT Work on the web and with ChatGPT Work
-or Codex in the ChatGPT desktop app. Codex CLI also has a plugin browser"
+They share plugins: "Plugins are available in ChatGPT on the web, desktop, and mobile, and in Codex in the
+ChatGPT desktop app. Codex CLI also has a plugin browser"
 ([learn.chatgpt.com/docs/plugins](https://learn.chatgpt.com/docs/plugins)). On ChatGPT web and
-in the ChatGPT desktop app, plugins install from the interface: the **Work** switcher →
-**Plugins**. The shortcut is the
+in the ChatGPT desktop app, plugins install from the interface, on the **Plugins** tab. The shortcut is the
 [ru-text card in the ChatGPT directory](https://chatgpt.com/plugins/plugins_6a6b66a0142c81918659256b4a12adba):
 open it and press the plus button. What follows is about Codex CLI.
 
@@ -141,11 +151,27 @@ codex plugin add ru-text@awesome-codex-plugins
 The plugin browser works too: `/plugins` in a session, find ru-text, install. Either way,
 **start a new session**: a plugin's bundled skills are loaded at session start.
 
-Codex ships with the `claude-plugins-official` marketplace already configured, which
-`codex plugin marketplace list` shows. ru-text is not in it yet: it is listed in Anthropic's
-community catalogue, not the official one.
+**In Codex CLI call the skill by name.** Installed as a plugin: `$ru-text:ru-text вычитай этот текст`, the full
+check is `$ru-text:ru-check`. Copied into `~/.agents/skills`: `$ru-text`. Since 0.176.0 Codex CLI shows the
+model only the names and locations of skills, without descriptions
+([documentation](https://learn.chatgpt.com/docs/build-skills)), so the word «вычитай» alone may not select
+it. ChatGPT does not need this.
 
-### Gemini CLI
+Codex ships with the `claude-plugins-official` marketplace already configured, which
+`codex plugin marketplace list` shows. ru-text is not in it.
+
+### Google Antigravity and Gemini CLI
+
+```bash
+agy plugin install https://github.com/talkstream/ru-text
+```
+
+Antigravity CLI installs the plugin straight from the repository, all three skills at once; running the same
+command again updates the installed copy. Checked on 24 December 2026 with version 1.5.31.
+
+Since 18 June 2026 Gemini CLI no longer serves personal accounts: free, AI Pro and Ultra
+([Google's announcement](https://developers.googleblog.com/en/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)).
+If yours works under a company licence or a paid API key, the command is unchanged:
 
 ```bash
 gemini extensions install https://github.com/talkstream/ru-text
@@ -175,28 +201,29 @@ and ask Claude Code to read and edit pages.
 
 ### claude.ai, the Claude app and the Claude API
 
-These take the skill as an archive, and the archive is already built: `ru-text-skill.zip`
-from the [latest release](https://github.com/talkstream/ru-text/releases/latest). It holds a
-single top-level folder, `ru-text/` — the shape both surfaces require — and 284 KB unpacked against their 30 MB ceiling, which is measured unpacked too.
+**claude.ai and the app: the whole plugin, no archive.** Open the
+[plugins page](https://claude.ai/customize/plugins) → **Add** → **Add marketplace** → enter
+`talkstream/ru-text`, then add ru-text from the list. The plugin works in chat on the web, in the desktop app
+and on the phone ([documentation](https://claude.com/docs/plugins/overview)). On Team and Enterprise plans the
+owner decides whether members may add marketplaces of their own.
 
-**claude.ai and the app.** Customize → Skills → «+ Create skill» → «Upload a skill»
-([claude.ai/customize/skills](https://claude.ai/customize/skills); [help article](https://support.claude.com/en/articles/12512180-use-skills-in-claude)). It needs a paid plan
-(Pro, Max, Team or Enterprise) with code execution enabled. The skill is yours alone: it is
-not shared with a team and admins cannot manage it centrally.
+**One skill as an archive.** The archive is already built: `ru-text-skill.zip` from the [latest
+release](https://github.com/talkstream/ru-text/releases/latest). On the same plugins page: **Add** → **Upload skill**, or **Upload plugin** if the menu has no such item; if your sidebar still shows **Customize**: **Customize** → **Skills** → **+** → **Create skill** →
+**Upload a skill**. Skills are available on every plan, Free included, but code execution has to be enabled
+([help article](https://support.claude.com/en/articles/12512180-use-skills-in-claude)). The archive holds a
+single top-level folder, `ru-text/` — the shape both claude.ai and the API require — and 284 KB unpacked
+against a 30 MB ceiling.
 
 **The Claude API.** The same archive goes to `POST /v1/skills` with the `skills-2025-10-02`
 beta header; the skill then joins a request through `container.skills` alongside the code
 execution tool, which needs a second header of its own, `code-execution-2025-08-25`
 ([documentation](https://platform.claude.com/docs/en/build-with-claude/skills-guide)). The store is private to your workspace — there is no public catalogue.
 
-⚠ We checked the archive shape against the documentation but have uploaded to neither
-claude.ai nor the API: «a single top-level entry» comes from their text, not from our own
-run.
+⚠ We checked both claude.ai routes and the archive shape against the documentation, but have not yet installed
+there or uploaded to the API ourselves.
 
-⚠ Only the main `ru-text` skill goes there. `ru-check` and `ru-score` do not pass and are
-not needed: their slash invocation, forked context and tool restrictions are Claude Code
-mechanics that these surfaces do not have. Frontmatter there accepts exactly six fields, and
-those two commands carry fields outside that list.
+⚠ Only the main `ru-text` skill goes there as an archive: frontmatter there accepts exactly six fields, and
+`ru-check` and `ru-score` carry others. If you need them too, install the whole plugin: in chat, skills are picked with `/`.
 
 ### Managed Agents
 
@@ -233,10 +260,9 @@ finds nothing: we walked the whole catalogue and ru-text is not in it. Install b
 over. Declare the plugin under `enabledPlugins` in the repository's `.claude/settings.json`,
 and it is installed at session start. WSL sessions have no plugins at all.
 
-**The Anthropic community-catalogue pin trails the release, by months.** The catalogue pins the
-plugin to a specific commit, and the automatic re-pinning is switched off at present: on 9 December
-2026 it served 2.0.1 (a snapshot of 1 August). `claude plugin list` shows what you have. If you need the current
-version, install from the ru-text marketplace above or by copying.
+**Anthropic's community catalogue trails and is closing.** `ru-text@claude-community` serves 2.0.1 and will
+not be updated. `claude plugin list` shows what you have; the move is described under
+[Claude Code](#claude-code).
 
 **`npx skills add talkstream/ru-text` installs three skills**, not one: `ru-text`, `ru-check`
 and `ru-score`. In Claude Code the latter two are slash commands; elsewhere they are
@@ -251,7 +277,8 @@ A one-shot install has no update mechanism: the agent installed the skill and fo
 it. Come back every few months.
 
 Three of the newer channels update differently, and it is worth knowing in advance. On
-claude.ai an update is re-uploading the archive over the old one. On the Claude API it is a
+claude.ai a plugin from a marketplace is updated with **Check for updates**, or by itself if you turn on
+**Sync automatically**; a skill uploaded as an archive is updated by uploading the archive again. On the Claude API it is a
 new version through the same Skills API — and a version there is a complete snapshot, not a
 delta. For Managed Agents with a mounted repository the update happens on its own, but only
 when a session starts: commits pushed mid-session are not picked up by that session.
@@ -284,6 +311,7 @@ find ~ -name SKILL.md -path '*ru-text*' -not -path '*/node_modules/*' 2>/dev/nul
 npx skills add talkstream/ru-text -y        # skills CLI, project scope; installs three skills
 npx skills add talkstream/ru-text -y -g     # the same, user scope
 codex plugin marketplace upgrade            # Codex CLI
+agy plugin install https://github.com/talkstream/ru-text  # Google Antigravity
 gemini extensions update ru-text            # Gemini CLI
 openclaw skills update @talkstream/ru-text  # OpenClaw
 claude plugin marketplace update ru-text    # Claude Code, marketplace

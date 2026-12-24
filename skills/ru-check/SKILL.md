@@ -61,8 +61,8 @@ things and nothing else:
    `##`. Not the rest of the file.
 
 Then check the text: typography mechanically (straight quotes, a hyphen doing a dash's work,
-`...` for an ellipsis, a space between a number and `%`, an ordinary space after в, к, с, о, у, и, а, я — only when the codepoint was
-shown, see «Spaces: only by codepoint» below); catalog stop-words including inflected forms, judging every candidate line yourself
+`...` for an ellipsis, a space between a number and `%`, an ordinary space after в, к, с, о, у, и, а, я — only when a tool showed
+the codepoint, see «Spaces: only by codepoint» below); catalog stop-words including inflected forms, judging every candidate line yourself
 («данные» the noun is not «данный» the stop-word); index tells by eye.
 
 Triage may **report** only what a single line decides: typography and confirmed catalog hits.
@@ -91,35 +91,31 @@ exists to prevent. No search tool on this host → no triage: run the full check
      space is a line break point and leaves `%` alone on the next line
    - Ellipsis, abbreviations, special characters
 
-   **Spaces: only by codepoint.** An ordinary space and U+00A0 look the same to you. Only a tool
-   that shows the codepoint of that very space counts. None of this command's tools does: `Read`
-   returns characters, not codepoints (`Grep` and `Glob`, also listed in `allowed-tools`, are not
-   available in Claude Code 2.1.337, checked 07.12.2026), and this command does not use `Bash`. On such a host a
-   space judged «by eye» is a guess, and on text that already carries NBSP the guess reports it
-   missing exactly where it stands. So a space already in the source text (R16, R30, R36, R44 and
-   any other rule that asks for a non-breaking space) goes into the findings only when a tool
-   has shown you its codepoint. Otherwise it is **not a finding**: put it under a line that
-   reads exactly «Не проверено:», one place per line with the rule that would apply. List every
-   place where a rule asks for a non-breaking space — after each one-letter word, between a
-   number and its unit, before each dash — not a sample: a place missing from both the findings
-   and this list is a lost finding. Never fill the list with guesses about what the text
-   «probably» contains. What needs no codepoint stays
-   a finding: straight quotes, a hyphen doing a dash's work, `...`, a missing space (`100%`
-   aside, R37), digits glued to a unit.
+   **Spaces: only by codepoint.** An ordinary space and U+00A0 look the same to you, and `Read`
+   returns characters, not codepoints. If the text is a file and the host has `Grep`, searches do
+   show them: `\x{00A0}` finds the non-breaking spaces, `\b[вксоуиаяВКСОУИАЯ]\x20` and `\x20—` find
+   the ordinary ones. Otherwise nothing here does. A space judged «by eye» is a guess, and on text
+   that already carries U+00A0 the guess reports it missing exactly where it stands. So a space
+   already in the source text (R16, R30, R36, R44 and any other rule that asks for a non-breaking
+   space) is a finding only when a tool has shown its codepoint — and then **one finding per rule**,
+   with the count and the fragments, never one per place. Otherwise it goes under «Не проверено:»,
+   **one line per rule** (R16 and R44 share one): the rule, how many places it concerns, and every
+   fragment on that same line, separated by « · »: «R30, пробел после однобуквенных слов — 3 места:
+   „в начале“ · „с клиентом“ · „и срок“». Never one line per place: on an article that is a hundred
+   lines. **Only spaces are folded this way.** Every other finding keeps its own row, however many
+   there are and whatever else is wrong with the text. Never say what the text «probably» contains.
+   What needs no codepoint stays a finding: straight quotes, a hyphen doing a dash's work, `...`,
+   digits glued to a unit, a space before `%` (R37).
 
-   **A space your own correction introduces is marked, not written.** Your reply may not carry
-   U+00A0: a model may output an ordinary space instead (seen on 07.12.2026 in
-   Claude Code 2.1.337; where it is lost is unverified), so you cannot
-   promise a no-break space in the corrected text or the table. Where your own correction introduces
-   one, put «⍽» (U+237D) in its place in the table of changes only: «офисов⍽— в», «№⍽5»,
-   «1⍽500⍽000». In the corrected text write an ordinary space there, so the text can be pasted as
-   is; the table tells the author where to set U+00A0. A space already in the source is not marked: you cannot see whether it is
-   ordinary or no-break, so it goes to «Не проверено:». This covers the space
-   before a dash that replaces a hyphen (R16 with R15), the space after `№` that replaces `No.`
-   (R86 with R85), and the spaces inside a number you reformat (digit groups, R32 and R34). Say once,
-   plainly, under the table that «⍽» stands for U+00A0, that the corrected text carries an
-   ordinary space there because the reply may not carry the character, and that the author sets it. Never state that a space you printed is non-breaking: the
-   marker is the whole claim. The codepoint limit above still holds for spaces already in the source.
+   **Never claim a non-breaking space you printed.** The model may output an ordinary space where it
+   meant U+00A0, so neither the corrected text nor a remark about it can promise one: no «вставлен
+   неразрывный пробел», no «на глаз не отличается». Where your own correction calls for one — for
+   example before a dash that replaces a hyphen, inside digit groups, after `№`, before a unit, in
+   «т.⍽д.» — write an ordinary space in the corrected text and put «⍽» (U+237D) in its place in the
+   list of changes only: «офисов⍽— в», «№⍽5», «1⍽500⍽000». Say once, under the list, that «⍽» marks
+   the places where the author sets U+00A0. No «⍽» in the list — no such remark. If anything went
+   under «Не проверено:», add there once that the corrected text may not preserve a U+00A0 the
+   source already had.
 
 2. **Anti-patterns** — read `anti-patterns.md`, then scan for:
    - Bureaucratic language and nominalization
@@ -189,8 +185,9 @@ Returning the corrected text in the output rather than writing it keeps the comm
 
 Return:
 1. Corrected text
-2. List of changes grouped by category (typography / style / grammar / domain)
+2. List of changes grouped by category (typography / style / grammar / domain), one row per finding.
+   A charge against the whole document (AD-14, AD-15) is one row more: it never replaces the rows for
+   the defects inside it
 3. Severity per change: critical / high / medium / low
-4. «Не проверено:» — one line with exactly these words, then spaces already in the source text
-   whose codepoint no tool showed (see «Spaces: only by codepoint»), one place per line: a
-   separate short list, not findings and not counted; leave it out when it is empty
+4. «Не проверено:» — exactly these words, then one line per rule with the count and the fragments
+   (see «Spaces: only by codepoint»). Not findings and not counted among them; leave it out when empty

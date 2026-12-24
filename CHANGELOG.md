@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.12.0] - 2026-12-24
+
+### Fixed
+
+- `ru-check`: the text told the model to judge spaces it cannot see and did not forbid claiming an inserted U+00A0. It now allows a finding about a space only from a codepoint a tool has shown, one finding per rule, forbids promising a non-breaking space, and sends unverifiable places to «Не проверено:», one line per rule with the count and every fragment, outside the findings. A space the correction itself calls for is marked «⍽» in the list of changes.
+- `ru-check`, output format: one row per finding, and a charge against the whole document (AD-14, AD-15) is one row more — it never replaces the rows for the defects inside it. The corpus already said so (AD-14.3, AD-15.6); the output format did not.
+- `ru-score` and `scoring.md`: a space that could not be read is not a deduction and goes to one line «Не проверено: …» under the table; a space before `%` or before a punctuation mark and a doubled space still count.
+- `ru-text`, quality checklist: a space whose codepoint is unseen is not to be reported as an error, and a non-breaking space is not to be claimed. The READMEs no longer promise non-breaking spaces in what the agent writes.
+- INSTALL (RU and EN), the READMEs and `notion/README.md` pointed Claude Code users at `anthropics/claude-plugins-community`, which Anthropic has declared deprecated and which serves 2.0.1. They now use this repository's own marketplace, with three commands to move over.
+
+### Changed
+
+- INSTALL: Codex CLI calls the skill by name (`$ru-text:ru-text` when installed as a plugin, `$ru-text` when copied), because since 0.176.0 it shows the model skill names without descriptions; Google Antigravity installs the plugin with `agy plugin install`; Gemini CLI is described as what it is since 18 June 2026 — closed to personal accounts; claude.ai takes the whole plugin through «Add marketplace», updates it from there, and skills are available on the Free plan too; Claude Code does not update a third-party marketplace by itself, and INSTALL says how to turn that on.
+- INSTALL no longer names the current Sonnet version: the command follows the latest one.
+- `SKILL.md` of `ru-text`: a few phrases shortened for the word budget, no rule changed.
+
 ## [2.11.0] - 2026-12-06 — Claude directory build, branch `directory`
 
 This version is not on main. It lives on the `directory` branch (commit `0bf2255`) and is the build

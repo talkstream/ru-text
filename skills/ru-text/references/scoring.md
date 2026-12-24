@@ -196,6 +196,8 @@ disagree.
 | Структура | X.X | [1–3 specific issues] |
 | Точность для читателя | X.X | [1–3 specific issues] |
 
+[«Не проверено: …» — one line, if any space could not be read]
+
 **Формула:** T×0.15 + Ч×0.25 + Г×0.20 + С×0.20 + Ц×0.20 = X.X
 [Non-compensatory cap note, if triggered]
 [Label floor note, if triggered: «Ярлык ограничен до «Средний»: AD-14» / «: AD-15»]

@@ -53,7 +53,7 @@ In ChatGPT you do not need that sentence — there is a card in the plugin direc
 
 Open it and press the plus button. The skill then works in ChatGPT — in the browser, in the desktop app and on the phone. Codex runs it inside that same desktop app; in Codex CLI it is the sentence above that installs it.
 
-The agent picks skills up when a session starts, so start a new one. Then try it on real text: give the agent a paragraph and ask it to "вычитай" ("proofread this"). What comes back is a corrected version and a list of edits. No list — the agent did not load the skill; see [INSTALL.en.md](INSTALL.en.md).
+The agent picks skills up when a session starts, so start a new one. Then try it on real text: give the agent a paragraph and ask it to "вычитай" ("proofread this"; in Codex CLI, with the [skill's name](INSTALL.en.md#codex-and-chatgpt)). What comes back is a corrected version and a list of edits. No list — the agent did not load the skill; see [INSTALL.en.md](INSTALL.en.md).
 
 ## What a day with it looks like
 
@@ -72,7 +72,7 @@ Along with the score, the rubric prints what it did not measure: factual accurac
 
 The two top labels, "Эталонный" ("Benchmark") and "Хороший" ("Good"), do not go to a document that stayed a chat transcript or was written for a search engine: such a text can be clean in every phrase and useless as a whole.
 
-In Claude Code these moves have commands: `/ru-text:ru-check` for the analysis with a rule behind each finding, `/ru-text:ru-score` for the number. On the other platforms, words are enough. In the full build the `/ru-text:ru-check` command runs on the latest Sonnet (the Claude directory build does not pin a model); if Sonnet is not available to you, switch to the latest Opus (`/model opus`) — details in [INSTALL.en.md](INSTALL.en.md#claude-code).
+In Claude Code these moves have commands: `/ru-text:ru-check` for the analysis with a rule behind each finding, `/ru-text:ru-score` for the number. On the other platforms, words are enough; in Codex CLI you call the skill [by name](INSTALL.en.md#codex-and-chatgpt). In the full build the `/ru-text:ru-check` command runs on the latest Sonnet (the Claude directory build does not pin a model); if Sonnet is not available to you, switch to the latest Opus (`/model opus`) — details in [INSTALL.en.md](INSTALL.en.md#claude-code).
 
 **Three requests to start with.**
 
@@ -172,6 +172,12 @@ The corpus sits in 10 reference files, and they load on demand. Open any of them
 - [`scoring.md`](skills/ru-text/references/scoring.md) — the scoring rubric: dimensions, weights, lower bounds
 - [`sources.md`](skills/ru-text/references/sources.md) — sources and attribution
 
+## What's new in 2.12
+
+- **The full check is not allowed to judge non-breaking spaces it cannot see.** An ordinary space and a non-breaking one look the same, and the model cannot know which of them stands in the text or in its own reply. So `ru-check` is told not to call such places errors, not to promise that it inserted the character, and to gather them under «Не проверено» ("not verified"), one line per rule. `ru-score` is told not to take points off for them.
+- **Claude Code installs from this repository.** Anthropic's community catalogue is being closed and still serves 2.0.1; [INSTALL.en.md](INSTALL.en.md#claude-code) shows how to move.
+- **Instructions for Codex CLI, Antigravity and claude.ai are updated:** in Codex CLI you call the skill by name, `$ru-text:ru-text`; Antigravity installs the plugin with one command; in claude.ai the plugin is added without an archive.
+
 ## What's new in 2.10
 
 This release refreshes the README and gathers in one place the main points of versions 2.4–2.9.
@@ -190,7 +196,7 @@ The full list is in the [CHANGELOG](CHANGELOG.md).
 
 A one-shot install has no update mechanism: the agent installed the skill and forgot about it. There is one signal — the repository's releases: Watch → Custom → Releases. When a release notification arrives, ask your agent to update the skill. Re-running the copy command from the install is no use: it does not update but places the new version inside the old one. The commands for each platform are in [INSTALL.en.md](INSTALL.en.md#updating).
 
-In the Claude Code community marketplace, ru-text trails the current version by months. `claude plugin list` will show the version installed; if it is old, install the skill by copying: three commands in [INSTALL.en.md](INSTALL.en.md#the-shared-directory).
+Anthropic's community catalogue still serves 2.0.1 and is being closed. If `claude plugins list` shows `ru-text@claude-community`, move to this repository's own marketplace: three commands in [INSTALL.en.md](INSTALL.en.md#claude-code).
 
 ## Sources and credits
 

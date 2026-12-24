@@ -32,7 +32,7 @@
 
 ```bash
 claude plugin eval . --eval-dir tools/evals --ablation none --runs 2 \
-  --model claude-sonnet-5-5 --concurrency 3 --max-cost-usd 15 --no-publish --trust-plugin --keep-temp
+  --model claude-sonnet-5-6 --concurrency 3 --max-cost-usd 15 --no-publish --trust-plugin --keep-temp
 ```
 
 `--ablation none`: второе плечо без плагина здесь ничего не измеряет, вызов навыка без плагина
