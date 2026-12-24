@@ -33,7 +33,7 @@ Your AI agent is already putting your thoughts into Russian, and it shows: strai
 
 ru-text is a Russian proofreading skill for AI agents. It works inside the agent and, when you ask, fixes typography and bureaucratic register, and finds seventeen tells of machine-written text. For every edit it gives you the fragment and the rule behind it.
 
-Your style and tone it does not touch: living speech is not an error. Bureaucratese and stock phrases it does replace, and for every replacement it names the rule. And it will not rewrite your file until you ask it to.
+The rules tell it to leave living speech alone: in a personal blog, on social media and in a chat with colleagues, «ну», «кстати» and «как-то» are not filler. Bureaucratese and stock phrases the skill does replace, and for every replacement it names the rule. And it will not rewrite your file until you ask it to.
 
 ## Install
 
@@ -145,7 +145,7 @@ These keys act only in the full build and only in Claude Code. In the Claude dir
 
 ru-text does not run the whole corpus over every paragraph — that would be waste, and you would be the one paying for it.
 
-When the skill is called, one file is in context (4 kilobytes): the typography table and the most frequent stop-words. The references sit beside it and load only when needed. Say "полная вычитка" or "прогони ru-text" ("full proofread", "run ru-text") and the skill reads the whole corpus.
+When the skill is called, one file is in context (4 kilobytes): the typography table and the most frequent stop-words. The references sit beside it and load only when needed: "вычитай" ("proofread") adds the index of AI-text tells (10 kilobytes). Say "полная вычитка" or "прогони ru-text" ("full proofread", "run ru-text") and the skill reads 147 to 296 kilobytes of rules, depending on the text.
 
 If your instructions ask the agent to check its own text (a line in CLAUDE.md, say), a fast pass runs: typography and stop-words — the things a single line decides. Five findings, or even one tell of AI-written text, and the pass turns into a full proofread: whether a device is legitimate is decided by the carve-outs, and those exist only in the full reference. And the fast pass never calls itself a full proofread.
 

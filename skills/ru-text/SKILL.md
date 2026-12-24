@@ -27,7 +27,7 @@ Credits and recommended reading: `references/sources.md`
 
 ## Typography
 
-Three modes: full (default), without NBSP, untouched — the user or the project picks. Russian text you write with this skill: fix silently. Text given to proofread: list typography fixes among other changes.
+Three modes: full (default), without NBSP, untouched — the user or project picks. Russian text you write with this skill: follow the table. Text given to proofread: list typography fixes among other changes.
 
 | Rule | Wrong | Correct |
 |---|---|---|
