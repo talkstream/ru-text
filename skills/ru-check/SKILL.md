@@ -123,16 +123,15 @@ exists to prevent. No search tool on this host → no triage: run the full check
    under «Не проверено:», add there once that the corrected text may not preserve a U+00A0 the
    source already had.
 
-2. **Anti-patterns** — read `anti-patterns.md`, then scan for:
-   - Bureaucratic language and nominalization
-   - Passive voice overuse
-   - Sentence bloat
-   - Tautology and pleonasm
+2. **Anti-patterns** — read `anti-patterns.md`, then hold every sentence against each of its tables:
+   bureaucratic language and nominalization, vague adjectives, passive voice, sentence bloat, false
+   intensifiers, tautology and pleonasm, the overly formal
 
-3. **Writing quality** — read `info-style.md`, then apply:
-   - Stop-words and filler
-   - Specificity and facts
-   - Structure and clarity
+3. **Writing quality** — read `info-style.md`, then go through the text twice:
+   - by sentence: every entry of the §B catalogue in any form of the word, with the carve-out of §B.2;
+     every evaluation, promise or price word with no fact or number behind it (§E)
+   - by part: does the lead say the main thing, does each paragraph give the reader a fact or an
+     action (§A), does each heading state its point, does the conclusion add anything (§D)
 
 4. **Grammar and punctuation** — read `editorial-punctuation.md` and `editorial-grammar.md` on every
    full check, whatever the text is: a check that skipped them is not the full one. Then go through
@@ -149,8 +148,10 @@ exists to prevent. No search tool on this host → no triage: run the full check
      not, and neither is «Триста клиентов пришли»: a sentence opens with words
 
 5. **Domain-specific** — load if text type is identifiable:
-   - UI/interface text → `ux-writing.md`
-   - Email/business → `business-writing.md`
+   - UI/interface text → `ux-writing.md`: each string by its kind — button, error, hint, toast,
+     dialog (§B–§I)
+   - Email/business → `business-writing.md`: the subject, the first sentence, the request, the
+     softeners, the closing and the signature, one by one (§A, §C, §D)
 
 6. **Experience-based / neuroslop** — read `addenda.md`: it is an index, and it names the file
    that holds each rule. Go through the text against every row, then open **every file that has a
@@ -187,6 +188,10 @@ exists to prevent. No search tool on this host → no triage: run the full check
    one sentence. Every rule has carve-outs that decide as many cases as the triggers do;
    they are in the rule's own file, and a finding raised without opening it is the false
    positive this command costs the most trust for.
+
+The steps do not compete. A finding of one step stands whatever the others found, and a charge against
+the whole document takes nothing away: with AD-14 or AD-15 on the list, go through steps 2 and 3 once
+more and give what they find its own rows.
 
 ## Output format
 
