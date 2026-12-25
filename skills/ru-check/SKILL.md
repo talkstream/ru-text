@@ -148,7 +148,7 @@ exists to prevent. No search tool on this host → no triage: run the full check
    - agreement (§D), government (§I), the doer of a gerund (§J), homophones (§K), capital letters
      (§C), pleonasms (§E), parallel lists (§F)
    - **numerals, one by one**: stop at every number, in words or in digits, and put it to §G.1
-     (narrative prose only) with its approximation exception, then to §G.2, §G.5 and §D.2. Digits
+     (narrative prose only) with both its exceptions, approximation and register, then to §G.2, §G.5 and §D.2. Digits
      stay with a unit, `%` or a currency sign (2 с, 5 кг), in dates, versions, step numbers, tables
      and interface strings. «Пришли триста клиентов» is a finding (300); «примерно сорок минут» is
      not, and neither is «Триста клиентов пришли»: a sentence opens with words
@@ -222,7 +222,7 @@ give. Whatever else moved goes back.
 
 Return:
 1. Corrected text
-2. List of changes grouped by category (typography / style / grammar / domain), one row per finding: the quoted fragment, its replacement and the rule — for a misspelling the rule is «орфография».
+2. List of changes grouped by category (typography / style / grammar / domain), one row per finding: the quoted fragment, its replacement and the rule in words, its number after them if it has one: «дефис вместо тире, R15», never «R15» alone. For a misspelling the rule is «орфография».
    Neighbours are not folded together: a sentence with three defects is three rows, and two different
    defects in one phrase are two. One defect named by two rules or two files is one row: where a rule
    says «charge once» or «never both» (the AD rules, `editorial-grammar.md` §H.2), it decides which rule
