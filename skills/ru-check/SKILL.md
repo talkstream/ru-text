@@ -124,47 +124,26 @@ exists to prevent. No search tool on this host → no triage: run the full check
    under «Не проверено:», add there once that the corrected text may not preserve a U+00A0 the
    source already had.
 
-2. **Anti-patterns** — read `anti-patterns.md`, then hold every sentence against each of its tables:
-   bureaucratic language and nominalization, vague adjectives, passive voice, sentence bloat, false
-   intensifiers, tautology and pleonasm, anglicisms by their third column, the archaic, the overly formal
+2. **Anti-patterns** — read `anti-patterns.md`, then scan for:
+   - Bureaucratic language and nominalization
+   - Passive voice overuse
+   - Sentence bloat
+   - Tautology and pleonasm
 
-3. **Writing quality** — read `info-style.md`, then go through the text twice:
-   - by sentence: every entry of the §B catalogue, with the carve-outs B.1 and B.2. Where the entry gives
-     a word, put it in and reread: it is not a finding only when the sentence breaks or says something
-     else, and a shade lost with the officialese is not «something else». Two limits. In the official
-     register (§F: legal papers, letters to an authority) a bookish turn the register justifies stays. An
-     introductory word that carries a contrast or a consequence is replaced («тем не менее» → «но»), never
-     just dropped. Where the entry gives an
-     instruction («указать», «описать», «уточнить»), the word is a finding when the text does not already
-     answer it, and the replacement column says what the author has to supply
-   - by claim, in a published or business text: every evaluation or price word with no fact or number
-     behind it (§A.4, §E.13). In live speech (§F, the marks B.2 asks for) none of these
-   - by part: does the lead say the main thing, does each paragraph give the reader a fact or an
-     action (§A), does each heading state its point, does the conclusion add anything (§A.2, §A.5)
+3. **Writing quality** — read `info-style.md`, then apply:
+   - Stop-words and filler
+   - Specificity and facts
+   - Structure and clarity
 
 4. **Grammar and punctuation** — read `editorial-punctuation.md` and `editorial-grammar.md` on every
-   full check, whatever the text is: a check that skipped them is not the full one. Then go through
-   the text for:
-   - spelling: no file lists it, and a misspelt word is a finding all the same
-   - commas: introductory words, clauses and stacked conjunctions, participial and gerund phrases,
-     homogeneous members; the colon and the dash between parts
-   - agreement (§D), government (§I), the doer of a gerund (§J), homophones (§K), capital letters
-     (§C), pleonasms (§E), parallel lists (§F)
-   - numerals: agreement (§D.2), the suffix of an ordinal (§G.2), one form for values of one kind
-     (§G.5). Words against digits — only by §G.1 with its exceptions: «Пришли триста клиентов» in a
-     report of results is a finding (300); «ответим в течение двенадцати дней» is not, and neither are
-     «примерно сорок минут» and «Триста клиентов пришли». Digits stay with a unit, `%` or a currency
-     sign (2 с, 5 кг), in dates, versions, step numbers, tables and interface strings
+   full check, whatever the text is: a check that skipped them is not the full one. A misspelt word is a
+   finding too, though no file lists it. Then the domain, if the text type is identifiable:
+   - UI/interface text → `ux-writing.md`
+   - Email/business → `business-writing.md`
 
-5. **Domain-specific** — load if text type is identifiable:
-   - UI/interface text → `ux-writing.md`: each string by its kind — button, error, hint, toast,
-     dialog (§B–§I)
-   - Email/business → `business-writing.md`: the subject, the first sentence, the request, the
-     softeners, the closing and the signature, one by one (§A, §C, §D)
-
-6. **Experience-based / neuroslop** — read `addenda.md`: it is an index, and it names the file
-   that holds each rule. Go through the text against every row, then open **every file that has a
-   candidate**, a doubtful one included, and decide there. The tells:
+5. **Experience-based / neuroslop** — read `addenda.md`: it is an index, and it names the file that
+   holds each rule. Open every file that has a candidate, a doubtful one included, and decide there.
+   The AI-generated-prose tells:
    - Manufactured antithesis (AD-6) — «не X, а Y» / «не просто X, а Y» with no antecedent
    - Preemptive virtue qualifier (AD-7) — «без воды», «чётко, по делу»
    - Assistant-register meta-commentary (AD-8) — «Отличный вопрос!», «Надеюсь, это помогло»
@@ -198,19 +177,6 @@ exists to prevent. No search tool on this host → no triage: run the full check
    they are in the rule's own file, and a finding raised without opening it is the false
    positive this command costs the most trust for.
 
-The steps do not compete. A finding of one step stands whatever the others found, except
-where a rule's own single-count clause gives the fragment to another rule; and a charge against the whole document takes nothing away: with AD-14 or AD-15 on the list, go through steps 2 and 3 once
-more and give what they find its own rows.
-
-**What a finding is.** An error against the norm; a loss for the reader, who is misled, slowed down or
-told nothing; a tell of machine text. A swap of one correct form for another is none of these, whatever
-table offers it: a number in words where both forms are right, a single bookish preposition in a business
-letter, an introductory word that holds the thread, a contrast whose rejected side is a real thing, a
-phrase that merely could be built otherwise. There the author's form stays, in the corrected text too.
-This is about two right forms, never about a rule whose condition is met: «дедлайн» outside IT, where
-the table says to replace it there, and «в установленные сроки» with no date in the text are findings.
-Before returning, put this question to every row of the list and drop the rows that fail it.
-
 ## Output format
 
 **Read-only — do NOT modify the source files.** `ru-check` is a *check*: it reports issues and returns the corrected text for the user to apply. It must not write to, edit, or overwrite the analysed file(s).
@@ -230,16 +196,13 @@ Returning the corrected text in the output rather than writing it keeps the comm
 Before returning, compare the corrected text with the source: every number, name, date, quotation,
 negation and degree of certainty («возможно», «не менее», «почти») is the same, unless a finding in
 the list changes it by its rule. Nothing is new either: no number, name or source the author did not
-give. Whatever else moved goes back, except a phrase the list removes: taking the tell out and leaving
-the empty phrase behind is half an edit. A sentence that says nothing once the tell is gone goes whole.
+give.
 
 Return:
 1. Corrected text
-2. List of changes grouped by category (typography / style / grammar / domain), one row per finding: the quoted fragment, its replacement and the rule in words, its number after them if it has one: «дефис вместо тире, R15», never «R15» alone. For a misspelling the rule is «орфография».
-   Neighbours are not folded together: a sentence with three defects is three rows, and two different
-   defects in one phrase are two. One defect named by two rules or two files is one row: where a rule
-   says «charge once» or «never both» (the AD rules, `editorial-grammar.md` §H.2), it decides which rule
-   takes it
+2. List of changes grouped by category (typography / style / grammar / domain), one row per finding: the
+   fragment, its replacement and the rule in words, the number after them if it has one: «дефис вместо
+   тире, R15», never «R15» alone.
    A charge against the whole document (AD-14, AD-15) is one row more: it never replaces the rows for
    the defects inside it
 3. Severity per change: critical / high / medium / low
