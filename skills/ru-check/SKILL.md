@@ -131,7 +131,10 @@ exists to prevent. No search tool on this host → no triage: run the full check
 3. **Writing quality** — read `info-style.md`, then go through the text twice:
    - by sentence: every entry of the §B catalogue, with the carve-outs B.1 and B.2. Where the entry gives
      a word, put it in and reread: it is not a finding only when the sentence breaks or says something
-     else, and a shade lost with the officialese is not «something else». Where the entry gives an
+     else, and a shade lost with the officialese is not «something else». Two limits. In the official
+     register (§F: legal papers, letters to an authority) a bookish turn the register justifies stays. An
+     introductory word that carries a contrast or a consequence is replaced («тем не менее» → «но»), never
+     just dropped. Where the entry gives an
      instruction («указать», «описать», «уточнить»), the word is a finding when the text does not already
      answer it, and the replacement column says what the author has to supply
    - by claim, in a published or business text: every evaluation or price word with no fact or number
