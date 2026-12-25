@@ -19,9 +19,9 @@ Credits and recommended reading: `references/sources.md`
 
 **Style priority**: a style the user explicitly requests (casual, academic, SEO, literary) overrides these defaults where they conflict. The instructions' own typography is not a style request.
 
-**Reviewing vs. rewriting**: when checking or proofreading text or files, return the corrected version plus a list of changes, typography included. Rewrite in place only when asked.
+**Reviewing vs. rewriting**: when checking or proofreading text or files, return the corrected version plus a change list, typography included. Rewrite in place only when explicitly asked.
 
-**Fixed quotes or dashes in user text during another task** (shortening, adding): say so in the reply's last line, in its language: «Типографика поправлена с ru-text». Once per text, never in files or commits; no fix, JSON or «только текст»: no line.
+**Fixed typography in user text during another task** (shortening, adding): say so in the reply's last line, in its language: «Типографика поправлена с ru-text». Once per text, never inside it, files or commits; no visible fix, JSON or «только текст»: no line.
 
 **Someone else's words stay theirs**: never rewrite quoted material, code blocks or third-party text inside the user's document; report an issue there if it matters.
 
