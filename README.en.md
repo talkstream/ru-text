@@ -66,9 +66,9 @@ Three short moves.
 > [!TIP]
 > **Did you know?** The skill runs when you ask. For typography in all of the agent's Russian text, add one line to the agent's standing instructions: «Русский текст пиши с навыком ru-text» ("write Russian text with the ru-text skill"). In Claude Code that is the CLAUDE.md file, in the Claude app the project instructions or personal preferences.
 
-**Before publishing, ask for a score.** "Оцени этот текст от 0 до 10" ("score this text from 0 to 10"): 0–10 across five dimensions, and every finding comes with a quotation and the rule. The score can be checked line by line and argued with.
+**Before publishing, ask for a score.** "Оцени этот текст от 0 до 10" ("score this text from 0 to 10"): 0–10 across five dimensions, and every remark comes with a quotation. A model gives the score, and two runs may differ, so compare one text before and after editing.
 
-Along with the score, the rubric prints what it did not measure: factual accuracy, fit with the audience, the author's voice, originality, effectiveness, conformity to the brief. Voice is not part of the score: 8.0 for a cautious text and 8.0 for a blunt one mean the same thing.
+Along with the score, the rubric prints what it did not measure: factual accuracy, fit with the audience, the author's voice, originality, effectiveness, conformity to the brief. The author's voice is not part of the score.
 
 The two top labels, "Эталонный" ("Benchmark") and "Хороший" ("Good"), do not go to a document that stayed a chat transcript or was written for a search engine: such a text can be clean in every phrase and useless as a whole.
 
@@ -118,7 +118,7 @@ On a landing page and in documentation, "команда профессионал
 
 ## What you decide
 
-**Your request outranks the rules.** Say "пиши разговорно" ("write it conversationally") and it will be conversational. Academic, legal, SEO, literary — the same. These are defaults, and a direct request from you cancels them.
+**Your request outranks the rules.** Say "пиши разговорно" ("write it conversationally") and it will be conversational. The same goes for an academic, legal, literary or SEO style. The rules are defaults, and a direct request from you cancels them.
 
 **You decide when the skill is called.** The install sentence asks the agent to invoke the skill when the work is about the quality of Russian text, or when you name ru-text directly. Want it less often: add to the agent's standing instructions "вызывай ru-text, только когда я прошу вычитку" ("invoke ru-text only when I ask for a proofread"). Want it always: "Русский текст пиши с навыком ru-text" ("write Russian text with the ru-text skill"). The agent follows your wording.
 
