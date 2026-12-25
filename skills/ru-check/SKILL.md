@@ -207,6 +207,8 @@ told nothing; a tell of machine text. A swap of one correct form for another is 
 table offers it: a number in words where both forms are right, a single bookish preposition in a business
 letter, an introductory word that holds the thread, a contrast whose rejected side is a real thing, a
 phrase that merely could be built otherwise. There the author's form stays, in the corrected text too.
+This is about two right forms, never about a rule whose condition is met: «дедлайн» outside IT, where
+the table says to replace it there, and «в установленные сроки» with no date in the text are findings.
 Before returning, put this question to every row of the list and drop the rows that fail it.
 
 ## Output format
@@ -228,7 +230,8 @@ Returning the corrected text in the output rather than writing it keeps the comm
 Before returning, compare the corrected text with the source: every number, name, date, quotation,
 negation and degree of certainty («возможно», «не менее», «почти») is the same, unless a finding in
 the list changes it by its rule. Nothing is new either: no number, name or source the author did not
-give. Whatever else moved goes back.
+give. Whatever else moved goes back, except a phrase the list removes: taking the tell out and leaving
+the empty phrase behind is half an edit. A sentence that says nothing once the tell is gone goes whole.
 
 Return:
 1. Corrected text
