@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `SKILL.md`: when the agent fixes quotes or dashes in the user's text during another task, such as shortening an email, the skill tells it to say so in the last line of the reply, once per text and in the language of the reply: «Типографика поправлена с ru-text». The skill keeps the line out of files and commits, and asks for none when nothing was fixed or when JSON or only the text was requested. 2.12.1 dropped the word «silently» but still told the agent to list these fixes only when proofreading, so on other tasks the user was not told.
 - `SKILL.md`: a few phrases shortened for the word budget, no rule changed.
 
+### Fixed
+
+- `editorial-grammar.md` §G.2, listed ordinals: «suffix only on last» holds for three and more (1, 2 и 3-й этажи). With two, each takes its suffix: 1-й и 2-й этажи.
+
 ## [2.12.1] - 2026-12-25
 
 ### Fixed
