@@ -4,13 +4,13 @@
 
 | Что случилось | Куда писать |
 |---|---|
-| Любой вопрос, без регистрации и не при всех | [support@ru-text.org](mailto:support@ru-text.org) |
+| Любой вопрос, без регистрации и не при всех | [support@ru-text.org](mailto:support@ru-text.org) |
 | Вопрос об установке, правилах или работе навыка | [Обсуждения на GitHub](https://github.com/talkstream/ru-text/discussions) |
 | Навык ошибся: правило неверное, сработало не там, не сработало | [Обращение на GitHub](https://github.com/talkstream/ru-text/issues/new/choose) с текстом, на котором это видно |
 | Предложение нового правила | [Обращение на GitHub](https://github.com/talkstream/ru-text/issues/new/choose) и [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Уязвимость | Не в открытых обращениях, по [SECURITY.md](SECURITY.md): форма GitHub или [security@ru-text.org](mailto:security@ru-text.org) |
 
-Обсуждения и обращения на GitHub видны всем: не прикладывайте к ним тексты, которые нельзя показывать.
+Обсуждения и обращения на GitHub видны всем: не прикладывайте к ним тексты, которые нельзя показывать.
 
 Проект ведёт один человек. Я читаю все обращения, но срок ответа не обещаю. Компаниям отвечаю за 2 рабочих дня.
 
