@@ -247,7 +247,7 @@ correct|wrong
 3-е место|3ье, 3е
 5-го числа|5ого
 
-Suffix rule: if letter before last ending letter is vowel -- one-letter suffix (1-й, 2-я, 3-е, 5-м). If consonant -- two letters (2-го, 5-му).
+Suffix rule: if letter before last ending letter is vowel or «ь» -- one-letter suffix (1-й, 2-я, 3-е, 5-м). If consonant -- two letters (2-го, 5-му).
 
 When listing ordinals, suffix only on last: 1, 2 и 3-й этажи (not 1-й, 2-й и 3-й).
 

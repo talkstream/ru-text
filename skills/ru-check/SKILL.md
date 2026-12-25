@@ -72,8 +72,8 @@ seen in triage is an escalation trigger and nothing else.
 
 **Escalate to full** when any one of these holds: a neuroslop candidate appeared · five
 findings are confirmed · the text is bound for a reader (a deliverable, a publication, a
-client). Escalating is silent — continue into the full procedure as though it had been asked
-for.
+client). Escalating needs no question: continue into the full procedure as though it had been
+asked for, and the report says that it is the full one.
 
 A triage report names itself: «Быстрая проверка: типографика и стоп-слова. Полная вычитка по
 корпусу не выполнялась.» Reporting triage as the full check is the failure this product

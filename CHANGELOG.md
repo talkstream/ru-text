@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.12.1] - 2026-12-25
+
+### Fixed
+
+- `typography.md`, R56, R57, R93 and R94 (suffixes of ordinal numerals): «гласная» and «согласная» were swapped, so the rules contradicted their own examples and `editorial-grammar.md` §G.2. The norm: after a vowel or «ь» before the last letter of the numeral, one letter (5-й, 3-я); after a consonant, two (2-го).
+- The skill no longer says that it works «silently» and does not announce its edits. What it does is the same: it sets Russian text by its typography table, and when it proofreads, these fixes stand in the list of changes. skills.sh reads such wording as a skill hiding its activity.
+- `ru-check`: when a quick check grows into a full one, the report says that it is the full one.
+
 ## [2.12.0] - 2026-12-24
 
 ### Fixed
