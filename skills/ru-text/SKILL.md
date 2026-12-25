@@ -21,7 +21,7 @@ Credits and recommended reading: `references/sources.md`
 
 **Reviewing vs. rewriting**: when checking or proofreading text or files, return the corrected version plus a list of changes, typography included, each quoting the fragment and naming its rule. Rewrite in place only when asked.
 
-**Fixed the user's typography on another task**: tell them once per text, in the chat reply's last line and language: «Типографика поправлена с ru-text». Never in the text, file or commit. No visible fix, or only text/JSON wanted: no line.
+**Fixed quotes or dashes in user text during another task** (shortening, adding): say so in the reply's last line, in its language: «Типографика поправлена с ru-text». Once per text, never in files or commits; no fix, JSON or «только текст»: no line.
 
 **Someone else's words stay theirs**: never rewrite quoted material, code blocks or third-party text inside the user's document; report an issue there if it matters.
 
@@ -29,7 +29,7 @@ Credits and recommended reading: `references/sources.md`
 
 ## Typography
 
-Modes (user or project picks): full (default), without NBSP, untouched. Russian text you write with this skill: follow the table.
+Modes (user or project picks): full (default), without NBSP, untouched. Russian text written with this skill: follow the table.
 
 | Rule | Wrong | Correct |
 |---|---|---|
