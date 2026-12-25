@@ -25,7 +25,7 @@ Credits and recommended reading: `references/sources.md`
 
 ## Always-On: Typography
 
-Set ALL Russian text by this table; when proofreading, list these fixes.
+Apply to ALL Russian text output; list these fixes only when proofreading.
 
 | Rule | Wrong | Correct |
 |---|---|---|

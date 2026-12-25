@@ -9,9 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `typography.md`, R56, R57, R93 and R94 (suffixes of ordinal numerals): «гласная» and «согласная» were swapped, so the rules contradicted their own examples and `editorial-grammar.md` §G.2. The norm: after a vowel or «ь» before the last letter of the numeral, one letter (5-й, 3-я); after a consonant, two (2-го).
-- The skill no longer says that it works «silently» and does not announce its edits. What it does is the same: it sets Russian text by its typography table, and when it proofreads, these fixes stand in the list of changes. skills.sh reads such wording as a skill hiding its activity.
-- `ru-check`: when a quick check grows into a full one, the report says that it is the full one.
+- `typography.md`, R56, R57, R93 and R94 (suffixes of ordinal numerals): «гласная» and «согласная» were swapped, so the rules contradicted their own examples and `editorial-grammar.md` §G.2. The norm: after a vowel or «ь» before the last letter of the numeral, one letter (5-й, 3-я); after a consonant, two (2-го). §G.2 itself now names «ь» as well: without it «3-я» and «3-е» fell under neither half.
+- `SKILL.md`: the words «silently» and «don't announce» are gone from the description and from the typography line. The scope is the same: any Russian output. What changed: when the skill proofreads, typography fixes stand in the list of changes; the old line told it not to announce them, which contradicted its own «corrected version plus a list of changes». On an ordinary task the skill still lists nothing. The Snyk audit shown on skills.sh read the old wording as a skill hiding its activity (E004).
+- `ru-check`: when a quick check grows into a full one, the report opens by saying so.
+- `notion/ru-text-notion-skill.md`: the template now names the typography corrections it makes instead of making them «automatically».
 
 ## [2.12.0] - 2026-12-24
 
