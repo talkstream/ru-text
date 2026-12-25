@@ -15,8 +15,10 @@ Russian output», a heading «Always-On: Typography», and for OpenClaw the load
 ## What changed in the text
 
 - `skills/ru-text/SKILL.md`: the description says «when the user asks»; the heading is
-  «Typography»; the typography table applies silently to the Russian text written with the
-  skill, and in text given for proofreading its fixes are listed with the other changes. The OpenClaw loading switch, always true until 2.10, is removed. The table itself is
+  «Typography»; the agent follows the typography table in the Russian text it writes with
+  the skill; in text given for proofreading the fixes are listed with the other changes; when another task corrects
+  the user's own text, the last line of the chat reply says so: «Типографика поправлена с ru-text»
+  (director's word, 25.12.2026). The OpenClaw loading switch, always true until 2.10, is removed. The table itself is
   unchanged, row for row.
 - `skills/ru-check/SKILL.md`: triage — the fast pass — runs only when a standing instruction
   of the user (a CLAUDE.md line, project instructions) asks the agent to check its own Russian
@@ -117,7 +119,9 @@ its reply contains a no-break space.
 
 What the text now says, by surface:
 
-- `ru-text`: quotes and dashes are set silently; the READMEs claim no no-break space in a chat reply.
+- `ru-text`: quotes and dashes follow the table; a visible fix in the user's own text is named, in the list of
+  changes or in one closing line, and a space alone is never a reason for that line; the READMEs claim no no-break
+  space in a chat reply.
 - `ru-check`: where its own correction introduces a no-break space (a dash in place of a hyphen, `№` in place
   of `No.`, a reformatted number), it marks the place with «⍽» (U+237D) in the table of changes only — the corrected text carries an ordinary space there so it can be pasted as is (director's word, 07.12.2026) — and says once
   that the marker stands for U+00A0. It never states that a space it printed is non-breaking. A space already

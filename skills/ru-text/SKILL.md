@@ -17,17 +17,19 @@ Independent reference by Arseniy Kamyshev.
 Gratitude to the authors who shaped Russian text standards.
 Credits and recommended reading: `references/sources.md`
 
-**Style priority**: if the user explicitly requests a style (casual, academic, SEO, literary), their prompt overrides these defaults where they conflict. The instructions' own typography is not a style request.
+**Style priority**: a style the user explicitly requests (casual, academic, SEO, literary) overrides these defaults where they conflict. The instructions' own typography is not a style request.
 
-**Reviewing vs. rewriting**: when checking or proofreading text or files, return the corrected version plus a list of changes, each quoting the fragment and naming its rule — do not silently overwrite the file. Rewrite in place only when asked.
+**Reviewing vs. rewriting**: when checking or proofreading text or files, return the corrected version plus a list of changes, typography included, each quoting the fragment and naming its rule. Rewrite in place only when asked.
 
-**Someone else's words stay theirs**: quoted material, code blocks and third-party text inside the user's document are reproduced as-is. Report an issue in them if it matters; never rewrite.
+**Fixed the user's typography on another task**: tell them once per text, in the chat reply's last line and language: «Типографика поправлена с ru-text». Never in the text, file or commit. No visible fix, or only text/JSON wanted: no line.
+
+**Someone else's words stay theirs**: never rewrite quoted material, code blocks or third-party text inside the user's document; report an issue there if it matters.
 
 **Meaning stays**: an edit never adds facts or changes numbers, names, dates, quotations, negations or degree of certainty unless its rule requires it; compare before returning.
 
 ## Typography
 
-Three modes: full (default), without NBSP, untouched — the user or project picks. Russian text you write with this skill: follow the table. Text given to proofread: list typography fixes among other changes.
+Modes (user or project picks): full (default), without NBSP, untouched. Russian text you write with this skill: follow the table.
 
 | Rule | Wrong | Correct |
 |---|---|---|
@@ -67,7 +69,7 @@ Full stop-word catalog (92 entries): `references/info-style.md`
 ## Reference Files
 
 Relative to this SKILL.md: `references/<filename>`
-If unresolved, search: `Glob("**/ru-text/references/scoring.md")` and use the parent directory.
+If unresolved: `Glob("**/ru-text/references/scoring.md")`, its parent directory.
 
 | Task | File |
 |---|---|
@@ -82,6 +84,6 @@ If unresolved, search: `Glob("**/ru-text/references/scoring.md")` and use the pa
 
 ## Quality Checklist
 
-- [ ] Dashes: — in text (NBSP before it), – in ranges, - only in compounds; max 1–2 per paragraph (a parallel row counts as one; dialogue dashes and dashes at an omitted word, as none); trim to the limit, not to zero; edit a row whole or not at all
-- [ ] NBSP after в, к, с, о, у, и, а, я; unseen codepoint — no error reported, no NBSP claimed
-- [ ] No double spaces, no space before punctuation
+- Dashes by the table; - only in compounds; max 1–2 per paragraph (a parallel row counts as one; dialogue dashes and dashes at an omitted word, as none); trim to the limit, not to zero; edit a row whole or not at all
+- NBSP after в, к, с, о, у, и, а, я; unseen codepoint — no error reported, no NBSP claimed
+- No double spaces, no space before punctuation
