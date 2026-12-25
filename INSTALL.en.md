@@ -55,7 +55,7 @@ the `main` branch by default, so what they install is current.
 npx skills add talkstream/ru-text
 ```
 
-`skills` can pin a version: `npx skills add talkstream/ru-text#v2.12.0 -y` installs exactly that release.
+`skills` can pin a version: `npx skills add talkstream/ru-text#v2.12.2 -y` installs exactly that release.
 
 Without flags it asks which skills to install and into which agents; `-y --all` answers for
 you, and `-g` installs at user level instead of into the project. By default they land in
@@ -91,6 +91,8 @@ These platforms either do not read the shared directory, or read more than it.
 | Continue.dev | `.continue/skills/`, `.claude/skills/` | project |
 | Cline | `~/.cline/skills/` | user |
 | Cline | `.cline/skills/`, `.clinerules/skills/`, `.claude/skills/` | project |
+
+Since 30 November 2026 Cursor is called Grok Build. The app and the terminal program both read the shared directory `~/.agents/skills/`; only the app reads the former `~/.cursor/skills/` and `.cursor/skills/`, so install into the shared one.
 
 Junie CLI reads the shared directory `.agents/skills/` only in a trusted project. The documentation does not say whether the Junie plugin in the IDE reads it.
 
@@ -133,7 +135,7 @@ and SSH sessions), VS Code and JetBrains.
 **Pin a version.** Add the release number to the address, and no newer versions will arrive:
 
 ```bash
-claude plugin marketplace add talkstream/ru-text#v2.12.0
+claude plugin marketplace add talkstream/ru-text#v2.12.2
 claude plugin install ru-text@ru-text
 ```
 
@@ -174,7 +176,7 @@ served version 2.10.10. The marketplace from this repository gives the latest on
 To pin a version, add `--ref`:
 
 ```bash
-codex plugin marketplace add talkstream/ru-text --ref v2.12.0
+codex plugin marketplace add talkstream/ru-text --ref v2.12.2
 codex plugin add ru-text@ru-text
 ```
 
