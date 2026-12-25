@@ -150,11 +150,11 @@ exists to prevent. No search tool on this host → no triage: run the full check
      homogeneous members; the colon and the dash between parts
    - agreement (§D), government (§I), the doer of a gerund (§J), homophones (§K), capital letters
      (§C), pleonasms (§E), parallel lists (§F)
-   - **numerals, one by one**: stop at every number, in words or in digits, and put it to §G.1
-     (narrative prose only) with both its exceptions, approximation and register, then to §G.2, §G.5 and §D.2. Digits
-     stay with a unit, `%` or a currency sign (2 с, 5 кг), in dates, versions, step numbers, tables
-     and interface strings. «Пришли триста клиентов» is a finding (300); «примерно сорок минут» is
-     not, and neither is «Триста клиентов пришли»: a sentence opens with words
+   - numerals: agreement (§D.2), the suffix of an ordinal (§G.2), one form for values of one kind
+     (§G.5). Words against digits — only by §G.1 with its exceptions: «Пришли триста клиентов» in a
+     report of results is a finding (300); «ответим в течение двенадцати дней» is not, and neither are
+     «примерно сорок минут» and «Триста клиентов пришли». Digits stay with a unit, `%` or a currency
+     sign (2 с, 5 кг), in dates, versions, step numbers, tables and interface strings
 
 5. **Domain-specific** — load if text type is identifiable:
    - UI/interface text → `ux-writing.md`: each string by its kind — button, error, hint, toast,
@@ -201,6 +201,13 @@ exists to prevent. No search tool on this host → no triage: run the full check
 The steps do not compete. A finding of one step stands whatever the others found, except
 where a rule's own single-count clause gives the fragment to another rule; and a charge against the whole document takes nothing away: with AD-14 or AD-15 on the list, go through steps 2 and 3 once
 more and give what they find its own rows.
+
+**What a finding is.** An error against the norm; a loss for the reader, who is misled, slowed down or
+told nothing; a tell of machine text. A swap of one correct form for another is none of these, whatever
+table offers it: a number in words where both forms are right, a single bookish preposition in a business
+letter, an introductory word that holds the thread, a contrast whose rejected side is a real thing, a
+phrase that merely could be built otherwise. There the author's form stays, in the corrected text too.
+Before returning, put this question to every row of the list and drop the rows that fail it.
 
 ## Output format
 

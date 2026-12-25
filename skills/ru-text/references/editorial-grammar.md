@@ -237,6 +237,8 @@ Approximation exception -- row "10+" only, narrative text only. Do not flag the 
 
 Never applies to large round numbers -- their row demands mixed form even under a marker (тысяч десять запросов -> около 10 тыс. запросов) -- nor in tables, statistics or monetary amounts (last two rows), nor when the same value also stands in digits nearby -- there G.5 governs.
 
+Scope of row "10+" -- a number the reader takes away: a count, a statistic, a measurement, a value to compare. Пришло двести заявок -> 200, in a report of results. A number that passes by -- a term, an age, a figure of speech -- is right in either form and stays as the author wrote it: ответим в течение двенадцати дней.
+
 Register exception -- row "10+" only. In conversational register (`info-style.md` §F: social posts, personal blogs, support chat) and in a personal letter, a numeral the author wrote in words stays, an exact count included: двадцать лет назад; ответила двенадцати подписчикам. Judge the register by the passage, not by the file, and by its marks in the text; first person alone is not one: a report written with «мы» stays under row "10+". Labels (сборка сорок) and same-type values given partly in words and partly in digits (G.5) are findings in any register.
 
 ### G.2. Ordinal numerals
