@@ -55,7 +55,7 @@ Copy-Item -Recurse ru-text\skills\ru-text "$env:USERPROFILE\.agents\skills\ru-te
 npx skills add talkstream/ru-text
 ```
 
-Версию `skills` умеет закреплять: `npx skills add talkstream/ru-text#v2.12.0 -y` поставит именно этот выпуск.
+Версию `skills` умеет закреплять: `npx skills add talkstream/ru-text#v2.12.2 -y` поставит именно этот выпуск.
 
 Без флагов команда спросит, какие навыки и в каких агентов ставить; `-y --all` отвечает
 за вас, `-g` кладёт навыки на уровень пользователя вместо проекта. По умолчанию они
@@ -91,6 +91,8 @@ npx skillsbd add talkstream/ru-text/ru-text
 | Continue.dev | `.continue/skills/`, `.claude/skills/` | проект |
 | Cline | `~/.cline/skills/` | пользователь |
 | Cline | `.cline/skills/`, `.clinerules/skills/`, `.claude/skills/` | проект |
+
+Cursor с 30 ноября 2026 года называется Grok Build. Общий каталог `~/.agents/skills/` читают и приложение, и терминальная программа, прежние `~/.cursor/skills/` и `.cursor/skills/` — только приложение, поэтому ставьте в общий.
 
 Общий каталог `.agents/skills/` Junie CLI читает только в доверенном проекте. Читает ли его плагин Junie в IDE, документация не говорит.
 
@@ -133,7 +135,7 @@ SSH-сессии), VS Code и JetBrains.
 **Закрепить версию.** Допишите к адресу номер выпуска, и более новые версии не придут:
 
 ```bash
-claude plugin marketplace add talkstream/ru-text#v2.12.0
+claude plugin marketplace add talkstream/ru-text#v2.12.2
 claude plugin install ru-text@ru-text
 ```
 
@@ -173,7 +175,7 @@ codex plugin add ru-text@ru-text
 Чтобы закрепить версию, добавьте `--ref`:
 
 ```bash
-codex plugin marketplace add talkstream/ru-text --ref v2.12.0
+codex plugin marketplace add talkstream/ru-text --ref v2.12.2
 codex plugin add ru-text@ru-text
 ```
 
