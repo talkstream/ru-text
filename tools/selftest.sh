@@ -1835,6 +1835,21 @@ else
   (cd "$d" && ./tools/check-assets.sh 2>&1) | sed 's/^/        /'
 fi
 
+# 0. A worktree inside the checkout (.claude/worktrees/<task>) is another checkout: its own
+# gates answer for its images. 25.12.2026: one stopped the push of a clean main. The .git
+# entry is what tells it apart, so the same folder is checked without it first.
+d=$(fresh_copy)
+mkdir -p "$d/.claude/worktrees/task/.claude-plugin"
+printf '{"icon": "./assets/absent.png"}\n' > "$d/.claude/worktrees/task/.claude-plugin/plugin.json"
+expect_assets "a manifest in a nested folder that is not a checkout is still read" "missing file" "$d"
+printf 'gitdir: elsewhere\n' > "$d/.claude/worktrees/task/.git"
+if out=$(cd "$d" && ./tools/check-assets.sh 2>&1); then
+  ok "a worktree inside the checkout is left to its own gates"
+else
+  bad "a worktree inside the checkout is read as part of this one"
+  printf '%s\n' "$out" | sed 's/^/        /'
+fi
+
 # 1. Not square. One pixel column is enough; the portal measures, it does not eyeball.
 d=$(fresh_copy)
 python3 - "$d/assets/brand/icon-512.png" <<'PY'

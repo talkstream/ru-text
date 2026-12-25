@@ -90,7 +90,10 @@ BASE_IS_PLUGIN_ROOT = {
 
 manifests = []
 for root, dirs, files in os.walk('.'):
-    dirs[:] = [d for d in dirs if d not in ('node_modules', '.git')]
+    # A folder with its own .git is another checkout, such as .claude/worktrees/<task>: its images
+    # are answered for by its own gates, and its paths do not resolve from this root.
+    dirs[:] = [d for d in dirs if d not in ('node_modules', '.git')
+               and not os.path.exists(os.path.join(root, d, '.git'))]
     for f in files:
         if f.endswith('.json'):
             manifests.append(os.path.join(root, f))
