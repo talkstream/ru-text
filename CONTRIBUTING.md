@@ -77,4 +77,7 @@ Be respectful. We're here to make Russian text better, not to argue about it. Th
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the [MIT License](LICENSE).
+By contributing — a pull request, or a rule, example or correction proposed in an issue or a comment — you
+confirm that it is your own work or that you have the right to submit it, and you license it under the
+[MIT License](LICENSE) to everyone: free of charge, worldwide, for the full term of copyright, including use
+in closed and paid products.
