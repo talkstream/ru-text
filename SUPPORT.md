@@ -12,7 +12,7 @@
 
 Обсуждения и обращения на GitHub видны всем: не прикладывайте к ним тексты, которые нельзя показывать.
 
-Проект ведёт один человек. Я читаю все обращения, но срок ответа не обещаю.
+Проект ведёт один человек. Я читаю все обращения, но срок ответа не обещаю. Компаниям отвечаю за 2 рабочих дня.
 
 ## In English
 
@@ -26,4 +26,4 @@
 
 GitHub discussions and issues are public: do not attach a text that must not be seen.
 
-One person maintains the project. I read every message but do not promise a reply time.
+One person maintains the project. I read every message but do not promise a reply time. Companies get a reply within 2 working days.
