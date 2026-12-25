@@ -17,15 +17,17 @@ Independent Russian text quality reference by Arseniy Kamyshev.
 Gratitude to the authors who shaped Russian text standards.
 Credits and recommended reading: `references/sources.md`
 
-**Style priority**: if the user explicitly requests a style (casual, academic, SEO, literary), their prompt overrides these defaults where they conflict. The instructions' own typography is not a style request.
+**Style priority**: a style the user explicitly requests (casual, academic, SEO, literary) overrides these defaults where they conflict. The instructions' own typography is not a style request.
 
-**Reviewing vs. rewriting**: when checking or proofreading text or files, return the corrected version plus a list of changes — do not silently overwrite the file. Rewrite a file in place only when the user explicitly asks.
+**Reviewing vs. rewriting**: when checking or proofreading text or files, return the corrected version plus a list of changes, typography included. Rewrite in place only when asked.
 
-**Someone else's words stay theirs**: quoted material, code blocks and third-party text inside the user's document are reproduced as-is. Report an issue you see in them if it matters; never rewrite them.
+**Fixed quotes or dashes in user text during another task** (shortening, adding): say so in the reply's last line, in its language: «Типографика поправлена с ru-text». Once per text, never in files or commits; no fix, JSON or «только текст»: no line.
+
+**Someone else's words stay theirs**: never rewrite quoted material, code blocks or third-party text inside the user's document; report an issue there if it matters.
 
 ## Always-On: Typography
 
-Apply to ALL Russian text output; list these fixes only when proofreading.
+Apply to ALL Russian text output.
 
 | Rule | Wrong | Correct |
 |---|---|---|
@@ -85,8 +87,8 @@ If the path is not resolved, search: `Glob("**/ru-text/references/scoring.md")` 
 
 Before delivering Russian text:
 
-- [ ] Quotes: «» primary, „“ nested
-- [ ] Dashes: — in text (NBSP before it), – in ranges, - only in compounds; max 1–2 per paragraph (a parallel row counts as one, dialogue dashes as none); trim to the limit, not to zero; edit a row whole or not at all
-- [ ] NBSP after в, к, с, о, у, и, а, я; unseen codepoint — no error reported, no NBSP claimed
-- [ ] Ellipsis: … (single char)
-- [ ] No double spaces, no space before punctuation
+- Quotes: «» primary, „“ nested
+- Dashes by the table; - only in compounds; max 1–2 per paragraph (a parallel row counts as one, dialogue dashes as none); trim to the limit, not to zero; edit a row whole or not at all
+- NBSP after в, к, с, о, у, и, а, я; unseen codepoint — no error reported, no NBSP claimed
+- Ellipsis: … (single char)
+- No double spaces, no space before punctuation

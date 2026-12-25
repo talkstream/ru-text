@@ -59,7 +59,7 @@ Three short moves.
 
 **You write, you ask for a proofread.** "Вычитай это письмо" ("proofread this email"). Back comes the corrected text and a list: what was replaced and under which rule. You need not accept all of it — the rule is named, so there is something to argue with.
 
-**The agent writes, and it cleans as it goes.** In text the agent writes itself, it sets quotes, dashes and ellipses by the skill's table from the start. If you gave it your own text to proofread, typography fixes stand in the list with all the others. It aims for non-breaking spaces too, but cannot vouch for them: the model does not see them.
+**The agent writes, and it cleans as it goes.** In text the agent writes itself, it sets quotes, dashes and ellipses by the skill's table from the start. If you gave it your own text to proofread, typography fixes stand in the list with all the others. If you asked for something else, say to shorten an email, and the agent fixed quotes or dashes in your text along the way, the skill tells it to say so in the last line of its reply, in the language of the reply: «Типографика поправлена с ru-text» ("typography fixed with ru-text"). The skill forbids putting that line in the text itself, a file or a commit, and drops it when you asked for the text alone or for JSON. It aims for non-breaking spaces too, but cannot vouch for them: the model does not see them.
 
 **Before publishing, ask for a score.** "Оцени этот текст по ru-text" ("score this text with ru-text"): 0–10 across five dimensions, and every finding comes with a quotation and the rule. The score can be checked line by line and argued with.
 
