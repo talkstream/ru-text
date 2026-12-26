@@ -110,7 +110,7 @@ Inside a Claude Code session, one command at a time:
 ```
 
 The marketplace is this very repository, so it always holds the latest version. Your copy does not update by
-itself until you turn auto-update on: `/plugin` → **Marketplaces** → ru-text. The manual commands are under
+itself until you turn auto-update on: `/plugin` → **Marketplaces** → ru-text → turn auto-update on. The manual commands are under
 [Updating](#updating).
 
 **Installed it earlier as `ru-text@claude-community`?** That catalogue still serves 2.0.1, and Anthropic has
@@ -339,10 +339,11 @@ Update by replacing the contents instead. This command leaves no nested copies a
 depend on what was in the directory before:
 
 ```bash
+git -C ru-text pull
 rsync -a --delete ru-text/skills/ru-text/ ~/.agents/skills/ru-text/
 ```
 
-The trailing slashes on both paths are required. Substitute your own destination — the one you
+The first command updates the copy you downloaded; without it rsync puts the old version back. The trailing slashes on both paths are required. Substitute your own destination — the one you
 installed to. The replacement also removes any edits you made. No `rsync`? Delete the
 destination directory by hand and copy again; what matters is that the old directory is gone.
 
