@@ -120,7 +120,7 @@ AD-12.6 (single-count with AD-13). A clause can carry both defects in two differ
 
 AD-13.1. Flag an attribution when the source is not identifiable anywhere in the text: no author, organisation, publication, date or link, here or elsewhere in the piece.
 
-AD-13.2. Rewrite by naming the source, or by dropping the attribution and owning the claim. «Исследования показывают, что удалёнка снижает продуктивность» → «По данным опроса N (2025, 1 200 респондентов), …» or «На наших четырёх проектах продуктивность упала».
+AD-13.2. Rewrite by naming the source, or by dropping the attribution and owning the claim. «Исследования показывают, что удалёнка снижает продуктивность» → «По данным опроса N (2025, 1 200 респондентов), …» or «На наших четырёх проектах продуктивность упала». Both are the author's to do. In someone else's text the editor does neither: a source the text does not give would be invented, and advice or a forecast that loses its «специалисты рекомендуют» becomes the author's own opinion. There, report the finding, leave the sentence as it stands and ask in the change list who says so: «[уточнить: кто рекомендует]». Drop the attribution only where the sentence means the same without it.
 
 AD-13.3 (carve-out — a real source). Named, dated and checkable — «По данным Росстата за 2025 год» — is not flagged, and neither is a later reference to a source the piece named once.
 
