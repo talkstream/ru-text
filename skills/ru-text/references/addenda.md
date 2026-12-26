@@ -18,6 +18,9 @@ This file is the index. The rules themselves live in four files beside it, and a
 
 ## How to use the index
 
+A full check (`ru-check`) reads all four files on every text, and the index does not excuse any of them.
+What follows is for an edit on request.
+
 Go through the text once against every row of the three tables below. A row with a candidate, a doubtful
 one included, sends you to the file that holds its rule: open it and decide there. **The forms are
 samples, not the full list:** a phrase that does the same thing is a candidate too. Leave a file closed

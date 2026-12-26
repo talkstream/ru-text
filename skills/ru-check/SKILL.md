@@ -141,8 +141,9 @@ exists to prevent. No search tool on this host → no triage: run the full check
    - UI/interface text → `ux-writing.md`
    - Email/business → `business-writing.md`
 
-5. **Experience-based / neuroslop** — read `addenda.md`: it is an index, and it names the file that
-   holds each rule. Open every file that has a candidate, a doubtful one included, and decide there.
+5. **Experience-based / neuroslop** — read `addenda.md` and all four files it names (`addenda-marks.md`,
+   `addenda-constructions.md`, `addenda-voice.md`, `addenda-substance.md`) on every full check, before
+   deciding that a text has nothing of the kind: a check that skipped them is not the full one.
    The AI-generated-prose tells:
    - Manufactured antithesis (AD-6) — «не X, а Y» / «не просто X, а Y» with no antecedent
    - Preemptive virtue qualifier (AD-7) — «без воды», «чётко, по делу»
