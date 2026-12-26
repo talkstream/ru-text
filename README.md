@@ -142,7 +142,7 @@ tools/extract-atoms.sh skills/ru-text | wc -l
 
 Корпус лежит в 14 справочниках, они подгружаются по запросу. Откройте любой и посчитайте правила сами.
 
-- [`typography.md`](skills/ru-text/references/typography.md) — кавычки, тире, неразрывные пробелы, разрядка чисел, сокращения
+- [`typography.md`](skills/ru-text/references/typography.md) — кавычки, тире, неразрывные пробелы, разряды чисел, сокращения
 - [`info-style.md`](skills/ru-text/references/info-style.md) — каталог из 92 стоп-слов, структура текста, факты вместо оценок
 - [`editorial-punctuation.md`](skills/ru-text/references/editorial-punctuation.md) — сложные предложения, запятые-ловушки, вводные слова
 - [`editorial-grammar.md`](skills/ru-text/references/editorial-grammar.md) — согласование, плеоназмы, управление, деепричастия, омофоны
