@@ -55,7 +55,7 @@ the `main` branch by default, so what they install is current.
 npx skills add talkstream/ru-text
 ```
 
-`skills` can pin a version: `npx skills add talkstream/ru-text#v2.12.2 -y` installs exactly that release.
+`skills` can pin a version: `npx skills add talkstream/ru-text#v3.0.0 -y` installs exactly that release.
 
 Without flags it asks which skills to install and into which agents; `-y --all` answers for
 you, and `-g` installs at user level instead of into the project. By default they land in
@@ -135,7 +135,7 @@ and SSH sessions), VS Code and JetBrains.
 **Pin a version.** Add the release number to the address, and no newer versions will arrive:
 
 ```bash
-claude plugin marketplace add talkstream/ru-text#v2.12.2
+claude plugin marketplace add talkstream/ru-text#v3.0.0
 claude plugin install ru-text@ru-text
 ```
 
@@ -176,7 +176,7 @@ served version 2.10.10. The marketplace from this repository gives the latest on
 To pin a version, add `--ref`:
 
 ```bash
-codex plugin marketplace add talkstream/ru-text --ref v2.12.2
+codex plugin marketplace add talkstream/ru-text --ref v3.0.0
 codex plugin add ru-text@ru-text
 ```
 
@@ -310,10 +310,10 @@ when those directories already exist — it never creates them.
 Start a new session and ask (in Russian, as the skill checks Russian text):
 
 ```
-Вычитай с навыком ru-text: ждать 10-15 минут. Назови номер правила
+Вычитай с навыком ru-text фразу „Разговор займёт 10-15 минут“ и назови номер правила
 ```
 
-The right answer: «10–15 минут», rule R21, a range of numbers. The rule number comes from the ru-text
+The right answer: «Разговор займёт 10–15 минут», rule R21, a range of numbers. The rule number comes from the ru-text
 references, so it cannot appear without the skill. No number, or a different one, means the skill did not load:
 check which directory it went to.
 

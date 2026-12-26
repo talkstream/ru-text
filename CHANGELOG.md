@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [3.0.0] - 2026-12-27
 
 ### Changed
 
@@ -97,7 +97,7 @@ From runs and vendor pages on 2026-12-25:
 
 - Release 2.12.2 was installed with the commands of the guide in Claude Code 2.1.358, Codex CLI 0.179.0, Gemini CLI 0.74.1 and Antigravity CLI 1.6.4; separately, with `skills`, `skillsbd` and by copying on macOS and Linux. This checks the installation. The steps for claude.ai, ChatGPT, Notion, OpenClaw and Windows follow the vendors' pages.
 - How to pin a version and share the plugin with a team is described. Claude Code cloud sessions take the plugin from the claude.ai account, not from a repository's `enabledPlugins`.
-- Installation check: ask to proofread «ждать 10-15 минут» and to name the rule number; the answer is «10–15 минут», R21. In Claude Code with Claude Sonnet 5.6 the rule was named in four runs of four.
+- Installation check: ask to proofread «Разговор займёт 10-15 минут» and to name the rule number; the answer is «Разговор займёт 10–15 минут», R21.
 - Cursor is Grok Build since 2026-11-30: the shared directory `~/.agents/skills` serves both the app and the terminal program.
 
 ### Internal

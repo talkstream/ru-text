@@ -55,7 +55,7 @@ Copy-Item -Recurse ru-text\skills\ru-text "$env:USERPROFILE\.agents\skills\ru-te
 npx skills add talkstream/ru-text
 ```
 
-Версию `skills` умеет закреплять: `npx skills add talkstream/ru-text#v2.12.2 -y` поставит именно этот выпуск.
+Версию `skills` умеет закреплять: `npx skills add talkstream/ru-text#v3.0.0 -y` поставит именно этот выпуск.
 
 Без флагов команда спросит, какие навыки и в каких агентов ставить; `-y --all` отвечает
 за вас, `-g` кладёт навыки на уровень пользователя вместо проекта. По умолчанию они
@@ -135,7 +135,7 @@ SSH-сессии), VS Code и JetBrains.
 **Закрепить версию.** Допишите к адресу номер выпуска, и более новые версии не придут:
 
 ```bash
-claude plugin marketplace add talkstream/ru-text#v2.12.2
+claude plugin marketplace add talkstream/ru-text#v3.0.0
 claude plugin install ru-text@ru-text
 ```
 
@@ -175,7 +175,7 @@ codex plugin add ru-text@ru-text
 Чтобы закрепить версию, добавьте `--ref`:
 
 ```bash
-codex plugin marketplace add talkstream/ru-text --ref v2.12.2
+codex plugin marketplace add talkstream/ru-text --ref v3.0.0
 codex plugin add ru-text@ru-text
 ```
 
@@ -310,10 +310,10 @@ npx skillsbd add talkstream/ru-text/ru-text
 Откройте новую сессию и попросите:
 
 ```
-Вычитай с навыком ru-text: ждать 10-15 минут. Назови номер правила
+Вычитай с навыком ru-text фразу „Разговор займёт 10-15 минут“ и назови номер правила
 ```
 
-Верный ответ: «10–15 минут», правило R21, диапазон чисел. Номер правила взят из справочников ru-text,
+Верный ответ: «Разговор займёт 10–15 минут», правило R21, диапазон чисел. Номер правила взят из справочников ru-text,
 без навыка ему неоткуда появиться. Номера нет или он другой — навык не загрузился: проверьте, в какой
 каталог он попал.
 
