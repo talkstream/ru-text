@@ -80,6 +80,18 @@ else
   fail=$((fail + 1))
 fi
 
+# The counter of the site is named in the privacy policy: the reader has to know where the counts go.
+prepare
+printf 'The event goes to go.ru-text.org, see https://go.ru-text.org/n\n' >> "$d/README.md"
+( cd "$d" && git add -A && git -c user.email=t@t -c user.name=t commit -qm counter )
+if sh "$d/tools/check-private.sh" "$d" >/dev/null 2>&1; then
+  printf 'ok    %-34s — the public address of the counter is allowed\n' "counter control"
+  pass=$((pass + 1))
+else
+  printf 'FAIL  %-34s — gate reds on the address the policy has to name\n' "counter control"
+  fail=$((fail + 1))
+fi
+
 # ⚠ Every planted value below is a STAND-IN, and that is the point of this block. The first
 # draft of this file planted the real ones — the actual repository name, the actual service
 # host, the actual server address — and a background security review flagged it as
@@ -92,6 +104,11 @@ fi
 # shell so that the source holds no literal external scanners take for a real secret.
 case_run "sibling repository"  "see talkstream/ru-text-example for details"               "sibling repository under this owner"
 case_run "service sub-domain"  "docs at service.ru-text.org"                               "service sub-domain"
+case_run "sub-domain of one letter"  "docs at x.ru-text.org"                          "service sub-domain"
+case_run "sub-domain next to «go»"   "docs at ga.ru-text.org"                         "service sub-domain"
+case_run "sub-domain that ends in it" "docs at cargo.ru-text.org"                     "service sub-domain"
+case_run "sub-domain under «go»"     "docs at x.go.ru-text.org"                       "service sub-domain"
+case_run "both on one line"          "go.ru-text.org and ab.ru-text.org"              "service sub-domain"
 case_run "IP address literal"  "host 203.0.113.10"                                         "any IP address literal"
 case_run "payment provider"    "оплата через ЮKassa"                                      "payment provider"
 # ⚠ Регистр латиницы: до 16.08.2026 образцы шли без -i, и «YooKassa» — как пишет сам

@@ -38,7 +38,7 @@ This rubric evaluates text contextually against the whole corpus. «Очень»
 ### What the number is worth
 
 - This is a model's judgement on a rubric. It is not calibrated on human ratings, and two runs on one text may differ by a step.
-- A published check found that model judges agree weakly with experts on Russian text (POLLUX, arXiv 2505.24616, Table 1: rank correlation up to 0.32 for literacy and 0.07 for coherence). Compare scores of one text before and after an edit; do not rank different authors by them.
+- A published check found that model judges agree weakly with experts on the two criteria closest to this rubric, literacy and coherence (POLLUX, arXiv 2505.24616, Table 1: rank correlation up to 0.32 and 0.07; agreement over all criteria is higher). Compare scores of one text before and after an edit; do not rank different authors by them.
 - Goodhart's Law — once a measure becomes the target, it stops working as a good measure (cf. Goodhart; Strathern's formulation). Showing the findings beside the number is the defense.
 
 ---

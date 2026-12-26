@@ -2,7 +2,7 @@
 
 These rules were added later, from real editorial practice, and were not part of the
 plugin's initial rule set. Like the rest of the plugin, they are independently formulated; the
-16 sources in `sources.md` informed the work, but no rule is taken or copied from them. They are
+18 sources in `sources.md` informed the work, but no rule is taken or copied from them. They are
 supported by academic references. Kept separate for traceability: initial rule set vs. experiential
 additions.
 

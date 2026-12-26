@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated:** 8 December 2026 · [Русская версия](PRIVACY_POLICY.ru.md)
+**Last updated:** 26 December 2026 · [Русская версия](PRIVACY_POLICY.ru.md)
 
 **Publisher:** Arseniy Kamyshev (Individual Entrepreneur Arseniy Sergeevich Kamyshev), the author of ru-text.
 
@@ -30,7 +30,7 @@ as code, opens a network connection or stores data.
 - **Files.** `ru-check` and `ru-score` are instructed never to write files; in Claude Code (except the build for the Claude directory) the file-writing tools are also removed from them, see [docs/read-only-enforcement.md](docs/read-only-enforcement.md). `ru-text` returns the corrected text and
   changes a file only when you ask it to.
 
-## What ru-text does not do
+## What the skill does not do
 
 - collect, store or send personal data;
 - make network requests;
@@ -39,13 +39,42 @@ as code, opens a network connection or stores data.
 
 ## The website
 
-[ru-text.org](https://ru-text.org) is a static site served by GitHub Pages. It has no analytics
-and no cookies of its own; GitHub processes visit data under the
+[ru-text.org](https://ru-text.org) is a static site served by GitHub Pages. GitHub processes visit data under the
 [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+The site has a counter of our own. It counts actions, not people: how many times a day each of eight events happened.
+
+- **A visit to the site** and where you came from: directly, from Google, Yandex, Bing, GitHub, ChatGPT, Claude, Telegram, Habr or from
+  another site. The address of that page is not sent.
+- **The answer to “Where do you write?”**: ChatGPT, Claude, a chat (Alice, GigaChat, DeepSeek), an agent (Claude Code, Codex, Cursor)
+  or another program.
+- **Copying with a button** and the place of the button: under one of these answers or in another part of the page. The copied text is
+  not sent.
+- **Going** to the ru-text card in ChatGPT or to the plugins page in Claude.
+- **Going** to the page of a ru-text release on GitHub.
+- **A press** on an email address or on Telegram.
+- **The answer “Yes”** to the question “Does it match?”.
+- **The answer “No”** to it, or a hint you opened, with the reason: the card did not open, the menu has no such item, the program is old,
+  the answer does not match, another reason.
+
+The last two come with your answer to “Where do you write?”, and every event with the page of the site and the language of the page.
+There is nothing else in an event: no name, nothing about your device, no text you are proofreading. The counter sets no cookies, gives
+you no number and writes nothing into your browser, so two actions of one person cannot be linked.
+
+The event goes to our address go.ru-text.org on the Cloudflare network. Like any host, Cloudflare sees the IP address of the request
+and what the browser says about itself, and handles this under its own [privacy policy](https://www.cloudflare.com/privacypolicy/).
+We record neither: the address is needed for a minute, to cut off a flood of requests. All we keep is totals for a day. They are kept
+for two years.
+
+**How to refuse.** Turn on Do Not Track or Global Privacy Control in your browser, and the site will send nothing. Without JavaScript the
+counter is silent too.
+
+The publisher, Individual Entrepreneur Arseniy Sergeevich Kamyshev, is responsible for the counter. Questions:
+[support@ru-text.org](mailto:support@ru-text.org).
 
 ## Children
 
-ru-text collects no data from anyone, children included.
+Neither the skill nor the site keeps data about people, children included.
 
 ## Changes
 

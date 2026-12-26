@@ -13,7 +13,7 @@
 ## Checklist
 
 - [ ] Conventional-commit title (`fix:` / `feat:` / `docs:`)
-- [ ] New rules go to `skills/ru-text/references/addenda.md` (AD-N), not domain files
+- [ ] New rules go to one of `skills/ru-text/references/addenda-*.md` (AD-N) with a row in the index `addenda.md`, not to domain files
 - [ ] All formulations are original — no verbatim quotes, no "distilled from", no author name as endorsement
 - [ ] Russian text follows ru-text typography (« » quotes, em/en dashes, NBSP, … glyph)
 - [ ] Reference files over 100 lines have a Table of Contents

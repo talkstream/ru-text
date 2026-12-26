@@ -6,26 +6,26 @@
 
 ## At a glance
 
-- **What it is.** A Russian proofreading skill for AI agents. It checks typography, bureaucratic register and machine-written text, and shows the rule behind every edit.
+- **What it is.** A Russian proofreading skill for AI agents. It checks typography, bureaucratic register and the tells of AI-written text, and shows the rule behind every edit.
 - **Who it is for.** People who use an AI agent to write or edit Russian: authors, editors, UX writers and people who handle business correspondence.
-- **Works in.** Claude Code, Codex and ChatGPT, Cursor, GitHub Copilot, Gemini CLI and others (full list under Install).
+- **Works in.** Claude Code, Codex and ChatGPT, Cursor, GitHub Copilot, Google Antigravity and others (full list under Install).
 - **Licence and data.** MIT licence. The skill makes no network calls and collects no data.
-- **Releases.** 35 releases since March 2026.
-- **Stars.** 319 GitHub stars.
-- **Catalogues.** The skill is in [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills), a curated list of agent skills with more than 37,000 GitHub stars.
+- **Releases.** 39 releases since March 2026.
+- **Stars.** 331 GitHub stars.
+- **Catalogues.** The skill is in [VoltAgent/claude-code-skills](https://github.com/VoltAgent/claude-code-skills), a curated list of agent skills with more than 38,000 GitHub stars.
 
-Figures in this block are as of 9 December 2026.
+Figures in this block are as of 26 December 2026.
 
 <details>
 <summary>สรุปภาษาไทย · Summary in Thai</summary>
 
 - ru-text คือทักษะ (skill) ตรวจแก้ภาษารัสเซียสำหรับเอเจนต์ปัญญาประดิษฐ์ (AI Agent)
-- ตรวจสอบการจัดวางตัวอักษร สำนวนภาษาราชการ และข้อความที่เขียนโดยเครื่อง และแสดงกฎเบื้องหลังการแก้ไขทุกจุด
+- ตรวจสอบการจัดวางตัวอักษร สำนวนภาษาราชการ และข้อความที่เขียนโดย AI และแสดงกฎเบื้องหลังการแก้ไขทุกจุด
 - สำหรับผู้ที่เขียนหรือตรวจแก้ภาษารัสเซียด้วยเอเจนต์ AI
-- ใช้งานได้ใน Claude Code, Codex และ ChatGPT, Cursor, GitHub Copilot, Gemini CLI และอื่นๆ
+- ใช้งานได้ใน Claude Code, Codex และ ChatGPT, Cursor, GitHub Copilot, Google Antigravity และอื่นๆ
 - ซอฟต์แวร์โอเพนซอร์ส สัญญาอนุญาตแบบ MIT ตัวทักษะไม่เรียกใช้งานเครือข่ายและไม่เก็บข้อมูลใดๆ
-- ออกแล้ว 35 รีลีสตั้งแต่เดือนมีนาคม 2569 และมี 319 ดาว (stars) บน GitHub ณ วันที่ 9 ธันวาคม 2569
-- อยู่ใน VoltAgent/awesome-agent-skills ซึ่งเป็นรายชื่อทักษะเอเจนต์ที่คัดสรรโดยผู้อื่น
+- ออกแล้ว 39 รีลีสตั้งแต่เดือนมีนาคม 2569 และมี 331 ดาว (stars) บน GitHub ณ วันที่ 26 ธันวาคม 2569
+- อยู่ใน VoltAgent/claude-code-skills ซึ่งเป็นรายชื่อทักษะเอเจนต์ที่คัดสรรโดยผู้อื่น
 
 </details>
 
@@ -43,7 +43,7 @@ Hand this sentence to your AI agent:
 
 *In English: install the ru-text skill globally and invoke it when the work is about the quality of Russian text — proofreading, typography, neuroslop cleanup, editing, UX copy, business correspondence — or when ru-text is named directly.* Hand your agent the Russian, not the translation.
 
-That is usually enough: the agent knows where its platform keeps skills better than a year-old instruction does. It works in Claude Code, Codex, Cursor, GitHub Copilot, Google Antigravity, Windsurf, Continue.dev, Cline and JetBrains Junie. Gemini CLI and OpenClaw install the skill with their own command, given in [INSTALL.en.md](INSTALL.en.md#gemini-cli).
+That is usually enough: the agent knows where its platform keeps skills better than a year-old instruction does. It works in Claude Code, Codex, Cursor, GitHub Copilot, Google Antigravity, Windsurf, Continue.dev, Cline and JetBrains Junie. Gemini CLI and OpenClaw install the skill with their own command, given in [INSTALL.en.md](INSTALL.en.md#google-antigravity-and-gemini-cli).
 
 If you would rather run a command, two installers do it: `npx skills add talkstream/ru-text` puts all three skills into the project, and `npx skillsbd add talkstream/ru-text/ru-text` installs one into a directory of its own. Details and flags are in [INSTALL.en.md](INSTALL.en.md#one-command).
 
@@ -145,7 +145,7 @@ These keys act only in the full build and only in Claude Code. In the Claude dir
 
 ru-text does not run the whole corpus over every paragraph — that would be waste, and you would be the one paying for it.
 
-When the skill is called, one file is in context (4 kilobytes): the typography table and the most frequent stop-words. The references sit beside it and load only when needed: "вычитай" ("proofread") adds the index of AI-text tells (10 kilobytes). Say "полная вычитка" or "прогони ru-text" ("full proofread", "run ru-text") and the skill reads 147 to 296 kilobytes of rules, depending on the text.
+When the skill is called, one file is in context (4 kilobytes): the typography table and the most frequent stop-words. The references sit beside it and load only when needed: "вычитай" ("proofread") adds the index of AI-text tells (10 kilobytes). Say "полная вычитка" or "прогони ru-text" ("full proofread", "run ru-text") and the skill reads 251 to 295 kilobytes of rules, depending on the text.
 
 If your instructions ask the agent to check its own text (a line in CLAUDE.md, say), a fast pass runs: typography and stop-words — the things a single line decides. Five findings, or even one tell of AI-written text, and the pass turns into a full proofread: whether a device is legitimate is decided by the carve-outs, and those exist only in the full reference. And the fast pass never calls itself a full proofread.
 
@@ -171,6 +171,17 @@ The corpus sits in 14 reference files, and they load on demand. Open any of them
 - [`addenda.md`](skills/ru-text/references/addenda.md) — seventeen tells of machine writing, with their carve-outs and the uppercase rule
 - [`scoring.md`](skills/ru-text/references/scoring.md) — the scoring rubric: dimensions, weights, lower bounds
 - [`sources.md`](skills/ru-text/references/sources.md) — sources and attribution
+
+## What's new in 3.0
+
+- **The skill works when you ask.** Typography used to go into all of the agent's Russian text; now it comes when you call the skill. To have the agent always write by the rules, add one line to its instructions: «Русский текст пиши с навыком ru-text» ("write Russian text with the ru-text skill").
+- **«Вычитай» ("proofread") is an edit and not the full check.** The word used to start a check against the whole corpus; now you ask for that with «прогони ru-text» ("run ru-text").
+- **The full check is told to open more.** The sections on grammar, punctuation and the tells of AI-written text for every text, the rules for interfaces and letters when the text is one.
+- **An edit is forbidden to add facts.** It changes numbers, names, dates, quotations and the degree of certainty only where a rule requires it, and names the rule. Advice without a source it is told not to pass off as the author's own, but to ask who gave it.
+- **The rule is named in words, not only by its number:** «дефис вместо тире, R15» ("a hyphen instead of a dash").
+- **You choose the typography:** apply it in full, apply it without non-breaking spaces, or leave it alone.
+- **The score moves in steps of 0.5.** "No issues" is a normal answer too.
+- **A new logo and a new site:** [ru-text.org](https://ru-text.org).
 
 ## What's new in 2.12
 

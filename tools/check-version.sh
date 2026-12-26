@@ -177,6 +177,19 @@ if [ -f "$og" ]; then
   fi
 fi
 
+# ── 1c. The version a reader is told to pin ─────────────────────────────────────────
+# INSTALL shows how to hold one release: `…#v2.12.2`, `--ref v2.12.2`. A bump that forgets these lines
+# pins everybody who follows them to the release before. A tree without INSTALL has nothing to tell.
+if [ -f INSTALL.md ]; then
+  release=v$(printf '%s\n' "$points" | head -1 | cut -f2)
+  told=$(grep -ohE '(ru-text#|--ref )v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?' INSTALL.md INSTALL.en.md | sed -E 's/.*(v[0-9])/\1/' | sort | uniq -c | sed -E 's/^ +//')
+  if [ "$(printf '%s\n' "$told" | wc -l | tr -d ' ')" = 1 ] && [ "${told#* }" = "$release" ]; then
+    ok "INSTALL pins $release in ${told%% *} commands"
+  else
+    bad "INSTALL pins another release than $release: $(printf '%s' "$told" | tr '\n' ' ')"
+  fi
+fi
+
 # ── 2. The description fits our budget ───────────────────────────────────────────────
 raw=$(description)
 len=$(printf '%s' "$raw" | cut -f1)

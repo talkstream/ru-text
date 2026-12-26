@@ -659,6 +659,11 @@ d=$(fresh_copy)
 sed 's/"version": "[^"]*"/"version": "9.9.9"/' "$d/gemini-extension.json" > "$d/v" && mv "$d/v" "$d/gemini-extension.json"
 expect_version "one manifest out of step is caught" "version points disagree" "$d"
 
+# A reader who follows INSTALL is held at the release it names: one line left behind is one reader left behind.
+d=$(fresh_copy)
+sed 's/ru-text#v[0-9.]*/ru-text#v1.0.0/' "$d/INSTALL.en.md" > "$d/v" && mv "$d/v" "$d/INSTALL.en.md"
+expect_version "a pinned release left behind in INSTALL is caught" "INSTALL pins another release" "$d"
+
 # A pre-release is a version like any other. The v2.0.0-rc.1 bump caught the prose pattern
 # truncating the suffix — 2.0.0-rc.1 read as 2.0.0 — so a correct tree failed as an
 # eight-way disagreement. This copy pins the fix after the release strips the suffix from
@@ -673,6 +678,10 @@ sed 's/\*\*Version:\*\* [^ ]*/**Version:** 9.9.9-rc.1/' "$d/.claude/CLAUDE.md" >
 # it too — build-og.sh re-renders from this source. Leaving it behind would make this case
 # fail for a reason it is not about, and would model a bump nobody should perform.
 sed 's|class="ver">[0-9.]*<|class="ver">9.9<|' "$d/assets/og/og.html" > "$d/v" && mv "$d/v" "$d/assets/og/og.html"
+# The commands that pin a release move with it as well.
+for f in INSTALL.md INSTALL.en.md; do
+  sed -E 's/(ru-text#|--ref )v[0-9]+\.[0-9]+\.[0-9]+/\1v9.9.9-rc.1/' "$d/$f" > "$d/v" && mv "$d/v" "$d/$f"
+done
 if "$d/tools/check-version.sh" >/dev/null 2>&1; then
   ok "a pre-release version agreeing at every point passes"
 else
@@ -1022,7 +1031,7 @@ expect_dogfood "a stale count left inside a claimant README is caught" "no claim
 # the fixtures stayed green — four of the six sites were pinned by nothing.
 for claim in 'находит 17 признаков ИИ-текста|находит 17 признаков письма машины' \
              'Всего таких признаков 17|Всего таких признаков ровно столько' \
-             '17 признаков машинного текста с|17 признаков письма машины с' \
+             '17 признаков ИИ-текста с|17 признаков письма машины с' \
              'seventeen tells of machine-written text|seventeen marks of machine-written text' \
              'There are seventeen such tells in all|There are seventeen such items in all' \
              'seventeen tells of machine writing, with|seventeen tells of machine prose, with'; do
@@ -1353,6 +1362,11 @@ assert s.count(old) == 1, 'anchor moved; fix the fixture'
 io.open(p, 'w', encoding='utf-8').write(s.replace(old, '## Anti-Patterns: Top 29'))
 PYEOF
 expect_dogfood "a template heading that miscounts its own section is caught" "does not head its section" "$d"
+
+# The size of a full check moves with every rule, and the READMEs state it.
+d=$(fresh_copy)
+printf '%09000d' 0 >> "$d/skills/ru-text/references/typography.md"
+expect_dogfood "a full check that has grown past what the README says is caught" "says the full check reads" "$d"
 
 # The Russian half of the Notion README was held by nothing: «сверяет с обеими половинами»
 # was true of the code and false of the cases.
@@ -1782,7 +1796,7 @@ python3 - "$d/README.md" <<'PYEOF'
 import io, sys
 p = sys.argv[1]
 s = io.open(p, encoding='utf-8').read()
-s = s.replace('машинного текста', 'машинного~текста', 1)
+s = s.replace('русского текста', 'русского~текста', 1)
 io.open(p, 'w', encoding='utf-8').write(s)
 PYEOF
 expect_typo "a literal tilde standing in for a non-breaking space is caught" "literal ~" "$d"

@@ -15,6 +15,14 @@ body:
       description: Что не так и как правильно — одной-двумя фразами. What is wrong and what is right, in a sentence or two.
     validations:
       required: true
+  - type: input
+    id: number
+    attributes:
+      label: Номер правила и версия · Rule number and version
+      description: Если правило уже есть и его надо исправить. Номер навык называет у каждой правки, версия стоит на странице выпусков. If the rule exists and needs a fix; the skill names the number at every edit, the version is on the releases page.
+      placeholder: R21, 3.0.0
+    validations:
+      required: false
   - type: textarea
     id: examples
     attributes:

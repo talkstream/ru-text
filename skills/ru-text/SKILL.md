@@ -25,7 +25,7 @@ Credits and recommended reading: `references/sources.md`
 
 **Someone else's words stay theirs**: never rewrite quoted material, code blocks or third-party text inside the user's document; report an issue there if it matters.
 
-**Meaning stays**: an edit never adds facts or changes numbers, names, dates, quotations, negations or degree of certainty unless its rule requires it; compare before returning.
+**Meaning stays**: an edit adds no facts and changes numbers, names, dates, quotations, negations or degree of certainty only as its rule requires; compare before returning.
 
 ## Typography
 

@@ -5,6 +5,111 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+**What you will notice first**
+
+- «Вычитай» asks for an edit now, not for the full check. In 2.12 it read the whole corpus; the full check is «прогони ru-text» or «полная вычитка».
+- Typography no longer goes into all of the agent's Russian text by itself. It comes with the skill when you call it, or always, if you put one line into your settings: «Русский текст пиши с навыком ru-text».
+
+**Invocation**
+
+- The skills are called on request. The `ru-text` description now opens with «Russian text quality on request»; the «Always-On: Typography» heading is «Typography», and the table under it is written for Russian text produced or edited with the skill. OpenClaw's `always: true` is removed.
+- One word, one skill. The instructions route «вычитай» and «проверь текст» to `ru-text`, and the full-corpus check to «прогони ru-text», «полная вычитка» and «вычитай через ru-text»; the `ru-check` description names that boundary. The «Быстрая проверка» (quick check) mode starts only when a standing instruction asks the agent to check its own text as a routine; on an explicit request or when a gate requires it, the full corpus check runs.
+- `ru-text` is told to check every proofreading against the neuroslop index in `addenda.md`, not only the experience rules, and to name the rule behind each change.
+- Constant typography is one line in the user's own settings: «Русский текст пиши с навыком ru-text». Both READMEs carry it in a «Did you know?» block. The skill says: Russian text written with it follows the skill's typography table; text handed over for proofreading gets typography fixes listed with the other changes.
+- The `ru-text` description has six new trigger words: «исправь», «улучши», «канцелярит», «нейрослоп», «русский текст», «скилл ru-text».
+- In Claude Code, in the full build (the one installed from the plugin marketplace, with the tool-denial keys), `ru-check` and `ru-score` set `background: false`: the result arrives in the same turn in which you asked for it.
+
+**What changes in your edits**
+
+- A full `ru-check` is full: whatever kind the text is, it reads both files on grammar and punctuation and all four files of the AD rules. A misspelling is a finding too, although no file of the corpus lists misspellings.
+- Numerals: the row «10+» of editorial-grammar §G.1 is about a number the reader takes away. A number that passes by («ответим в течение двенадцати дней») stays as the author wrote it, and so does a count in words in a personal letter or a post («двадцать лет назад»).
+- An empty phrase goes with its frame (AD-6.2): when the half that is left of «не X, а Y» carries no fact either, the whole sentence goes, not only the contrast.
+- Advice without a source stays advice (AD-13.2): in someone else's text the check neither invents a source nor turns «специалисты рекомендуют» into the author's own opinion. It leaves the sentence and asks who says so.
+- A finding names its rule in words, the number after them: «дефис вместо тире, R15», never «R15» alone.
+- Meaning stays: an edit adds no facts and changes no numbers, names, dates, quotations, negations or degree of certainty unless a rule requires it. The result is compared with the source before the answer.
+- Typography has three modes: full (default), without non-breaking spaces, and untouched. You pick one with a word in the request or a line in the project's instructions; the picked mode does not lower the `ru-score` mark.
+- `ru-score` scores in steps of 0.5 and rounds the total down. «Замечаний нет» (no issues) is a normal result: no remark is looked for to fill a cell, and such a dimension gets 9.5 or 10.
+- Claims with no confirmed source are gone from `scoring.md`, among them the research figures and «the only way to raise the score is to write better». The score is called what it is: a model's judgement on a rubric, not calibrated on human ratings; two runs on one text may differ by a step. Use it to compare one text before and after an edit, not different authors.
+- `addenda.md` is now an index, and the 18 AD rules live in four files: `addenda-marks.md`, `addenda-constructions.md`, `addenda-voice.md`, `addenda-substance.md`. The full check reads all four; an edit on request goes by the index and opens the file a phrase calls for. The rules moved as they were, but for AD-6.2 and AD-13.2 above.
+- New carve-outs: «со своей стороны» stays where the parties' duties are set against each other (business-writing D.1); «так же» and «также» are left alone when the text does not show which was meant (editorial-grammar K.3); «начиная с» is not a pleonasm (J.1.4). Business correspondence gains replacements for two phrases: «Со своей стороны готовы» and «С уважением и наилучшими пожеланиями».
+
+**Quality checklist (`SKILL.md`)**
+
+- The dash at an omitted word is exempt from the dash budget and is not trimmed (editorial-punctuation A.6.4, addenda AD-1.9).
+- Several routing rows are shortened to keep `SKILL.md` within its 650-word budget.
+
+### Brand
+
+- `logo-round.png`, `assets/mark.png` and `assets/mark-invert.png` are gone: a page that shows them by a direct link should take the new files from `assets/brand/`.
+- A new mark, «Т-каретка», with its icons and social images in `assets/brand/`, and a name and mark policy: `TRADEMARKS.md`, `TRADEMARKS.ru.md`. The rules stay under MIT; the mark is not part of that licence.
+- The site, https://ru-text.org, is new: what the skill does on a real text, how to connect it to each program, which AI services work in Russia, and what it finds and misses.
+
+### Added
+
+- **Dash at an omitted word: sources** (editorial-punctuation A.6, addenda AD-1.9). The rule follows the 2006 Rules of Russian Orthography and Punctuation (ПАС), §16–18, and Rosenthal §80; for numerals («на 44 года; в худшем темпе — на 18») it extends the examples of ПАС and Rosenthal, as the corpus itself says.
+- **Dash at an omitted word: where the rule stays silent.** A table lists the cases without a dash (a verb of motion with its purpose, a subject characterised by place). A missing dash is flagged only after a semicolon or a sentence break with words on both sides; this is our reading, not a direct statement of ПАС.
+- **Dash at an omitted word: the AD-1 budget.** Such a dash is not counted toward the AD-1 budget and is not trimmed; after a comma in short parts it is the author's choice either way.
+- **Sources.** `sources.md` cites ПАС (2006, ed. V. V. Lopatin) and Gramota.ru.
+- **Privacy policy:** a section about the site's own counter: eight actions, totals for a day, no cookies and no number for a visitor. The skill itself still sends nothing.
+- **Contributing:** `CONTRIBUTING.md` now says that the licence of a contribution covers a rule proposed in an issue too.
+- **Issue templates:** a «Propose a rule» form with the three acceptance checks (terminology, false positives, severity) and a source field; the template chooser links the private vulnerability form.
+- **Docs:** `docs/invocation-3.0.md` records the invocation decisions; `docs/read-only-enforcement.md` records how the read-only rule is technically enforced. `docs/scoring-3.0.md` lists what left the scoring rubric and why.
+- **README and SUPPORT:** in place of the promise not to touch your style, the README restates the rule on living speech and gives the amount of rules the skill reads; SUPPORT puts mail first and says that GitHub threads are public.
+- **Roadmaps:** `docs/roadmap-v3-grammar.md` and `docs/roadmap-v3-formative.md` now say the grammar layer and the formative direction belong to the 3.x line, not to 3.0.
+
+### Fixed
+
+Thanks to @CBEPX for reporting #33. Three corrections to the rule text followed from it.
+
+- `editorial-punctuation.md` §B: «тем не менее» is not an introductory phrase. No comma follows it; a comma stands before it where it opens a clause (Gramota, answer 235193). The old row put a comma after the phrase at the start of a sentence.
+- `info-style.md` §B: «можно сделать» → «сделайте» applies only when the sentence is an instruction. Permission or possibility («Это можно сделать завтра») stays as written. The Notion template carries the same distinction.
+- `editorial-grammar.md` §G.1: large round numbers keep their approximation, as the section's own exception requires: «тысяч десять запросов» → «около 10 тыс. запросов».
+
+In addition, two notes in `addenda.md` no longer point at the author's local files.
+
+### Packaging and compliance
+
+- One descriptor in every manifest (Claude plugin and marketplace, Codex, Cursor, Gemini, OpenClaw): «Russian text quality for AI agents, when you ask: …». The `ai-text-detection` keyword and tag are removed: ru-text does not detect authorship. Cursor gets `author.url` and `homepage`; the marketplace entry's `homepage` is the site.
+- The Codex and ChatGPT long description is corrected: it no longer says that the typography table is always applied, and it names what the rules cover instead of what the plugin does to spaces. The `agents/openai.yaml` and `agents/gemini.yaml` lines follow the new descriptor.
+- `PRIVACY_POLICY.md` and `TERMS.md` say what the plugin does with data: the agent reads the text or file the user names; the user's AI product and its model provider process the conversation; the publisher receives nothing; `ru-check` and `ru-score` are instructed never to write files, and in Claude Code (the full build) the file-writing tools are also disabled for them; `ru-text` changes a file only on request.
+- Both documents name the publisher: Arseniy Kamyshev (Individual Entrepreneur Arseniy Sergeevich Kamyshev). Russian versions: `PRIVACY_POLICY.ru.md`, `TERMS.ru.md`.
+- `SECURITY.md` describes what in the plugin can be attacked (the skills are instructions an agent follows) and the private channels: GitHub private vulnerability reporting and security@ru-text.org. New `SUPPORT.md`; support@ru-text.org and security@ru-text.org are the support and security contacts.
+- READMEs (RU and EN): a section «What the plugin runs and sends» (no code, no server, no network calls of its own) and three example requests, the same in both READMEs, in `defaultPrompt` of the Codex manifest and in `docs/directory-card.md`.
+- The Codex manifest carries release notes and a Russian translation of the ChatGPT and Codex listing (subtitle «Вычитка русского текста» and the description); OpenAI accepts and keeps the translation but does not show it yet. The support, privacy and terms links of the Claude and Codex listings, and the documentation link of the Claude one, point at the site.
+- `README.md` gets a «Коротко» block, the Russian counterpart of «At a glance»; both READMEs link to the site.
+
+### Install paths
+
+`INSTALL.md`, `INSTALL.en.md` and `tools/install-paths.tsv` re-read from the vendors' own pages on 2026-12-08:
+
+- Windsurf is now Devin Desktop: `.devin/skills` and `~/.config/devin/skills`, with `.windsurf/skills` still read; the old `~/.codeium/windsurf/skills` is no longer in the table.
+- JetBrains Junie CLI reads `~/.agents/skills` and, in a trusted project, `.agents/skills`; the IDE plugin is not covered by the vendor page.
+- GitHub Copilot, Cline and Continue.dev also read `.claude/skills`; Cline has the user path `~/.cline/skills`; Cursor also loads `~/.claude`, `~/.codex`, `.claude` and `.codex` skills.
+- Continue.dev: its paths come from an issue, not a docs page.
+- Notion: skills are invoked with «/»; as recorded on 2026-12-25, Notion AI comes with the Business and Enterprise plans, and Free and Plus get a small number of trial answers.
+- Notion template: its rules apply to the selection on every call; the words «always applied» are gone (the template already runs only when invoked).
+
+From runs and vendor pages on 2026-12-25:
+
+- Release 2.12.2 was installed with the commands of the guide in Claude Code 2.1.358, Codex CLI 0.179.0, Gemini CLI 0.74.1 and Antigravity CLI 1.6.4; separately, with `skills`, `skillsbd` and by copying on macOS and Linux. This checks the installation. The steps for claude.ai, ChatGPT, Notion, OpenClaw and Windows follow the vendors' pages.
+- How to pin a version and share the plugin with a team is described. Claude Code cloud sessions take the plugin from the claude.ai account, not from a repository's `enabledPlugins`.
+- Installation check: ask to proofread «ждать 10-15 минут» and to name the rule number; the answer is «10–15 минут», R21. In Claude Code with Claude Sonnet 5.6 the rule was named in four runs of four.
+- Cursor is Grok Build since 2026-11-30: the shared directory `~/.agents/skills` serves both the app and the terminal program.
+
+### Internal
+
+- Gate `check-neutral`: the skills name no vendor outside a product name.
+- Gate `check-install.sh` checks the path tables of `INSTALL.md` and `INSTALL.en.md` against `tools/install-paths.tsv`.
+- Gate `check-listing.sh`: the catalogues' pre-submission checklist, with a `--release` mode for the Claude directory.
+- `build-release-tree.sh` writes the clean tree for the Claude directory from committed files, names the source commit, and refuses to build when a shipped file is modified or staged.
+- The golden-set contract is amended: a no-break place moved from the findings to «Не проверено:» is not a loss; a place on neither list is.
+- A gate rejects a reference file past 800 lines or 40,000 bytes, and an `addenda.md` index row that leads nowhere.
+- The routing set gains cases for the new trigger words, positive and negative: six negative ones, one per new word or phrase.
+
 ## [2.12.2] - 2026-12-25
 
 ### Changed

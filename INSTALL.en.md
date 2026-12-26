@@ -244,7 +244,7 @@ owner decides whether members may add marketplaces of their own.
 release](https://github.com/talkstream/ru-text/releases/latest). On the same plugins page: **Add** → **Upload plugin**; if your sidebar still shows **Customize**: **Customize** → **Skills** → **+** → **Create skill** →
 **Upload a skill**. Skills are available on every plan, Free included, but code execution has to be enabled
 ([help article](https://support.claude.com/en/articles/12512180-use-skills-in-claude)). The archive holds a
-single top-level folder, `ru-text/` — the shape both claude.ai and the API require — and 284 KB unpacked
+single top-level folder, `ru-text/` — the shape both claude.ai and the API require — and 305 KB unpacked
 against a 30 MB ceiling.
 
 **The Claude API.** The same archive goes to `POST /v1/skills` with the `skills-2025-10-02`

@@ -463,7 +463,7 @@ EN = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'n
 CLAIMS = [
     ('README.md',    'находит {N} признаков ИИ-текста'),
     ('README.md',    'Всего таких признаков {N}'),
-    ('README.md',    '{N} признаков машинного текста с'),
+    ('README.md',    '{N} признаков ИИ-текста с'),
     ('README.en.md', '{EN} tells of machine-written text'),
     ('README.en.md', 'There are {EN} such tells in all'),
     ('README.en.md', '{EN} tells of machine writing'),
@@ -474,7 +474,7 @@ CLAIMS = [
     # validates and keeps it but does not show it yet («Importing them doesn't yet change the text
     # shown in the Plugins Directory», submission.md, read 09.12.2026); held now, so the count is
     # true on the day it is shown.
-    ('.codex-plugin/plugin.json', '{N} признаков машинного текста (нейрослоп)'),
+    ('.codex-plugin/plugin.json', '{N} признаков ИИ-текста (нейрослоп)'),
     # The one-line descriptor of every manifest (3.0, plan step 2.4): catalogues show it as the listing line.
     ('.claude-plugin/plugin.json', '{EN} tells of machine-written text,'),
     ('.claude-plugin/marketplace.json', '{EN} tells of machine-written text,'),
@@ -898,6 +898,30 @@ print('  ok    every reference file fits 40000 bytes and 800 lines; the index le
 PYZ
 }
 if references_fit; then :; else fail=$((fail + 1)); fi
+
+# ── What the full check reads, in kilobytes ─────────────────────────────────────────
+# Both READMEs tell what a full check costs in context, and nobody recounted it: «147» stayed when the
+# check began to read every file of the AD rules, which with its own instructions makes 251 (review of 26.12.2026).
+full_check_size() {
+  python3 - <<'PYF'
+import glob, os, re, sys
+R = 'skills/ru-text/references/'
+always = ['skills/ru-check/SKILL.md'] + [R + f for f in ('typography.md', 'anti-patterns.md', 'info-style.md', 'editorial-punctuation.md', 'editorial-grammar.md')] + glob.glob(R + 'addenda*.md')
+rest = [R + 'ux-writing.md', R + 'business-writing.md']
+low = sum(map(os.path.getsize, always)) / 1024
+high = low + sum(map(os.path.getsize, rest)) / 1024
+bad = 0
+for name, shape in (('README.md', r'от\s(\d+)\sдо\s(\d+)\sкилобайт'), ('README.en.md', r'(\d+) to (\d+) kilobytes')):
+    said = re.findall(shape, open(name, encoding='utf-8').read())
+    if len(said) != 1 or abs(int(said[0][0]) - low) > 3 or abs(int(said[0][1]) - high) > 3:
+        print('  FAIL  %s says the full check reads %s kilobytes, and it reads %d to %d' % (name, ' to '.join(said[0]) if said else 'no number of', low, high))
+        bad = 1
+if not bad:
+    print('  ok    both READMEs say what a full check reads: %d to %d kilobytes' % (low, high))
+sys.exit(bad)
+PYF
+}
+full_check_size || fail=$((fail + 1))
 
 [ "$fail" -eq 0 ] && { echo "check-dogfood: PASS"; exit 0; }
 echo "check-dogfood: FAIL — $fail check(s)"

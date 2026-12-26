@@ -75,6 +75,10 @@ echo "check-private: no private-contour identifiers in tracked files"
 # literals (`git grep -nE '\b([0-9]{1,3}\.){3}[0-9]{1,3}\b'`), and `ru-text.org` appears five
 # times bare with no sub-domain anywhere.
 #
+# One sub-domain is public and has to be named: `go.ru-text.org`, where the site sends its counts
+# (26.12.2026). The privacy policy tells the reader about it, so a gate against it would be a gate
+# against honesty. The pattern lets exactly this label through — not a longer one, not one in front of it.
+#
 # No look-ahead and no `\b`: git grep speaks POSIX ERE, rejects `(?!…)` outright and silently
 # matches NOTHING on a word boundary — both verified against a throwaway repository, not
 # assumed. The IP pattern therefore fences itself with explicit non-digit neighbours, which
@@ -87,7 +91,7 @@ echo "check-private: no private-contour identifiers in tracked files"
 # is `ru-text` exactly, so any `talkstream/ru-text-<suffix>` is by construction another one.
 # Measured: 72 bare `talkstream/ru-text` and 4 `.git` forms in the tree, none with a suffix.
 PATTERNS='sibling repository under this owner|talkstream/ru-text-
-service sub-domain|[a-z0-9-]+\.ru-text\.org
+service sub-domain|[a-z0-9-]{3,}\.ru-text\.org|(^|[^a-z0-9-])([a-z0-9-]|[a-fh-z0-9-][a-z0-9-]|g[a-np-z0-9-])\.ru-text\.org|\.go\.ru-text\.org
 any IP address literal|(^|[^0-9.])([0-9]{1,3}\.){3}[0-9]{1,3}([^0-9.]|$)
 payment provider|yookassa|ЮKassa|ЮКасса
 hosting provider|[Ss]electel|[Сс]електел
