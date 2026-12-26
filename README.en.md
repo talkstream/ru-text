@@ -175,8 +175,8 @@ The corpus sits in 14 reference files, and they load on demand. Open any of them
 ## What's new in 3.0
 
 - **The skill works when you ask.** Typography used to go into all of the agent's Russian text; now it comes when you call the skill. To have the agent always write by the rules, add one line to its instructions: «Русский текст пиши с навыком ru-text» ("write Russian text with the ru-text skill").
-- **«Вычитай» ("proofread") is an edit and not the full check.** The word used to start a check against the whole corpus; now you ask for that with «прогони ru-text» ("run ru-text").
-- **The full check is told to open more.** The sections on grammar, punctuation and the tells of AI-written text for every text, the rules for interfaces and letters when the text is one.
+- **«Вычитай» ("proofread") is an edit and not the full check.** The word used to call the full check too; now you ask for that with «прогони ru-text» ("run ru-text").
+- **The full check is told to open more.** The sections on grammar, punctuation and the tells of AI-written text for every text, the rules for interfaces and letters when the text is one. On 24 texts it listed 154 findings against 181 for 2.12.2, and three model judges marked a lost meaning 7 times against 21 (Claude Code 2.1.358, Sonnet 5.6, one answer per text, 26 December 2026).
 - **An edit is forbidden to add facts.** It changes numbers, names, dates, quotations and the degree of certainty only where a rule requires it, and names the rule. Advice without a source it is told not to pass off as the author's own, but to ask who gave it.
 - **The rule is named in words, not only by its number:** «дефис вместо тире, R15» ("a hyphen instead of a dash").
 - **You choose the typography:** apply it in full, apply it without non-breaking spaces, or leave it alone.

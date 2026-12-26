@@ -11,8 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 **What you will notice first**
 
-- «Вычитай» asks for an edit now, not for the full check. In 2.12 it read the whole corpus; the full check is «прогони ru-text» or «полная вычитка».
-- Typography no longer goes into all of the agent's Russian text by itself. It comes with the skill when you call it, or always, if you put one line into your settings: «Русский текст пиши с навыком ru-text».
+- «Вычитай» asks for an edit now, not for the full check. In 2.12 the same word also stood first among the triggers of the full check, which is now «прогони ru-text» or «полная вычитка».
+- Typography no longer goes into all of the agent's Russian text by itself. It comes with the skill when you call it. To ask for it in every Russian text, put one line into your settings: «Русский текст пиши с навыком ru-text».
 
 **Invocation**
 
@@ -25,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 **What changes in your edits**
 
-- A full `ru-check` is full: whatever kind the text is, it reads both files on grammar and punctuation and all four files of the AD rules. A misspelling is a finding too, although no file of the corpus lists misspellings.
+- The full `ru-check` is told to read more: whatever kind the text is, both files on grammar and punctuation and all four files of the AD rules. On 24 texts it listed 154 findings against 181 for 2.12.2, and three model judges marked a lost meaning 7 times against 21 (Claude Code 2.1.358, Sonnet 5.6, one answer per text, 26 December 2026). A misspelling is a finding too, although no file of the corpus lists misspellings.
 - Numerals: the row «10+» of editorial-grammar §G.1 is about a number the reader takes away. A number that passes by («ответим в течение двенадцати дней») stays as the author wrote it, and so does a count in words in a personal letter or a post («двадцать лет назад»).
 - An empty phrase goes with its frame (AD-6.2): when the half that is left of «не X, а Y» carries no fact either, the whole sentence goes, not only the contrast.
 - Advice without a source stays advice (AD-13.2): in someone else's text the check neither invents a source nor turns «специалисты рекомендуют» into the author's own opinion. It leaves the sentence and asks who says so.
