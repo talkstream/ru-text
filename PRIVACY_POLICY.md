@@ -1,13 +1,14 @@
 # Privacy Policy
 
-**Last updated:** 26 December 2026 · [Русская версия](PRIVACY_POLICY.ru.md)
+**Last updated:** 29 December 2026 · [Русская версия](PRIVACY_POLICY.ru.md)
 
 **Publisher:** Arseniy Kamyshev (Individual Entrepreneur Arseniy Sergeevich Kamyshev), the author of ru-text.
 
 ## In short
 
-ru-text is a Russian proofreading skill for AI agents: Markdown files with instructions and reference files. It has no server, no account
-and no analytics, and its publisher receives none of your data. The text you give the agent is read by
+ru-text is a Russian proofreading skill for AI agents: Markdown files with instructions and reference files. The skill has no server, no account
+and no analytics, and through it the publisher receives none of your data. The ru-text server and the check on the site have
+[a policy of their own](https://ru-text.org/en/service/privacy/). The text you give the agent is read by
 the AI product you use the skill in, and that product's own privacy policy applies to it.
 
 ## What ru-text is
@@ -43,7 +44,8 @@ as code, opens a network connection or stores data.
 [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
 On the page “Check a paragraph” the text you have pasted goes to the server of ru-text when you press “Check”. Before that, when you touch
-the field, a request for a pass goes there, with no text in it. What happens to them is said in the policy of the service. No other page of the site sends your texts anywhere.
+the field, a request for a pass goes there, with no text in it. What happens to them is said in the [policy of the
+service](https://ru-text.org/en/service/privacy/). No other page of the site sends your texts anywhere.
 
 The site has a counter of our own. It counts actions, not people: how many times a day each of eight events happened.
 

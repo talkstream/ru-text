@@ -1,12 +1,12 @@
 # Terms of Use
 
-**Last updated:** 8 December 2026 · [Русская версия](TERMS.ru.md)
+**Last updated:** 29 December 2026 · [Русская версия](TERMS.ru.md)
 
 **Publisher:** Arseniy Kamyshev (Individual Entrepreneur Arseniy Sergeevich Kamyshev), the author of ru-text.
 
 ## What ru-text is
 
-ru-text is a Russian proofreading skill for AI agents: Markdown files with instructions and reference files. Your agent reads three skills and their reference files. There is no server, no account,
+ru-text is a Russian proofreading skill for AI agents: Markdown files with instructions and reference files. Your agent reads three skills and their reference files. The skill has no server, no account
 and no fee.
 
 ## Licence
