@@ -55,6 +55,14 @@ Open it and press the plus button. The skill then works in ChatGPT — in the br
 
 The agent picks skills up when a session starts, so start a new one. Then try it on real text: give the agent a paragraph and ask it to "вычитай" ("proofread this"; in Codex CLI, with the [skill's name](INSTALL.en.md#codex-and-chatgpt)). What comes back is a corrected version and a list of edits. No list — the agent did not load the skill; see [INSTALL.en.md](INSTALL.en.md).
 
+## The server: the same answer every time
+
+A skill reads a text through a model, and two runs may differ. The ru-text server has no neural network: until the rules change, the same text gets the same edit. It sets quotes, dashes and no-break spaces, points at bureaucratic wording and looks borrowed words up in the normative dictionaries.
+
+There is nothing to install: [connect it to your AI](https://ru-text.org/en/connect/). Signing in is one button, without a name or an e-mail. 50 checks a day are free. The skills work without it too.
+
+To try it on the site, [check a paragraph](https://ru-text.org/en/check/).
+
 ## What a day with it looks like
 
 Three short moves.
@@ -171,6 +179,12 @@ The corpus sits in 14 reference files, and they load on demand. Open any of them
 - [`addenda.md`](skills/ru-text/references/addenda.md) — seventeen tells of machine writing, with their carve-outs and the uppercase rule
 - [`scoring.md`](skills/ru-text/references/scoring.md) — the scoring rubric: dimensions, weights, lower bounds
 - [`sources.md`](skills/ru-text/references/sources.md) — sources and attribution
+
+## What's new in 3.1
+
+- **The server.** Until the rules change, it edits the same text the same way, and it looks borrowed words up in the dictionaries. [How to connect it](https://ru-text.org/en/connect/).
+- **A check on the site.** Paste a paragraph and see what the program finds: [ru-text.org/en/check](https://ru-text.org/en/check/).
+- **The dash after a pronoun.** The rules now name the cases where it is right: «Ты — повар, я — официант».
 
 ## What's new in 3.0
 

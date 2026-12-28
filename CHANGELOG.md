@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **The ru-text server.** The skills can be joined by a server that gives the same answer to the same text until its rules change: `ru_fix` sets typography, `ru_check` points at bureaucratic wording and clichés, `ru_score` counts findings, `ru_norm` looks borrowed words up in the normative dictionaries of Russian. There is no neural network in it. Signing in is one button, without a name or an e-mail: https://ru-text.org/en/connect/
+- A page of the site checks a paragraph with nothing installed: https://ru-text.org/en/check/
+
+### Changed
+
+- The dash between subject and predicate (editorial-punctuation, «Dash between subject and predicate»; R17 points there): a personal or a demonstrative pronoun takes none («Он врач»), and the cases where the author's dash is right are named: a contrast, a noun put first, a question of surprise, stress, «не …, а …», an infinitive. The row about «является» in `SKILL.md` and in the Notion template says the same. AD-1 does not count these dashes.
+- The privacy policy says what the page of the site sends. The skills themselves make no network calls, as before.
+
 ## [3.0.0] - 2026-12-27
 
 ### Changed
