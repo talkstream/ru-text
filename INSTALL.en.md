@@ -282,6 +282,10 @@ The command writes the skill to `<cwd>/.agents/skills/ru-text`, the shared direc
 there is nothing to move. The NeuralDeep
 catalogue pins no version and always installs the current state of `main`.
 
+## The ru-text server: if you want it
+
+The skills work without a network. A server can be connected beside them: a program without a neural network that sets typography, points at bureaucratic wording and looks borrowed words up in the dictionaries. There is nothing to put on your computer. The address of the server, the buttons and the commands for each program are on the page [Connect the ru-text server](https://ru-text.org/en/connect/).
+
 ## What an agent cannot work out for itself
 
 Four facts trial and error cannot discover, because they are negative.
