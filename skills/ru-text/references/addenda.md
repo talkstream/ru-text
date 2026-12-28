@@ -72,7 +72,7 @@ The index gives one or two forms of each tell. These are the others that most of
 
 | Rule | Forms |
 |---|---|
-| AD-1 | more than two dashes in a paragraph · dashes in consecutive sentences · a dash where a colon, a semicolon or no mark fits — «Это — важно» |
+| AD-1 | more than two dashes in a paragraph · dashes in consecutive sentences · a dash where a colon, a semicolon or no mark fits — «Это — важно» · not a sign, stays: «он — не повар, а официант», «ты — повар, я — официант», «Он — директор?!» (`editorial-punctuation.md` §A.2) |
 | AD-6 | «X, а не Y» · «это не X. Это Y» · «не про X, а про Y» · «дело не в X, а в Y» · «не потому что X, а потому что Y» · «не там, где X, а там, где Y» |
 | AD-7 | «честно говоря» · «скажу честно» · «прямо скажем» · «без лишних слов» · «простыми словами» · «на пальцах» · «без всякой магии» · «если честно» · «не буду врать» · «откровенно говоря» · «без обиняков» · «начистоту» · «разложу по полочкам» · «быстро, качественно, надёжно» about one's own work |
 | AD-8 | «Вы абсолютно правы» · «Прекрасная идея» · «Готов помочь» · «Обращайтесь, если что» · «Сейчас всё объясню» · «Хороший вопрос» · «Если будут вопросы — спрашивайте» |

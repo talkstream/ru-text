@@ -53,7 +53,7 @@ Typography reference: `references/typography.md`
 
 | Stop-word | Replace with |
 |---|---|
-| является | — (dash) or restructure |
+| является | — (pronoun: nothing), restructure |
 | осуществлять | делать, проводить |
 | в настоящее время | сейчас |
 | данный | этот |

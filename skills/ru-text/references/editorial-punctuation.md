@@ -44,15 +44,16 @@ infinitive|infinitive|yes: Жить -- Родине служить
 noun (nom.)|infinitive|yes: Наша задача -- закончить проект
 infinitive|noun (nom.)|yes: Читать -- большое удовольствие
 numeral|numeral|yes: Дважды два -- четыре
+noun (nom.)|numeral|yes: Срок -- пять дней; not customary in technical text with digits: Длина кабеля 3 м
 noun (nom.)|это/вот/значит + noun|yes: Язык -- это инструмент мышления
 
-Dash is NOT placed:
+Dash is NOT placed (ПАС §15; Розенталь §5):
 
-1. "не" before predicate: Бедность не порок
-2. Subject is personal pronoun: Он врач (but: Он -- это тот, кто поможет)
+1. "не" before predicate: Бедность не порок. The author's dash stays in «не …, а …» (Он -- не повар, а официант) and with an infinitive (Начать -- не закончить)
+2. Subject is a personal or demonstrative pronoun: Он врач, also where «является» was cut; Это наш офис. The author's dash stays, and none is added, in a contrast (Ты -- повар, я -- официант; Я -- повар, Илья -- официант), when the noun comes first (Автор сметы -- она), in a question of surprise (Он -- директор?!) and under stress (Это -- мой дом: stress is not written, so between «это» and a noun take the dash itself for its sign). A dash is placed before «это» or «вот» (Он -- это тот, кто поможет)
 3. Parenthetical/adverb/conjunction/particle between: Собака тоже друг; Вода словно зеркало
-4. Predicate before subject (inversion): Замечательный человек ваш отец
-5. как/будто/словно between: Глаза как звёзды
+4. Predicate before subject (inversion): Замечательный человек ваш отец; the author's dash stays
+5. как/будто/словно between: Глаза как звёзды; the author's dash that stresses the predicate stays
 
 ### A.3. Colon
 
