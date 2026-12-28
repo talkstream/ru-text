@@ -20,7 +20,7 @@ body:
     attributes:
       label: Номер правила и версия · Rule number and version
       description: Если правило уже есть и его надо исправить. Номер навык называет у каждой правки, версия стоит на странице выпусков. If the rule exists and needs a fix; the skill names the number at every edit, the version is on the releases page.
-      placeholder: R21, 3.0.0
+      placeholder: R21, 3.1.0
     validations:
       required: false
   - type: textarea
