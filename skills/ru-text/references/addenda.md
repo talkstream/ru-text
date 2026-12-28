@@ -34,7 +34,7 @@ only when nothing in the text resembles any of its rules.
 | AD-3, AD-12, AD-13, AD-14, AD-15 | `addenda-substance.md` |
 
 **A row is never a finding by itself.** Every rule has carve-outs that decide as many cases as the
-triggers do, and they are only in the rule's own file. A finding named after an AD rule whose file was
+triggers do, and the full list of them is only in the rule's own file. A finding named after an AD rule whose file was
 not opened is a guess. If a rule hands the fragment over to a rule in another file, open that file too.
 If a file cannot be opened, say which one, and report nothing under its rules.
 
@@ -72,7 +72,7 @@ The index gives one or two forms of each tell. These are the others that most of
 
 | Rule | Forms |
 |---|---|
-| AD-1 | more than two dashes in a paragraph · dashes in consecutive sentences · a dash where a colon, a semicolon or no mark fits — «Это — важно» · not a sign, stays: «он — не повар, а официант», «ты — повар, я — официант», «Он — директор?!» (`editorial-punctuation.md` §A.2) |
+| AD-1 | more than two dashes in a paragraph · dashes in consecutive sentences · a dash where a colon, a semicolon or no mark fits — «Это — важно» · not a sign, the dash stays: «он — не повар, а официант» (the pair itself is AD-6's question), «ты — повар, я — официант», «Он — директор?!» (`editorial-punctuation.md` §A.2) |
 | AD-6 | «X, а не Y» · «это не X. Это Y» · «не про X, а про Y» · «дело не в X, а в Y» · «не потому что X, а потому что Y» · «не там, где X, а там, где Y» |
 | AD-7 | «честно говоря» · «скажу честно» · «прямо скажем» · «без лишних слов» · «простыми словами» · «на пальцах» · «без всякой магии» · «если честно» · «не буду врать» · «откровенно говоря» · «без обиняков» · «начистоту» · «разложу по полочкам» · «быстро, качественно, надёжно» about one's own work |
 | AD-8 | «Вы абсолютно правы» · «Прекрасная идея» · «Готов помочь» · «Обращайтесь, если что» · «Сейчас всё объясню» · «Хороший вопрос» · «Если будут вопросы — спрашивайте» |

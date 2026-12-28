@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The dash between subject and predicate (editorial-punctuation, «Dash between subject and predicate»; R17 points there): a personal or a demonstrative pronoun takes none («Он врач»), and the cases where the author's dash is right are named: a contrast, a noun put first, a question of surprise, stress, «не …, а …», an infinitive. The row about «является» in `SKILL.md` and in the Notion template says the same. AD-1 does not count these dashes.
+- The dash between subject and predicate (editorial-punctuation, «Dash between subject and predicate»; R17 points there): a personal or a demonstrative pronoun takes none («Он врач»), and the cases where the author's dash is right are named: a contrast, a noun put first, a question of surprise, stress, «не …, а …», «не» with an infinitive. The row about «является» in `SKILL.md` and in the Notion template says the same. AD-1 does not count the dash in a contrast, in a question of surprise and before «это» or «вот»; the stressed «Это — …» it counts.
 - The privacy policy says what the page of the site sends. The skills themselves make no network calls, as before.
 
 ## [3.0.0] - 2026-12-27
