@@ -52,40 +52,102 @@ bad()  { fail=$((fail + 1)); printf '  FAIL  %s\n' "$1"; }
 # as a passing one, and must never be invisible. §No silent caps.
 skip() { skipped=$((skipped + 1)); printf '  skip  %s\n' "$1"; }
 
-# fresh_copy — a self-contained repository slice: corpus, tools and baseline, all writable
-fresh_copy() {
-  d=$(mktemp -d "$TMPROOT/case.XXXXXX")
+# ── the tree a case corrupts ──────────────────────────────────────────────────
+# One template a run, and one folder that is brought back to it before every case. Every case used to
+# get a folder of its own: 260 times a run 301 files were copied, a git repository was made, and in the
+# end all of it was deleted. That was a quarter of the time of this suite and nineteen of every twenty
+# file events it caused (29.12.2026).
+
+# build_template <empty folder> — a self-contained repository slice: corpus, tools and baseline, all
+# writable. Nothing here is allowed to fail in silence: a template short of a file would redden the
+# cases below for a reason that no case is about.
+build_template() {
   # The WHOLE skills tree, not just references/ and SKILL.md. The baseline counts atoms in
   # skills/ru-text/agents/*.yaml too, so a copy missing them starts eight atoms short and
   # any no-loss gate run against it fails for a reason that has nothing to do with the case.
-  cp -R "$ROOT/skills" "$d/skills"
-  cp -R "$ROOT/tools" "$d/tools"
+  cp -R "$ROOT/skills" "$1/skills"
+  cp -R "$ROOT/tools" "$1/tools"
   # Everything a checker reads has to be in the copy, or gates.sh fails inside a case for a
   # reason the case is not about. This list grows when a checker learns to read a new file:
-  # check-version.sh added the manifests and the two READMEs. Missing files are copied
-  # silently rather than fatally — a case may deliberately be run against a partial tree.
-  cp -R "$ROOT/.claude-plugin" "$ROOT/.codex-plugin" "$ROOT/.cursor-plugin" "$d/" 2>/dev/null || true
-  mkdir -p "$d/.claude"
+  # check-version.sh added the manifests and the two READMEs. A file of the list that is gone from
+  # the repository stops the run here, by its name.
+  cp -R "$ROOT/.claude-plugin" "$ROOT/.codex-plugin" "$ROOT/.cursor-plugin" "$1/"
+  mkdir -p "$1/.claude"
   # LICENSE and the policy files joined with check-listing.sh (item 11 wants a LICENSE; the
   # release-tree builder copies the rest).
   for f in gemini-extension.json openclaw.plugin.json README.md README.en.md INSTALL.md INSTALL.en.md .claude/CLAUDE.md \
            LICENSE SECURITY.md SUPPORT.md PRIVACY_POLICY.md PRIVACY_POLICY.ru.md TERMS.md TERMS.ru.md \
            TRADEMARKS.md TRADEMARKS.ru.md; do
-    [ -f "$ROOT/$f" ] && cp "$ROOT/$f" "$d/$f" 2>/dev/null
+    cp "$ROOT/$f" "$1/$f"
   done
-  cp -R "$ROOT/notion" "$d/notion" 2>/dev/null || true
+  cp -R "$ROOT/notion" "$1/notion"
   # docs/ joined the list when the roadmaps stopped being exempt from the tell sweep: two of
   # them state the count in the present tense, so they are consumers, and a copy without them
   # fails every case with «does not say» — a failure about the fixture, not about the case.
-  cp -R "$ROOT/docs" "$d/docs" 2>/dev/null || true
+  cp -R "$ROOT/docs" "$1/docs"
   # The images the manifests point at. check-assets.sh reads them, and a copy without them
   # reports every reference as missing — a failure about the fixture, not about the case.
-  cp -R "$ROOT/assets" "$d/assets" 2>/dev/null || true
+  cp -R "$ROOT/assets" "$1/assets"
   # A repository, not just a directory: check-dogfood walks `git ls-files`, so a copy that
-  # is not one fails inside every case for a reason no case is about.
-  ( cd "$d" && git init -q . && git add -A ) >/dev/null 2>&1 || true
-  printf '%s' "$d"
+  # is not one fails inside every case for a reason no case is about. Its objects go into one pack:
+  # loose, they are two hundred and forty more files to compare before every case.
+  ( cd "$1" && git init -q . && git add -A && git repack -adq )
 }
+
+# own_copy <tree> — prints a new folder that holds the tree: for a copy that lives next to another one.
+own_copy() {
+  if own=$(mktemp -d "$TMPROOT/own.XXXXXX") && cp -R "$1/." "$own/"; then printf '%s' "$own"; return 0; fi
+  echo "selftest: no copy of $1 was made" >&2
+  return 1
+}
+
+# put_back <tree> <folder> [rsync options] — makes the folder the tree again, .git and all. By bytes, not
+# by size and time: a case can change a byte and leave both as they were.
+WAY_BACK='-ac --delete'
+put_back() {
+  mkdir -p "$2" && rsync ${3:-$WAY_BACK} "$1/" "$2/" >&2 && return 0
+  echo "selftest: $2 was not brought back to $1" >&2
+  return 1
+}
+
+# hand_out <tree> <folder> — brings the folder back to the tree and prints it. If that fails it prints
+# nothing and fails, `d=$(fresh_copy)` fails with it, and set -e ends the run: a folder that did not come
+# back never reaches a case. Without rsync every case gets a new copy, as it used to.
+hand_out() {
+  if [ "$rsync_here" -eq 0 ]; then own_copy "$1"; return; fi
+  put_back "$1" "$2" || return 1
+  printf '%s' "$2"
+}
+fresh_copy() { hand_out "$TEMPLATE" "$TMPROOT/case"; }
+
+# same_tree <tree> <tree> — names, kinds, modes and bytes of everything, .git included; prints what differs
+same_tree() {
+  python3 -I - "$1" "$2" <<'PY'
+import os, stat, sys
+def tree(top):
+    seen = {}
+    for folder, dirs, files in os.walk(top):
+        for path in [folder] + [os.path.join(folder, name) for name in dirs + files]:
+            mode = os.lstat(path).st_mode
+            body = os.readlink(path) if stat.S_ISLNK(mode) else open(path, "rb").read() if stat.S_ISREG(mode) else None
+            seen[os.path.relpath(path, top)] = (mode, body)
+    return seen
+a, b = tree(sys.argv[1]), tree(sys.argv[2])
+differ = sorted(path for path in set(a) | set(b) if a.get(path) != b.get(path))
+print("\n".join(differ))
+sys.exit(1 if differ or not a else 0)
+PY
+}
+
+rsync_here=1
+command -v rsync >/dev/null 2>&1 || { rsync_here=0; note "rsync is not here: every case gets a new copy of the tree, which is slower"; }
+# `git commit` leaves `git maintenance` running behind it. In a folder of its own it was in nobody's way;
+# in the one folder it could still be at work when the next case is handed the tree. Off for every git below.
+n=${GIT_CONFIG_COUNT:-0}
+export "GIT_CONFIG_COUNT=$((n + 1))" "GIT_CONFIG_KEY_$n=maintenance.auto" "GIT_CONFIG_VALUE_$n=false"
+TEMPLATE=$TMPROOT/template
+mkdir -m 700 "$TEMPLATE"
+build_template "$TEMPLATE"
 
 # expect_fail <case-name> <substring the output must contain> <dir>
 # Runs check-frozen against the prepared copy and asserts it fails FOR THAT REASON.
@@ -103,6 +165,115 @@ expect_fail() {
     printf '%s\n' "$out" | sed 's/^/        /'
   fi
 }
+
+printf 'selftest: the folder a case is handed\n'
+
+# Every case below is handed the same folder, so what one of them leaves in it must be gone before the
+# next. Ten things a case can leave, each put back. Then five ways back that are broken, each noticed by
+# the one of the ten it is blind to: without them the ten could pass over a way back that does nothing.
+
+# handed_back <the case> — is the folder the template? A folder that is not is taken out of the way and a
+# true copy is put in its place, so that the next of the ten does not answer for this one.
+handed_back() {
+  if out=$(same_tree "$TEMPLATE" "$d"); then ok "$1"; return 0; fi
+  bad "$1 — it is not, and these differ:"
+  printf '%s\n' "$out" | sed 's/^/        /'
+  mv "$d" "$TMPROOT/not-the-template.$fail"
+  mv "$(own_copy "$TEMPLATE")" "$TMPROOT/case"
+}
+spoil() { # spoil <what a case leaves> <folder>
+  t=$2/skills/ru-text/references/typography.md
+  case $1 in
+    'a file that grew') printf 'x\n' >> "$2/README.md" ;;
+    'a rewritten file') perl -i -pe 's/R1\./R2./' "$t" ;;
+    'a changed byte, with the size and the time as they were')
+      touch -r "$t" "$TMPROOT/when"; perl -e 'open F, "+<", $ARGV[0] or die; print F q(@)' "$t"; touch -r "$TMPROOT/when" "$t" ;;
+    'files of its own') mkdir -p "$2/many/deep"; : > "$2/many/deep/f"; : > "$2/skills/.DS_Store" ;;
+    'an empty folder') mkdir "$2/empty" ;;
+    'a renamed file') mv "$2/LICENSE" "$2/gone.txt" ;;
+    'a changed mode') chmod -x "$2/tools/gates.sh" ;;
+    'a folder that is no repository') mv "$2/.git" "$2/.git-disabled" ;;
+    'a file out of the index') git -C "$2" update-index --force-remove skills/ru-text/SKILL.md ;;
+    'a commit') ( cd "$2" && printf 'x\n' >> README.md && git add -A && git -c user.name=selftest -c user.email=selftest@example.org -c commit.gpgsign=false commit -qm x ) ;;
+    *) echo "selftest: spoil does not know «$1»" >&2; return 1 ;;
+  esac
+}
+d=$(fresh_copy); handed_back "the first folder that is handed out is the template"
+for left in 'a file that grew' 'a rewritten file' 'a changed byte, with the size and the time as they were' \
+            'files of its own' 'an empty folder' 'a renamed file' 'a changed mode' \
+            'a folder that is no repository' 'a file out of the index' 'a commit'; do
+  d=$(fresh_copy); spoil "$left" "$d"
+  if same_tree "$TEMPLATE" "$d" >/dev/null; then
+    bad "$left — nothing was changed, so this case proves nothing"
+    continue
+  fi
+  d=$(fresh_copy); handed_back "gone before the next case: $left"
+done
+
+broken_way() { # broken_way <what is wrong with it> <its rsync options> <what a case leaves>
+  d=$(fresh_copy); spoil "$3" "$d"; put_back "$TEMPLATE" "$d" "$2"
+  if same_tree "$TEMPLATE" "$d" >/dev/null; then
+    bad "a way back that $1 went unnoticed over $3"
+  else
+    ok "a way back that $1 is noticed, by $3"
+  fi
+}
+if [ "$rsync_here" -eq 1 ]; then
+  broken_way "puts nothing back" '-acn --delete' 'a file that grew'
+  broken_way "leaves what a case added" '-ac' 'files of its own'
+  broken_way "looks at size and time" '-a --delete' 'a changed byte, with the size and the time as they were'
+  broken_way "leaves .git alone" '-ac --delete --exclude=.git/' 'a file out of the index'
+  broken_way "leaves the modes alone" '-ac --no-perms --delete' 'a changed mode'
+else
+  skip "rsync is not here: the five broken ways back were not tried"
+fi
+
+if out=$(hand_out "$TMPROOT/no-such-tree" "$TMPROOT/case" 2>/dev/null) || [ -n "$out" ]; then
+  bad "a folder that was not brought back was handed out all the same"
+else
+  ok "a folder that was not brought back is not handed out"
+fi
+own=$(rsync_here=0; hand_out "$TEMPLATE" "$TMPROOT/case")
+if [ "$own" != "$TMPROOT/case" ] && out=$(same_tree "$TEMPLATE" "$own"); then
+  ok "without rsync a case gets a new folder with the same tree"
+else
+  bad "without rsync a case got $own, and it is not the tree:"
+  printf '%s\n' "$out" | sed 's/^/        /'
+fi
+
+d=$(fresh_copy)
+if out=$(GIT_TRACE=1 git -C "$d" -c user.name=selftest -c user.email=selftest@example.org -c commit.gpgsign=false commit -qm x 2>&1) \
+   && ! printf '%s' "$out" | grep -qE 'run_command: git (maintenance|gc) '; then
+  ok "a commit in the folder leaves no git at work behind it"
+else
+  bad "a commit in the folder failed, or left a git at work behind it"
+  printf '%s\n' "$out" | grep -E 'run_command|fatal|error' | sed 's/^/        /'
+fi
+
+# One folder, one name. A second name would be the same folder again and not a second tree: a case that
+# needs two at once takes the other from own_copy. And the call stands alone, or its failure is swallowed.
+one_name() { # one_name <the function, without its _copy> <the only variable it goes to>
+  out=$(python3 -I - "$ROOT/tools/selftest.sh" "$1_copy" "$2" <<'PY'
+import re, sys
+path, name, var = sys.argv[1:]
+right = 0
+for n, line in enumerate(open(path, encoding="utf-8").read().split("\n"), 1):
+    if line.lstrip().startswith("#"): continue
+    here = len(re.findall(r"(?:^|;|\bdo|\bthen|\belse)\s*%s=\$\(%s\)\s*(?=;|$)" % (var, name), line))
+    right += here
+    if len(re.findall(r"\b%s\b(?!\(\))" % name, line)) > here: print("%d: %s" % (n, line.strip()))
+if not right: print("no call was found: this case looks in the wrong place")
+PY
+)
+  if [ -z "$out" ]; then
+    ok "$1_copy goes to \$$2 and to nothing else"
+  else
+    bad "$1_copy must stand alone, as $2=\$($1_copy):"
+    printf '%s\n' "$out" | sed 's/^/        /'
+  fi
+}
+one_name fresh d
+one_name rel r
 
 printf 'selftest: check-frozen.sh\n'
 
@@ -2503,19 +2674,20 @@ printf 'selftest: build-release-tree.sh, check-listing.sh --release\n'
 # The builder reads COMMITTED bytes, so the fixture is built from a committed copy of this working
 # tree (SRC): what is being tested is the tree as it lies on disk, committed in a throwaway repository.
 commit_copy() { ( cd "$1" && git add -A && git -c user.name=selftest -c user.email=selftest@example.org -c commit.gpgsign=false commit -q -m copy ) >/dev/null 2>&1; }
-SRC=$(fresh_copy); commit_copy "$SRC"
+SRC=$(own_copy "$TEMPLATE"); commit_copy "$SRC"
 REL=$(mktemp -d "$TMPROOT/rel.XXXXXX")/tree
 if "$SRC/tools/build-release-tree.sh" "$REL" >"$TMPROOT/build.out" 2>"$TMPROOT/build.err"; then
   ok "build-release-tree.sh builds the current tree"
 else
   bad "build-release-tree.sh FAILED on the current tree"; sed 's/^/        /' "$TMPROOT/build.err"
 fi
+chmod 700 "$REL"   # as the template is, and as mktemp -d makes a folder
 if grep -qF "from commit $(git -C "$SRC" rev-parse HEAD)" "$TMPROOT/build.out"; then
   ok "the builder prints the source commit sha"
 else
   bad "the builder did not print the sha of the commit it built from"; sed 's/^/        /' "$TMPROOT/build.out"
 fi
-rel_copy() { r=$(mktemp -d "$TMPROOT/relcase.XXXXXX"); cp -R "$REL/." "$r/"; printf '%s' "$r"; }
+rel_copy() { hand_out "$REL" "$TMPROOT/relcase"; }
 # release_case <name> <PASS|FAIL> <tree> [needle] — validate is off, it has its own cases below
 release_case() {
   rname=$1; rwant=$2; rtree=$3; rneedle=${4:-}
@@ -2615,7 +2787,7 @@ release_case "an AppleDouble file in the tree is refused (13)" FAIL "$r" "item 1
 # 2 — the tag must peel to HEAD of the SOURCE repository at the same version. The built tree is not a
 # git repository, so the repository it was built from is named with --source.
 ver=$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$REL/.claude-plugin/plugin.json" | head -n 1)
-S2=$(fresh_copy); commit_copy "$S2"
+S2=$(own_copy "$TEMPLATE"); commit_copy "$S2"
 gits() { git -C "$S2" -c user.name=selftest -c user.email=selftest@example.org -c commit.gpgsign=false -c tag.gpgsign=false "$@"; }
 src_case() { # src_case <name> <PASS|FAIL> <needle> [extra check-listing args]
   sname=$1; swant=$2; sneedle=$3; shift 3
@@ -2630,7 +2802,7 @@ gits tag "v$ver" >/dev/null 2>&1
 src_case "HEAD of the source on the tag of its own version passes (item 2 control)" PASS "" --require-tag
 printf '\n' >> "$S2/README.md"; gits add -A >/dev/null 2>&1; gits commit -q -m two >/dev/null 2>&1
 src_case "a tag at the same version pointing at an older commit of the source is refused (item 2)" FAIL "is not tag v$ver^{}"
-S2=$(fresh_copy); commit_copy "$S2"
+S2=$(own_copy "$TEMPLATE"); commit_copy "$S2"
 src_case "--require-tag with a source that has no tag is refused (item 2)" FAIL "item 2 — no tag v$ver" --require-tag
 if "$ROOT/tools/check-listing.sh" --release "$REL" --no-validate --require-tag 2>&1 | grep -qF "item 2 — --require-tag needs a git source"; then
   ok "--require-tag on a built tree with no --source is an error, not a note (item 2)"
@@ -2733,6 +2905,15 @@ for f in "$REL"/README.md "$REL"/README.en.md "$REL"/SUPPORT.md "$REL"/SECURITY.
   done
 done
 if [ "$dangling" -eq 0 ]; then ok "no relative link in the built top-level documents points outside the tree"; else bad "$dangling dangling relative link(s) in the built documents"; fi
+
+# Whatever the cases above have left, both folders still come back, to the byte.
+d=$(fresh_copy); r=$(rel_copy)
+if out=$(same_tree "$TEMPLATE" "$d" && same_tree "$REL" "$r"); then
+  ok "after every case above the folders still come back to their trees"
+else
+  bad "after the cases above a folder does not come back to its tree:"
+  printf '%s\n' "$out" | sed 's/^/        /'
+fi
 
 if [ "${skipped:-0}" -gt 0 ]; then
   printf 'selftest: %d passed, %d failed, %d skipped\n' "$pass" "$fail" "$skipped"
