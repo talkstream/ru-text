@@ -1632,7 +1632,19 @@ d=$(fresh_copy)
 printf 'scratch\n' > "$d/skills/ru-text/references/scratch.md"
 expect_build "a dirty tree refuses a real build" "working tree is dirty" "$d" build
 
+# --check is a gate, and a gate takes nothing away: it used to delete the assets of a real build.
+d=$(fresh_copy); mkdir "$d/dist"; printf 'an asset\n' > "$d/dist/ru-text-skill.zip"
+if (cd "$d" && ./tools/build-release.sh --check >/dev/null 2>&1) && [ "$(cat "$d/dist/ru-text-skill.zip" 2>/dev/null)" = 'an asset' ]; then
+  ok "--check leaves the dist/ of a real build as it is"
+else
+  bad "--check took away the dist/ of a real build, or did not pass"
+fi
+
 printf 'selftest: gates.sh\n'
+
+# gates.sh remembers a green run (tools/gates-record.py). The records of this suite lie in a folder of this
+# run: the real ones are neither read, nor written, nor taken back here.
+export GATES_RECORDS="$TMPROOT/records"
 
 # gates.sh calls this file, so a case that ran it unmodified would re-enter the selftest
 # forever. The copy's selftest is replaced by a stub whose exit code the case chooses:
@@ -1813,6 +1825,242 @@ if [ -f "$CI" ]; then
     bad "baseline pin differs: gates.sh $path_local $pin_local / CI $path_ci $pin_ci"
   fi
 fi
+
+# ── a folder that has passed is not run again ─────────────────────────────────
+# Every case is a way for that promise to go wrong.
+gates_of() { # gates_of <folder> [NAME=value ...] — $out is what its gates said, $st is their code
+  gd=$1; shift
+  out=$(env -u CI -u GATES_FULL "$@" "$gd/tools/gates.sh" 2>&1) && st=0 || st=$?
+}
+committed() { # committed <folder> — only a folder with everything committed has a state
+  git -C "$1" add -A && git -C "$1" -c user.name=selftest -c user.email=selftest@example.org -c commit.gpgsign=false commit -qm copy
+}
+record_of() { # record_of <folder> <arguments of gates-record.py>
+  gd=$1; shift
+  env -u CI python3 -I "$gd/tools/gates-record.py" "$@"
+}
+stood() { # stood <case> — the gates believed the record and ran nothing
+  if [ "$st" -eq 0 ] && printf '%s' "$out" | grep -qE '^gates: NOT RUN — .* [0-9:]{5} ' && ! printf '%s' "$out" | grep -qE '^(selftest:|gates: ok)'; then
+    ok "$1"
+  else
+    bad "$1 — the gates went, or did not say that they stood"
+    printf '%s\n' "$out" | tail -5 | sed 's/^/        /'
+  fi
+}
+went() { # went <case> [needle] — the gates ran, and were red for the reason that is in the tree
+  if [ "$st" -ne 0 ] && printf '%s' "$out" | grep -qF "${2:-gates: FAIL — selftest}"; then
+    ok "$1"
+  else
+    bad "$1 — a record hid a red tree, or it was red for another reason (wanted: ${2:-gates: FAIL — selftest})"
+    printf '%s\n' "$out" | tail -5 | sed 's/^/        /'
+  fi
+}
+
+d=$(fresh_copy); stub_selftest "$d" 0; printf 'stray/\n' > "$d/.gitignore"; committed "$d"
+git init -q "$TMPROOT/caller"      # its git hook calls the gates, and gives them its GIT_DIR
+gates_of "$d" GIT_DIR="$TMPROOT/caller/.git"
+if [ "$st" -eq 0 ] && printf '%s' "$out" | grep -qx 'gates: PASS'; then ok "a committed copy passes, and is run"; else bad "a committed copy FAILS — the cases of the record mean nothing"; printf '%s\n' "$out" | tail -5 | sed 's/^/        /'; fi
+if [ -z "$(git -C "$TMPROOT/caller" for-each-ref)$(git -C "$TMPROOT/caller" ls-files)" ]; then
+  ok "the gates leave alone the repository whose git hook calls them"
+else
+  bad "a selftest made its commits in the repository whose git hook called the gates"
+fi
+gates_of "$d"; stood "a folder that has passed is not run again, and the gates say when it passed"
+# 25.12.2026: the same commit was green in one folder and red in another, where a manifest that git ignores
+# named a picture that was not there.
+mkdir -p "$d/stray/.claude-plugin"; printf '{"icon": "./assets/absent.png"}\n' > "$d/stray/.claude-plugin/plugin.json"
+gates_of "$d"; went "a stray manifest that git ignores is seen by the gates, though the commit has passed" "missing file: stray/.claude-plugin/plugin.json.icon -> ./assets/absent.png"
+
+# From here on the tree is red: its selftest fails. When it is told to, it first waits, or leaves a record of
+# this folder, as another run of the same folder would.
+d=$(fresh_copy); printf 'stray/\n.claude/worktrees/\n' > "$d/.gitignore"; mkdir "$d/.claude/worktrees"
+cat > "$d/tools/selftest.sh" <<'STUB'
+#!/bin/sh
+if [ -n "${WAIT:-}" ]; then : > "$WAIT"; i=0; while [ ! -e "$WAIT.over" ] && [ "$i" -lt 300 ]; do sleep 0.1; i=$((i + 1)); done; fi
+if [ -n "${ANOTHER:-}" ]; then cp "$ANOTHER" "$ANOTHER_TO"; fi
+echo 'selftest: 1 passed, 1 failed'
+exit 1
+STUB
+committed "$d"
+gates_of "$d" GATES_RECORDS="$TMPROOT/records-red"
+if [ "$st" -ne 0 ] && [ ! -e "$TMPROOT/records-red" ]; then ok "a red run leaves no record"; else bad "a red run left a record, or was not red"; fi
+
+# A record says of the red tree that it has passed, so the code of the gates tells whether they ran. A red run
+# takes the record back, so every case is given it anew. What a case has changed is undone after it.
+GATES_RECORDS=$TMPROOT/records-of-a-red-tree
+vouch() { # a record of $d as it lies; $f is its file, $w is the state
+  w=$(record_of "$d" state); record_of "$d" write "$w" 'selftest: 1 passed, 0 failed'
+  f=$(ls "$GATES_RECORDS"/*); cp "$f" "$TMPROOT/record"
+}
+given() { cp "$TMPROOT/record" "$f"; gates_of "$d" "$@"; }
+vouch
+given; stood "a record is believed while nothing has changed"
+printf 'x\n' >> "$d/README.md"
+given; went "a changed file: the gates run"
+git -C "$d" checkout -q -- README.md
+git -C "$d" update-index --force-remove SUPPORT.md
+given; went "a file out of the index: the gates run"
+git -C "$d" add SUPPORT.md
+git -C "$d" update-index --assume-unchanged README.md
+given; went "a file hidden from git status: the gates run"
+git -C "$d" update-index --no-assume-unchanged README.md
+printf 'x\n' > "$d/new.txt"
+given; went "a new file that git does not track: the gates run"
+mv "$d/new.txt" "$TMPROOT/new.txt"
+mkdir "$d/stray"; printf '{}\n' > "$d/stray/x.json"
+given; went "a new file that git ignores: the gates run"
+mv "$d/stray" "$TMPROOT/stray"
+mkdir "$d/tools/golden/99-empty"
+given; went "a new empty folder, which git never names: the gates run"
+rmdir "$d/tools/golden/99-empty"
+printf 'README.md binary\n' > "$d/.git/info/attributes"
+given; went "an attribute in .git/info, which can hide a file from check-private.sh: the gates run"
+mv "$d/.git/info/attributes" "$TMPROOT/attributes"
+task=$d/.claude/worktrees/task
+git init -q "$task"; printf '{}\n' > "$task/x.json"
+given; stood "another checkout under .claude/ is not looked into: the record is still believed"
+mv "$task/.git" "$TMPROOT/task.git"; printf 'gitdir: elsewhere\n' > "$task/.git"
+given; went "a folder under .claude/ whose .git leads nowhere is no checkout to git: the gates run"
+mv "$task/.git" "$TMPROOT/task.nowhere"
+given; went "a folder under .claude/ without a .git: the gates run"
+mv "$task" "$TMPROOT/task"
+given GATES_FULL=1; went "GATES_FULL=1: the gates run"
+gates_of "$d"; went "a red run takes back the record of a green one: the next one runs too"
+given GATES_FULL=0; went "any other word in GATES_FULL: the gates run"
+given GATES_FULL=1 ANOTHER="$TMPROOT/record" ANOTHER_TO="$f"
+gates_of "$d"; went "a red run takes back the record that another run left while it was at work"
+cp "$TMPROOT/record" "$f"; out=$(env -u GATES_FULL CI=true "$d/tools/gates.sh" 2>&1) && st=0 || st=$?
+went "in CI: the gates run"
+for s in TERM:130 KILL:137; do
+  cp "$TMPROOT/record" "$f"; wait_at=$TMPROOT/wait-${s%:*}
+  env -u CI GATES_FULL=1 WAIT="$wait_at" TMPDIR="$TMPROOT" "$d/tools/gates.sh" >/dev/null 2>&1 &
+  i=0; while [ ! -e "$wait_at" ] && [ "$i" -lt 300 ]; do sleep 0.1; i=$((i + 1)); done
+  kill -"${s%:*}" $!; : > "$wait_at.over"; { wait $! && st=0 || st=$?; } 2>/dev/null
+  if [ -e "$wait_at" ] && [ "$st" -eq "${s#*:}" ] && [ ! -e "$f" ]; then
+    ok "a run that is stopped by ${s%:*} takes back the record of a green one"
+  else
+    bad "a run stopped by ${s%:*} ended with $st (wanted: ${s#*:}), or left a record behind it"
+  fi
+done
+
+# the record itself
+aged() { # aged <seconds> — the good record, older by so much
+  python3 -I -c '
+import re, sys
+text = open(sys.argv[1], encoding="ascii").read()
+print(re.sub(r"(?<= passed at )\d+", lambda m: str(int(m[0]) - int(sys.argv[2])), text), end="")' "$TMPROOT/record" "$1" > "$f"
+}
+aged $((6 * 86400)); gates_of "$d"; stood "a record six days old is believed"
+aged $((7 * 86400 + 1)); gates_of "$d"; went "a record older than seven days: the gates run"
+aged -3600; gates_of "$d"; went "a record from the future: the gates run"
+head -c 100 "$TMPROOT/record" > "$f"; gates_of "$d"; went "a torn record: the gates run"
+printf 'gates: PASS\n' > "$f"; gates_of "$d"; went "a record of another shape: the gates run"
+given; stood "after all of that the good record is still believed"
+mv "$d" "$TMPROOT/elsewhere"
+gates_of "$TMPROOT/elsewhere"; went "the same files in another folder: the gates run"
+mv "$TMPROOT/elsewhere" "$d"
+
+# The programs, and what else lies outside the folder. A stand-in is the real program in everything but its
+# version, which it can be told. MOCK-JUSTIFY: a second macOS, python3, git or claude is not at hand.
+told=$TMPROOT/told; home=$TMPROOT/home; mkdir "$told" "$home"
+for t in sw_vers python3 git claude dash; do
+  { printf '%s\n' '#!/bin/sh' 'case "${1:---version}" in --version|-VV) [ ! -f "$0.says" ] || exec cat "$0.says" ;; esac'
+    printf 'exec "%s" "$@"\n' "$(command -v "$t" || command -v true)"; } > "$told/$t"
+  chmod +x "$told/$t"
+done
+printf '[core]\n\tattributesFile = ~/attributes\n' > "$home/.gitconfig"; mkdir -p "$home/xdg/git"
+there() { given PATH="$told:$PATH" HOME="$home" XDG_CONFIG_HOME="$home/xdg" "$@"; }
+printf 'hidden.txt\n' >> "$d/.git/info/exclude"; printf 'x\n' > "$d/hidden.txt"
+( PATH="$told:$PATH"; HOME=$home; XDG_CONFIG_HOME=$home/xdg; export HOME XDG_CONFIG_HOME; vouch )
+there; stood "a record is believed while every program is what it was"
+for t in sw_vers python3 git claude; do
+  printf '%s 99.0\n' "$t" > "$told/$t.says"
+  there; went "another version of $t: the gates run"
+  mv "$told/$t.says" "$told/$t.said"
+done
+cp -p "$told/dash" "$told/dash.was"; printf '# another build\n' >> "$told/dash"
+there; went "another dash: the gates run"
+mv "$told/dash.was" "$told/dash"
+chmod +x "$d/hidden.txt"
+there; went "another mode of a file that git does not track: the gates run"
+chmod -x "$d/hidden.txt"
+cp "$d/.git/info/exclude" "$TMPROOT/exclude"; : > "$d/.git/info/exclude"
+there; went "a file that git ignored and now sees, by a rule outside the folder: the gates run"
+cp "$TMPROOT/exclude" "$d/.git/info/exclude"
+printf 'README.md binary\n' > "$home/attributes"
+there; went "an attribute in the core.attributesFile of the user: the gates run"
+mv "$home/attributes" "$home/attributes.was"; printf '*.avif\n' > "$home/xdg/git/ignore"
+there; went "a line in the ignore file of the user, which the copies obey: the gates run"
+mv "$home/xdg/git/ignore" "$home/ignore"; cp "$home/.gitconfig" "$home/gitconfig.was"; printf '\texcludesFile = ~/ignore\n' >> "$home/.gitconfig"
+there; went "the same line by core.excludesFile: the gates run"
+mv "$home/gitconfig.was" "$home/.gitconfig"
+there GIT_ATTR_NOSYSTEM=1; went "the attributes of the system no longer read: the gates run"
+there; stood "with the programs and the rules as they were the record is believed again"
+browser=$home/Library/Caches/ms-playwright/chromium_headless_shell-0/chrome-headless-shell-x
+mkdir -p "$browser"; printf '#!/bin/sh\n' > "$browser/chrome-headless-shell"; chmod +x "$browser/chrome-headless-shell"
+there; went "another browser for build-og.sh: the gates run"
+
+# The commit. The bytes on the disk are the same before and after the first of the two, and git status is clean.
+mkdir "$d/stray"; printf 'x\n' > "$d/stray/notes.md"; vouch
+given; stood "a record of the folder as it is now is believed"
+git -C "$d" add -f stray/notes.md; committed "$d"
+given; went "a file that git ignored, committed by force: the gates run"
+vouch; printf 'x\n' >> "$d/README.md"; committed "$d"
+given; went "another commit: the gates run"
+
+# The script on its own: the changes it names, the doubts it has, the runs it does not remember.
+was=$(record_of "$d" state --print); printf 'x\n' > "$d/new.txt"; now=$(record_of "$d" state --print)
+if printf '%s\n' "$now" | grep -qx "untracked 'new.txt'" && [ "$(printf '%s\n%s\n' "$was" "$now" | sort | uniq -u | grep -c new.txt)" -eq 2 ]; then
+  ok "state --print names the file that has changed the state"
+else
+  bad "state --print does not name the file that has changed the state"
+fi
+mv "$d/new.txt" "$TMPROOT/new.txt"
+refused() { # refused <case> <what the script must say> — $out and $st are of a call that had to be refused
+  if [ "$st" -ne 0 ] && [ ! -e "$TMPROOT/records-none" ] && printf '%s' "$out" | grep -qF "$2"; then ok "$1"; return 0; fi
+  bad "$1 — it was not refused, or for another reason (wanted: $2)"; printf '%s\n' "$out" | tail -3 | sed 's/^/        /'
+  [ ! -e "$TMPROOT/records-none" ] || mv "$TMPROOT/records-none" "$TMPROOT/records-none.$fail"   # the next case does not answer for it
+}
+asked() { out=$(record_of "$d" state 2>&1) && st=0 || st=$?; }
+printf 'x\n' >> "$d/README.md"
+asked; refused "a changed file is a doubt, and not a state of its own" "a tracked file is changed or staged"
+git -C "$d" checkout -q -- README.md
+ln -s "$TMPROOT/new.txt" "$d/stray/link"
+asked; refused "a link that leads out of the folder is a doubt" "that was not read here"
+mv "$d/stray/link" "$TMPROOT/link"; git init -q "$task"; printf '{}\n' > "$task/x.json"; ln -s ../.claude/worktrees/task/x.json "$d/stray/x.json"
+asked; refused "a link into another checkout under .claude/ is a doubt" "that was not read here"
+mv "$d/stray/x.json" "$TMPROOT/x.json"; mv "$task" "$TMPROOT/task.again"; mkfifo "$d/pipe"
+asked; refused "something that is neither a file nor a folder is a doubt, and is not opened" "pipe is neither a file"
+mv "$d/pipe" "$TMPROOT/pipe"; printf '#!/bin/sh\nexit 1\n' > "$told/git"
+out=$(PATH="$told:$PATH" record_of "$d" state 2>&1) && st=0 || st=$?; refused "a program that does not answer is a doubt" "no answer from git"
+
+begin() { w=$(record_of "$d" state); }   # a run begins; what follows happens while it is at work
+end_of_run() { out=$(GATES_RECORDS="$TMPROOT/${2:-records-none}" record_of "$d" write "$w" "${1:-selftest: 9 passed, 0 failed}" 2>&1) && st=0 || st=$?; }
+begin; end_of_run 'selftest: 9 passed, 0 failed, 1 skipped'; refused "a run that skipped a case is not remembered" "only a run with every case passed"
+out=$(CI=true GATES_RECORDS="$TMPROOT/records-none" python3 -I "$d/tools/gates-record.py" write "$w" 'selftest: 9 passed, 0 failed' 2>&1) && st=0 || st=$?
+refused "nothing is remembered in CI" "this is CI"
+begin; cp "$d/LICENSE" "$TMPROOT/license"; printf 'x\n' >> "$d/LICENSE"; cp "$TMPROOT/license" "$d/LICENSE"
+end_of_run; refused "a run during which a file was written and put back is not remembered" "LICENSE was written"
+begin; : > "$d/docs/x"; mv "$d/docs/x" "$TMPROOT/x"
+end_of_run; refused "a run during which a file came and went is not remembered" "docs was written, or something came or went in it"
+begin; mv "$d/tools/testdata" "$TMPROOT/testdata"; mv "$TMPROOT/testdata" "$d/tools/testdata"
+end_of_run; refused "a run during which a folder went and came back is not remembered" "tools was written, or something came or went in it"
+begin; : > "$d/x"; mv "$d/x" "$TMPROOT/x"
+end_of_run; refused "a run during which a file came and went in the top folder is not remembered" "the top folder was written, or something came or went in it"
+begin; git -C "$d" update-index --force-remove SUPPORT.md; git -C "$d" add SUPPORT.md
+end_of_run; refused "a run during which a file left the index and came back is not remembered" "git's index was written"
+h=$(git -C "$d" rev-parse HEAD); begin; git -C "$d" update-ref HEAD "$h~1"; git -C "$d" update-ref HEAD "$h"
+end_of_run; refused "a run during which HEAD moved and came back is not remembered" "git's HEAD was written"
+begin; printf 'README.md binary\n' > "$d/.git/info/attributes"; mv "$d/.git/info/attributes" "$TMPROOT/attributes"
+end_of_run; refused "a run during which an attribute came and went in .git/info is not remembered" "git's info was written"
+begin; cp "$d/.git/info/exclude" "$TMPROOT/exclude"; printf '*.md\n' >> "$d/.git/info/exclude"; cp "$TMPROOT/exclude" "$d/.git/info/exclude"
+end_of_run; refused "a run during which an ignore rule was changed and put back is not remembered" "git's exclude was written"
+begin; : > "$d/assets/og/.probe.html"; mv "$d/assets/og/.probe.html" "$TMPROOT/probe"
+end_of_run '' records-og; if [ "$st" -eq 0 ]; then ok "what build-og.sh writes for itself in assets/og is no change"; else bad "what build-og.sh writes for itself keeps every run from being remembered"; printf '%s\n' "$out" | sed 's/^/        /'; fi
+begin; mkdir -p "$TMPROOT/records-two/$(basename "$f").new"   # the one name under which every run used to write
+end_of_run '' records-two; if [ "$st" -eq 0 ]; then ok "a run that writes its record does not meet another one that is writing"; else bad "two runs write their records under one name"; printf '%s\n' "$out" | sed 's/^/        /'; fi
+begin; printf 'x\n' > "$d/new.txt"
+end_of_run; refused "a run that ends over other files than it began with is not remembered" "not what it was when the run began"
 
 printf 'selftest: check-typography.sh\n'
 

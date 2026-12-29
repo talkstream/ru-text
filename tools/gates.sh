@@ -4,7 +4,8 @@
 #     tools/gates.sh
 #
 # Exit 0 only when all of them pass: a checker selftest, the corpus contract with the paid
-# MCP, and the no-loss gate against the pinned v1.10.1 baseline.
+# MCP, and the no-loss gate against the pinned v1.10.1 baseline. Or when they have already passed
+# in this folder and nothing in it has changed since: then it says so, and when that was (step 0).
 #
 # What it does NOT cover, said here so a green line is not read as more than it is:
 # `tools/golden/` — the curated texts with their expected findings. Those are run by a
@@ -27,8 +28,27 @@
 
 set -eu
 export LC_ALL=C
+# git may give its hooks a GIT_DIR. With it the throwaway repositories of the selftests are this very one, and
+# their commits land here. githooks(5) says what a hook that works in another repository has to do:
+unset $(git rev-parse --local-env-vars)
 
 cd "$(dirname "$0")/.."
+
+fail() { printf 'gates: FAIL — %s\n' "$1" >&2; exit 1; }
+
+# ── 0. This folder, exactly as it lies, has already passed ──────────────────────────
+# A release pushes one commit three or four times, and every push ran all of this over the same
+# bytes. What counts as the same, and which green runs are not remembered, is in
+# tools/gates-record.py; any doubt is a whole run. GATES_FULL=1, or any other word in it, is one too.
+state=$(python3 -I tools/gates-record.py state) || state=
+if [ -n "$state" ] && [ -z "${GATES_FULL:-}" ] && when=$(python3 -I tools/gates-record.py passed "$state"); then
+  printf 'gates: NOT RUN — this folder passed them on %s and nothing in it has changed since (GATES_FULL=1 runs them)\n' "$when"
+  exit 0
+fi
+# From here on this is a whole run, and a record is always of the last one. The earlier record goes first:
+# a run that is red, stopped or killed must not leave the word of a green one behind it.
+forget() { python3 -I tools/gates-record.py forget; }
+forget || fail "the record of an earlier run was not taken back"
 
 # The baseline is stored as two halves under 256 KiB each: Anthropic's plugin directory holds
 # for a reviewer any non-image file above 256 KiB (pre-submission-checklist.md:130), and the
@@ -36,15 +56,20 @@ cd "$(dirname "$0")/.."
 # so splitting moved no byte and no hash; editing either half still breaks the pin.
 BASELINE_PARTS='tools/baseline/atoms-v1.10.1.part1.tsv tools/baseline/atoms-v1.10.1.part2.tsv'
 BASELINE=$(mktemp)
-trap 'rm -f "$BASELINE"' EXIT INT TERM
+NOW=$(mktemp)
+# A run that does not end green takes the record back once more: another run of this folder may have left its
+# own in the meantime.
+green=
+trap '[ -n "$green" ] || forget || true; rm -f "$BASELINE" "$NOW"' EXIT
+# A signal ends the run. INT and TERM used to do the cleaning and nothing more, so a run that was told to
+# stop went on without its baseline. By `exit`, because dash runs no EXIT trap when a signal kills it.
+trap 'exit 130' INT TERM
 for part in $BASELINE_PARTS; do [ -f "$part" ] || { printf 'gates: FAIL — baseline part missing: %s\n' "$part" >&2; exit 1; }; done
 cat $BASELINE_PARTS > "$BASELINE"
 # The baseline is pinned by content, not by policy: without this, deleting a rule from the
 # corpus AND its line from the baseline passes every gate green, because the comparison is
 # with a file the same commit is free to edit. This moves once, at the v2.0 release.
 BASELINE_SHA=98b2e03bc771d7c0b3268f4eb406fbb3641bc8fdb01243ff3053a1790e2b3aa4
-
-fail() { printf 'gates: FAIL — %s\n' "$1" >&2; exit 1; }
 
 # ── 1. The checkers must be runnable ────────────────────────────────────────────────
 # A syntax error in a checker reads as a passing checker to anything that only looks at
@@ -160,10 +185,6 @@ else
 fi
 echo "gates: ok    baseline pinned by content"
 
-NOW=$(mktemp)
-# INT and TERM as well as EXIT: dash does not run an EXIT trap when the shell dies on a
-# signal, so on the Linux runner a Ctrl-C left the snapshot behind. Measured, not assumed.
-trap 'rm -f "$NOW" "$BASELINE"' EXIT INT TERM
 tools/extract-atoms.sh skills/ru-text > "$NOW" || fail "extract-atoms"
 # Invoked exactly as CI invokes it. The map argument is the same file diff-atoms.sh falls
 # back to, so passing it changed nothing — except to put a difference between the two
@@ -176,4 +197,9 @@ tools/diff-atoms.sh "$BASELINE" "$NOW" || fail "no-loss gate"
 tools/build-release.sh --check >/dev/null || fail "build-release"
 echo "gates: ok    both release assets build and round-trip"
 
+# Everything has passed whether or not it is remembered; when it is not, the script says why.
+if [ -n "$state" ]; then
+  python3 -I tools/gates-record.py write "$state" "$(printf '%s\n' "$selftest_out" | grep -E '^selftest: [0-9]+ passed')" || true
+fi
 echo "gates: PASS"
+green=1

@@ -55,9 +55,13 @@ tools/check-version.sh >/dev/null || fail "check-version — the version disagre
 VERSION=$(python3 -c "import io,json;print(json.load(io.open('.claude-plugin/plugin.json',encoding='utf-8'))['version'])")
 printf 'build-release: version %s\n' "$VERSION"
 
+# --check writes nothing here, as it says at its end. It used to make dist/ and take it away, and with it the
+# assets that a real build had left there.
 DIST=dist
-rm -rf "$DIST"
-mkdir -p "$DIST"
+if [ "$CHECK" -eq 0 ]; then
+  rm -rf "$DIST"
+  mkdir -p "$DIST"
+fi
 
 STAGE=$(mktemp -d)
 trap 'rm -rf "$STAGE"' EXIT INT TERM
@@ -114,7 +118,6 @@ got_refs=$(find "$STAGE/all/ru-text/references" -name '*.md' | wc -l | tr -d ' '
 printf 'build-release: ok    references/ complete (%s files)\n' "$got_refs"
 
 if [ "$CHECK" -eq 1 ]; then
-  rm -rf "$DIST"
   echo "build-release: PASS (--check: nothing written)"
   exit 0
 fi
