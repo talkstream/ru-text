@@ -79,7 +79,7 @@ The publisher, Individual Entrepreneur Arseniy Sergeevich Kamyshev, is responsib
 
 ## Children
 
-Neither the skill nor the site keeps data about people, children included.
+Neither the skill nor the counter of the site keeps data about people, children included. What the server keeps is said in its own policy.
 
 ## Changes
 

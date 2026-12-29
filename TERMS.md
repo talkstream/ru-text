@@ -24,7 +24,7 @@ you publish.
 
 ## What it does with your text
 
-ru-text itself collects, stores and sends no data. The text you give the agent is processed by
+The skill itself collects, stores and sends no data. The text you give the agent is processed by
 the AI product you use the skill in, under that product's terms — see the
 [Privacy Policy](PRIVACY_POLICY.md) for the full statement.
 
