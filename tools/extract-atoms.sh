@@ -79,15 +79,8 @@ if [ "$#" -eq 0 ]; then
   exit 2
 fi
 
-# sha1: coreutils on Linux, perl's shasum on macOS. Resolved once, not per line.
-if command -v sha1sum >/dev/null 2>&1; then
-  SHA1='sha1sum'
-elif command -v shasum >/dev/null 2>&1; then
-  SHA1='shasum -a 1'
-else
-  echo "extract-atoms: no sha1sum or shasum on PATH" >&2
-  exit 2
-fi
+# python3 makes the hashes. Asked for here, before anything is printed.
+command -v python3 >/dev/null 2>&1 || { echo "extract-atoms: no python3 on PATH" >&2; exit 2; }
 
 # ── 1. select ─────────────────────────────────────────────────────────────────
 # One awk pass per file, but the whole file is buffered first. A streaming version with
@@ -200,6 +193,11 @@ done |
     probe = t; gsub(/[-| ]/, "", probe)
     if (probe != "") print $1, t
   }' |
-  while IFS='	' read -r loc text; do
-    printf '%s\t%s\t%s\n' "$(printf '%s' "$text" | $SHA1 | cut -d' ' -f1)" "$loc" "$text"
-  done
+  # The sha1 of the bytes of the text, without its newline. One process for all of them: a chain of
+  # `printf | sha1sum | cut` for each of 2,551 atoms took seven seconds a run (29.12.2026).
+  python3 -I -c '
+import hashlib, signal, sys
+signal.signal(signal.SIGPIPE, signal.SIG_DFL)   # «| head» ends this quietly, as it ended the shell loop
+for line in sys.stdin.buffer:
+    loc, text = line.rstrip(b"\n").split(b"\t", 1)
+    sys.stdout.buffer.write(b"%s\t%s\t%s\n" % (hashlib.sha1(text, usedforsecurity=False).hexdigest().encode(), loc, text))'
